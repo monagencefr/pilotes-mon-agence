@@ -846,7 +846,7 @@ const UNAME={home:'Ma journée',com:'Communiquer',dev:'Développer',ag:'L’agen
 const TB={support:TASKS.slice(),inside:[{t:'Envoyer les courriers SCI du lot de décembre',d:D(1),done:false},{t:'Mettre à jour la vitrine WhatsApp',d:D(0),done:false}],gestion:[{t:'Appeler l’assureur PNO',d:D(0),done:false},{t:'Préparer les CRG',d:D(5),done:false}],vente:[{t:'Premier appel · Camille Martin',d:D(0),done:false}],location:[{t:'Vérifier le garant du 2 pièces Paris 15e',d:D(0),done:false}],commercial:[{t:'Préparer le point commercial du lundi',d:D(1),done:false}],syndic:[]};
 let cur='home',curP='support';
 const curPilot=()=>curP,curMissions=()=>curP==='support'?missions():curP==='inside'?IS_missions():curP==='gestion'?GE_missions():curP==='vente'?lMissions('Vente','ve-'):curP==='commercial'?CO_missions():curP==='syndic'?SY_missions():LO_missions();
-const curWho=()=>{const a=ACCOUNTS[ACC];return a.all&&curP!==a.p?(a.p==='support'?'Président':a.who):a.who};
+const curWho=()=>{const a=ACCOUNTS[ACC];if(curP==='syndic')return 'Syndic';return a.all&&curP!==a.p?(a.p==='support'?'Président':a.who):a.who};
 function navHtml(){const P=PILOTS[curP],a=ACCOUNTS[ACC];return P.nav.map(n=>`<a href="#${n[0]}" data-u="${n[0]}">${svg2(n[1])}<span>${n[2]}</span>${curP==='support'?`<i id="b${{com:'Com',dev:'Dev',ag:'Ag',eq:'Eq'}[n[0]]||'X'+n[0]}"></i>`:''}</a>`).join('')+`<button type="button" id="openTools">${svg2('tools')}<span>Boîte à outils</span></button>`}
 function badges(){const set=(id,n)=>{const e=$(id);if(!e)return;e.textContent=n;e.classList.toggle('on',n>0)};
  set('#bCom',['social','email','ads'].reduce((s,a)=>s+lateCnt(a),0)+R.filter(r=>r.act==='social'&&r.status==='À valider').length);
