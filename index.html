@@ -575,13 +575,47 @@ const HUBS={
 };
 Object.keys(HUBS).forEach(k=>V[k]=()=>{const h=HUBS[k];return `<div class="vhead" style="margin-top:6px"><div><h2>${h.t}</h2><p>${h.d}</p></div></div>${h.secs.map(s=>`<div class="hubsec"><h3>${s[0]}</h3><div class="hub">${s[1]().join('')}</div></div>`).join('')}`});
 
+
+/* ================= PILOTAGE COMMERCIAL ================= */
+const CO={obj:{v_ca:60000,v_mandats:8,v_ventes:4,v_estim:12,l_ca:15000,l_mandats:6,l_baux:5},real:{v_ca:21000,v_mandats:3,v_ventes:1,v_estim:5,l_ca:6200,l_mandats:2,l_baux:2}};
+const COF=[['v_ca','Vente · honoraires (€)'],['v_mandats','Vente · mandats'],['v_ventes','Vente · ventes signées'],['v_estim','Vente · estimations'],['l_ca','Location · honoraires (€)'],['l_mandats','Location · mandats de gestion ou de location'],['l_baux','Location · baux signés']];
+const CO_ETAPES=['À contacter','Entretien','Mise en situation','Proposition','Intégré','Sans suite'];
+Object.assign(COLL,{
+ co_actions:{own:'commercial',t:'Plan d’actions',d:'Les actions de la stratégie commerciale, pour la vente et la location.',add:'Ajouter une action',f:[['name','Action'],['pole','Pôle',['Vente','Location','Vente et location']],['resp','Responsable'],['ech','Échéance','date'],['status','Statut',['À faire','En cours','Fait']],['notes','Notes','textarea']],
+  rows:[{name:'Campagne de prospection vendeurs Paris 15e',pole:'Vente',resp:'Responsable commercial',status:'En cours'},{name:'Revoir le barème des honoraires de location',pole:'Location',resp:'Responsable commercial',status:'À faire'}],filters:['pole','status'],
+  kpi:[['Actions en cours',r=>r.status==='En cours'],['À faire',r=>r.status==='À faire'],['Faites',r=>r.status==='Fait']]},
+ co_cand:{own:'commercial',t:'Candidats',d:'Les agents commerciaux en cours de recrutement.',add:'Ajouter un candidat',f:[['name','Nom'],['poste','Poste',['Agent commercial vente','Agent commercial location','Négociateur salarié','Alternant']],['status','Étape',CO_ETAPES],['tel','Téléphone','tel'],['email','E-mail'],['source','Source',['Indeed','LinkedIn','Cooptation','Candidature spontanée','Autre']],['rdv','Prochain rendez-vous','date'],['notes','Notes','textarea']],
+  rows:[{name:'Candidat [nom]',poste:'Agent commercial vente',status:'Entretien',source:'Indeed'},{name:'Candidate [nom]',poste:'Agent commercial location',status:'À contacter',source:'LinkedIn'}],filters:['poste','status']},
+ co_agents:{own:'commercial',t:'Équipe commerciale',d:'Les agents et négociateurs, leurs objectifs et leur intégration.',add:'Ajouter un agent',f:[['name','Nom'],['pole','Pôle',['Vente','Location','Vente et location']],['statut','Statut',['Agent commercial indépendant','Salarié','Alternant']],['tel','Téléphone','tel'],['email','E-mail'],['arrivee','Date d’arrivée','date'],['objm','Objectif de mandats par mois','number'],['notes','Notes et suivi','textarea']],
+  rows:[{name:'Agent 1',pole:'Vente',statut:'Agent commercial indépendant',objm:'3'}],filters:['pole'],
+  kpi:[['Agents',r=>true],['Vente',r=>/Vente/.test(r.pole||'')],['Location',r=>/ocation/.test(r.pole||'')]]}});
+function CO_missions(){const M=[];COLL.co_actions.rows.forEach((a,i)=>{if(a.status!=='Fait'&&a.ech&&diff(a.ech)<=0)M.push({id:'co-a'+i+a.name,t:'Action à échéance : '+a.name,s:(a.pole||'')+(a.resp?' · '+a.resp:''),xp:20,go:'co-strat',fn:()=>{a.status='Fait'}})});
+ COLL.co_cand.rows.forEach((c,i)=>{if(c.status==='À contacter')M.push({id:'co-c'+i+c.name,t:'Appeler le candidat : '+c.name,s:c.poste||'',xp:15,go:'co-rec',fn:()=>{c.status='Entretien'}});else if(c.rdv&&diff(c.rdv)===0)M.push({id:'co-r'+i+c.name,t:'Rendez-vous du jour : '+c.name,s:(c.status||'')+' · '+(c.poste||''),xp:15,go:'co-rec',fn:()=>{}})});
+ return M.slice(0,6)}
+const coPct=k=>CO.obj[k]?Math.round((CO.real[k]||0)/CO.obj[k]*100):0;
+V['co-home']=()=>{const late=COLL.co_actions.rows.filter(a=>a.status!=='Fait'&&a.ech&&diff(a.ech)<0).length;const M=CO_missions();
+ return `<div class="grid" style="margin-top:6px">${missionsCard(M)}<section class="card"><h3>Objectifs du mois</h3><div class="rings">${ring('Honoraires vente',CO.real.v_ca||0,CO.obj.v_ca||1,'co-strat',' €')}${ring('Mandats vente',CO.real.v_mandats||0,CO.obj.v_mandats||1,'co-strat')}${ring('Honoraires location',CO.real.l_ca||0,CO.obj.l_ca||1,'co-strat',' €')}${ring('Baux signés',CO.real.l_baux||0,CO.obj.l_baux||1,'co-strat')}</div><div class="mfoot" style="justify-content:flex-start"><button type="button" class="btn sm" data-coobj>Mettre à jour les objectifs et le réalisé</button></div></section></div>
+ <div class="grid" style="margin-top:18px">${meteoCard(late)}<section class="card"><h3>Recrutement</h3>${CO_ETAPES.slice(0,5).map(e=>`<div class="item"><span style="flex:1">${e}</span><b>${COLL.co_cand.rows.filter(c=>c.status===e).length}</b></div>`).join('')}<div class="mfoot" style="justify-content:flex-start"><a class="btn sm" href="#co-rec" style="text-decoration:none">Voir les candidats</a></div></section></div>
+ <div class="hubsec" style="margin-top:18px"><h3>Les pilotes des équipes</h3><div class="hub">${tile('#ve-home','pipe','Pilote Vente','Leads, rendez-vous et biens en vente')}${tile('#lo-home','key','Pilote Location','Locations et leads locatifs')}${tile('#is-home','search','Pilote Inside Sales','Prospection et contacts')}</div></div>`};
+V['co-strat']=()=>`<div class="vhead"><div><h2>Stratégie <em>commerciale</em></h2><p>Les objectifs du mois et le plan d’actions pour la vente et la location.</p></div><button type="button" class="btn" data-coobj>Objectifs et réalisé</button></div>
+ <div class="grid"><section class="card"><h3>Vente</h3>${COF.filter(f=>f[0][0]==='v').map(f=>`<div class="item"><span style="flex:1">${f[1].replace('Vente · ','')}</span><b>${(CO.real[f[0]]||0).toLocaleString('fr-FR')} / ${(CO.obj[f[0]]||0).toLocaleString('fr-FR')}</b><span class="muted" style="min-width:48px;text-align:right">${coPct(f[0])} %</span></div>`).join('')}</section><section class="card"><h3>Location</h3>${COF.filter(f=>f[0][0]==='l').map(f=>`<div class="item"><span style="flex:1">${f[1].replace('Location · ','')}</span><b>${(CO.real[f[0]]||0).toLocaleString('fr-FR')} / ${(CO.obj[f[0]]||0).toLocaleString('fr-FR')}</b><span class="muted" style="min-width:48px;text-align:right">${coPct(f[0])} %</span></div>`).join('')}</section></div>
+ <div style="margin-top:18px">${collView('co_actions')}</div>`;
+V['co-rec']=()=>`<div class="vhead"><div><h2>Recrutement <em>des agents</em></h2><p>Du premier contact à l’intégration. Cliquez sur une carte pour ouvrir la fiche.</p></div></div>
+ <section class="card"><div class="kanban">${CO_ETAPES.map(e=>`<div class="col"><h4>${e}<span>${COLL.co_cand.rows.filter(c=>c.status===e).length}</span></h4>${COLL.co_cand.rows.map((c,i)=>c.status===e?`<div class="k" tabindex="0" data-crow="co_cand:${i}" style="cursor:pointer"><b>${esc(c.name||'Sans nom')}</b><br><span class="muted">${esc(c.poste||'')}${c.rdv?' · RDV '+fmt(c.rdv):''}</span></div>`:'').join('')}</div>`).join('')}</div></section>
+ <div style="margin-top:18px">${collView('co_cand')}</div>`;
+V['co-equipe']=()=>collView('co_agents');
+V['co-rap']=()=>reportView('commercial',`Commercial · point de la semaine : honoraires vente ${(CO.real.v_ca||0).toLocaleString('fr-FR')} € (${coPct('v_ca')} % de l’objectif), ${CO.real.v_mandats||0} mandat(s) vente, honoraires location ${(CO.real.l_ca||0).toLocaleString('fr-FR')} € (${coPct('l_ca')} %), ${CO.real.l_baux||0} bail(aux) signé(s). Recrutement : ${COLL.co_cand.rows.filter(c=>!['Intégré','Sans suite'].includes(c.status)).length} candidat(s) en cours.`);
+document.addEventListener('click',e=>{if(!e.target.closest('[data-coobj]'))return;
+ modal('Objectifs et réalisé du mois',`<div class="fgrid">${COF.map(f=>`<label class="field">${f[1]} · objectif<input type="number" min="0" data-coo="${f[0]}" value="${CO.obj[f[0]]||''}" placeholder="0"></label><label class="field">${f[1]} · réalisé<input type="number" min="0" data-cor="${f[0]}" value="${CO.real[f[0]]||''}" placeholder="0"></label>`).join('')}</div><div class="mfoot"><button type="button" class="btn" data-close>Annuler</button><button type="button" class="btn pri" id="coGo">Enregistrer</button></div>`);
+ $('#coGo').onclick=()=>{$$('[data-coo]').forEach(i=>CO.obj[i.dataset.coo]=+i.value||0);$$('[data-cor]').forEach(i=>CO.real[i.dataset.cor]=+i.value||0);close();render();if(typeof scheduleSave==='function')scheduleSave();toast('Enregistré')}});
+
 /* ================= VUES REPRISES DE LA PROPOSITION PRÉCÉDENTE ================= */
 V.rapports=()=>`<div class="vhead"><div><h2>Rapports <em>des pilotes</em></h2><p>Le point de la semaine de chaque membre de l’équipe, et le vôtre à transmettre.</p></div></div>
  <section class="card"><div class="tblbox"><table class="tbl"><thead><tr><th>Pilote</th><th>Statut</th><th>Point clé</th><th></th></tr></thead><tbody>${PIL.map((p,i)=>`<tr><td><b>${p.p}</b></td><td><span class="st ${p.s==='Reçu'?'g':'y'}">${p.s}</span></td><td>${esc(p.k)}</td><td>${p.s==='Reçu'?`<button type="button" class="btn sm" data-toast="${esc(p.p)} : ${esc(p.k)}">Ouvrir</button>`:`<button type="button" class="btn sm pri" data-rel="${i}">Relancer</button>`}</td></tr>`).join('')}</tbody></table></div></section>
  <section class="card" style="margin-top:18px"><h3>Transmettre mon rapport</h3><label class="field">Synthèse à transmettre<textarea id="repTxt" rows="4">Semaine 48 : 6 publications préparées, 1 campagne emailing envoyée, 9 contacts générés par la publicité Meta, 2 RDV fixés depuis le support.</textarea></label><div class="mfoot" style="justify-content:flex-start"><button type="button" class="btn pri" id="repGo">Transmettre</button></div><div id="repConf"></div></section>`;
 V.support=()=>{const C=['Nouvelle','En cours','Résolue'];return `<div class="vhead"><div><h2>Demandes <em>de support</em></h2><p>Les demandes de l’équipe sur les pilotes et les outils. Cliquez sur une carte pour la faire avancer.</p></div><button type="button" class="btn pri" data-snew>+ Nouvelle demande</button></div>
  <section class="card"><div class="kanban">${C.map((c,ci)=>`<div class="col"><h4>${c}<span>${SUPR.filter(s=>s.s===ci).length}</span></h4>${SUPR.map((s,i)=>s.s===ci?`<div class="k" tabindex="0" data-sup="${i}" style="cursor:pointer"><span class="st">${esc(s.cat)}</span><b style="display:block;margin-top:6px">${esc(s.t)}</b><small class="muted">${esc(s.who)}${ci<2?' · cliquer pour avancer':''}</small></div>`:'').join('')}</div>`).join('')}</div></section>`};
-V.acces=()=>`<div class="vhead"><div><h2>Accès <em>aux pilotes</em></h2><p>Qui peut ouvrir quel pilote.</p></div></div><section class="card">${[['Inside Sales','Inside Sales',1],['Commercial','Responsable commercial, Agent 1',1],['Commercial','Agent 2',0],['Gestion','Gestionnaire',1],['Syndic','Gestionnaire',1],['Pilotage Support','Président',1]].map((a,i)=>`<div class="item"><span style="flex:1"><b>${a[0]}</b><br><span class="muted">${a[1]}</span></span>${a[2]?'<span class="st g">Accès OK</span>':'<button type="button" class="btn sm pri" data-toast="Les accès se gèrent dans SharePoint et Microsoft 365">Donner l’accès</button>'}</div>`).join('')}</section>`;
+V.acces=()=>`<div class="vhead"><div><h2>Accès <em>aux pilotes</em></h2><p>Qui peut ouvrir quel pilote.</p></div></div><section class="card">${[['Inside Sales','Inside Sales',1],['Commercial','Responsable commercial, Agent 1',1],['Commercial','Agent 2',0],['Gestion','Gestionnaire',1],['Syndic','Gestionnaire',1],['Pilotage Commercial','Responsable commercial',1],['Pilotage Support','Président',1]].map((a,i)=>`<div class="item"><span style="flex:1"><b>${a[0]}</b><br><span class="muted">${a[1]}</span></span>${a[2]?'<span class="st g">Accès OK</span>':'<button type="button" class="btn sm pri" data-toast="Les accès se gèrent dans SharePoint et Microsoft 365">Donner l’accès</button>'}</div>`).join('')}</section>`;
 V.auto=()=>`<div class="vhead"><div><h2>Automatismes</h2><p>Ce qui tourne tout seul pour l’équipe (Power Automate et Buffer).</p></div></div><section class="card">${AUTO.map((a,i)=>`<div class="item"><span style="flex:1"><b>${a[0]} · ${esc(a[1])}</b></span><span class="st ${a[2].startsWith('OK')?'g':a[2].startsWith('Erreur')?'r':'y'}">${esc(a[2])}</span>${a[2].startsWith('Erreur')?`<button type="button" class="btn sm pri" data-afix="${i}">Relancer</button>`:a[2].startsWith('Nouveau')?`<button type="button" class="btn sm pri" data-aon="${i}">Activer</button>`:''}</div>`).join('')}</section>`;
 V.syndic=()=>`<div class="vhead"><div><h2>Projet <em>syndic</em></h2><p>Lancer l’activité et viser 1 M€ de chiffre d’affaires par an.</p></div><button type="button" class="btn pri" data-kbnew>+ Copropriété</button></div>
  <div class="grid"><section class="card"><h3>Avancement</h3><div class="mini"><div>Copropriétés<b>${SYN.copro}</b></div><div>Lots gérés<b>${SYN.lots}</b></div><div>CA annuel<b>${SYN.ca>=1000?Math.round(SYN.ca/1000)+' k€':SYN.ca+' €'}</b></div></div><div class="pbar"><i style="width:${synPct()}%"></i></div><p class="muted">${String(synPct()).replace('.',',')} % de l’objectif de 1 M€</p><div class="mfoot" style="justify-content:flex-start"><button type="button" class="btn sm" data-synedit>Mettre à jour les chiffres</button></div></section>
@@ -614,7 +648,8 @@ const ACCOUNTS={
  'gestion@mon-agence.fr':{p:'gestion',who:'Gestion'},
  'bonjour@mon-agence.fr':{p:'inside',who:'Inside Sales'},
  'paris16g1@mon-agence.fr':{p:'inside',who:'Inside Sales'},
- 'paris16c3@mon-agence.fr':{p:'vente',who:'Vente'},
+ 'paris16c3@mon-agence.fr':{p:'commercial',all:true,who:'Responsable commercial'},
+ 'contact@mon-agence.fr':{p:'commercial',all:true,who:'Responsable commercial'},
  'paris16c2@mon-agence.fr':{p:'location',who:'Location'}};
 let ACC=null;
 Object.assign(IC,{home:'<path d="M3 11 12 3l9 8v10h-6v-6H9v6H3z"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/>',euro:'<path d="M17 6a7 7 0 1 0 0 12M4 10h9M4 14h9"/>',check:'<path d="M4 12l5 5L20 6"/>',search:'<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>',mapin:'<path d="M12 21s-7-6-7-12a7 7 0 0 1 14 0c0 6-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>'});
@@ -623,9 +658,10 @@ const PILOTS={
  inside:{label:'Pilote Inside Sales',home:'is-home',nav:[['is-home','home','Ma journée'],['is-pros','pipe','Prospection'],['is-cli','meet','Clients'],['is-res','hand','Réseau'],['is-doc','flyer','Modèles'],['is-rap','report','Rapports']]},
  gestion:{label:'Pilotage Gestion',home:'ge-home',nav:[['ge-home','home','Ma journée'],['ge-compta','euro','Comptabilité'],['ge-dep','key','Départs'],['ge-tech','tools','Technique'],['ge-val','expert','Valorisation'],['ge-rap','report','Rapport']]},
  vente:{label:'Pilote Vente',home:'ve-home',nav:[['ve-home','home','Ma journée'],['ve-leads','pipe','Leads entrants'],['ve-rdv','cal','Rendez-vous'],['ve-biens','sel','Suivi des biens'],['ve-doc','flyer','Documents'],['ve-rap','report','Rapports']]},
+ commercial:{label:'Pilotage Commercial',home:'co-home',nav:[['co-home','home','Ma journée'],['co-strat','pipe','Stratégie'],['co-rec','meet','Recrutement'],['co-equipe','agency','Équipe'],['co-rap','report','Rapport']]},
  location:{label:'Pilote Location',home:'lo-home',nav:[['lo-home','home','Ma journée'],['lo-biens','sel','Locations'],['lo-leads','pipe','Leads entrants'],['lo-doc','flyer','Documents'],['lo-rap','report','Rapports']]}};
-const pilotOf=v=>v.startsWith('is-')?'inside':v.startsWith('ge-')?'gestion':v.startsWith('ve-')?'vente':v.startsWith('lo-')?'location':'support';
-const NAME2={'is-pros':'Prospection','is-cli':'Clients','is-res':'Réseau','is-doc':'Modèles','is-rap':'Rapports','is-sci':'Contacts SCI','is-dpe':'Contacts DPE','is-terrain':'Contacts terrain','is-frise':'Frise de prospection','is-vendeur':'Prospection vendeur','is-bailleur':'Prospection bailleur','ge-compta':'Frise comptable','ge-dep':'Départs des locataires','ge-tech':'To-do technique','ge-val':'Valorisation','ge-rap':'Rapport hebdomadaire','ve-leads':'Leads entrants','ve-rdv':'Rendez-vous','ve-biens':'Suivi des biens','ve-doc':'Documents','ve-rap':'Rapports','lo-biens':'Suivi des locations','lo-leads':'Leads entrants','lo-doc':'Documents','lo-rap':'Rapports'};
+const pilotOf=v=>v.startsWith('co-')?'commercial':v.startsWith('is-')?'inside':v.startsWith('ge-')?'gestion':v.startsWith('ve-')?'vente':v.startsWith('lo-')?'location':'support';
+const NAME2={'co-strat':'Stratégie commerciale','co-rec':'Recrutement','co-equipe':'Équipe commerciale','co-rap':'Rapport','is-pros':'Prospection','is-cli':'Clients','is-res':'Réseau','is-doc':'Modèles','is-rap':'Rapports','is-sci':'Contacts SCI','is-dpe':'Contacts DPE','is-terrain':'Contacts terrain','is-frise':'Frise de prospection','is-vendeur':'Prospection vendeur','is-bailleur':'Prospection bailleur','ge-compta':'Frise comptable','ge-dep':'Départs des locataires','ge-tech':'To-do technique','ge-val':'Valorisation','ge-rap':'Rapport hebdomadaire','ve-leads':'Leads entrants','ve-rdv':'Rendez-vous','ve-biens':'Suivi des biens','ve-doc':'Documents','ve-rap':'Rapports','lo-biens':'Suivi des locations','lo-leads':'Leads entrants','lo-doc':'Documents','lo-rap':'Rapports'};
 const PARENT={'is-sci':'is-pros','is-dpe':'is-pros','is-terrain':'is-pros','is-frise':'is-pros','is-vendeur':'is-pros','is-bailleur':'is-pros'};
 const svg2=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]||IC.home}</svg>`;
 const sec=(t,d,act='')=>`<div class="vhead"><div><h2>${t}</h2>${d?`<p>${d}</p>`:''}</div>${act}</div>`;
@@ -771,10 +807,10 @@ $('#tList').onchange=e=>{TASKS[+e.target.id.slice(2)].done=e.target.checked;draw
 const GROUP={social:'com',facebook:'com',video:'com',influenceur:'com',email:'com',ads:'com',flyers:'com',lead:'dev',maclub:'dev',b2b:'dev',agences:'dev',programme:'dev',syndic:'ag',valorisation:'ag',expertise:'ag',eshop:'ag',avis:'ag',contentieux:'ag',hotellerie:'ag',rapports:'eq',equipe:'eq',support:'eq',acces:'eq',auto:'eq',pilotes:'eq',...PARENT};
 const NAME={social:'Réseaux sociaux',facebook:'Groupes Facebook',video:'Studio vidéo',influenceur:'Influenceur',email:'Emailing',ads:'Publicité',flyers:'Prospectus digitaux',lead:'Suivi commercial',maclub:'MA Club',b2b:'Prospection B2B',agences:'Agences partenaires',programme:'Programme neuf',syndic:'Projet syndic',valorisation:'Valorisation',expertise:'Expertise',eshop:'Eshop',avis:'Avis clients',contentieux:'Contentieux',hotellerie:'Hôtellerie',rapports:'Rapports des pilotes',equipe:'Réunions individuelles',support:'Demandes de support',acces:'Accès aux pilotes',auto:'Automatismes',pilotes:'Les pilotes',...NAME2};
 const UNAME={home:'Ma journée',com:'Communiquer',dev:'Développer',ag:'L’agence',eq:'Mon équipe','is-pros':'Prospection'};
-const TB={support:TASKS.slice(),inside:[{t:'Envoyer les courriers SCI du lot de décembre',d:D(1),done:false},{t:'Mettre à jour la vitrine WhatsApp',d:D(0),done:false}],gestion:[{t:'Appeler l’assureur PNO',d:D(0),done:false},{t:'Préparer les CRG',d:D(5),done:false}],vente:[{t:'Premier appel · Camille Martin',d:D(0),done:false}],location:[{t:'Vérifier le garant du 2 pièces Paris 15e',d:D(0),done:false}]};
+const TB={support:TASKS.slice(),inside:[{t:'Envoyer les courriers SCI du lot de décembre',d:D(1),done:false},{t:'Mettre à jour la vitrine WhatsApp',d:D(0),done:false}],gestion:[{t:'Appeler l’assureur PNO',d:D(0),done:false},{t:'Préparer les CRG',d:D(5),done:false}],vente:[{t:'Premier appel · Camille Martin',d:D(0),done:false}],location:[{t:'Vérifier le garant du 2 pièces Paris 15e',d:D(0),done:false}],commercial:[{t:'Préparer le point commercial du lundi',d:D(1),done:false}]};
 let cur='home',curP='support';
-const curPilot=()=>curP,curMissions=()=>curP==='support'?missions():curP==='inside'?IS_missions():curP==='gestion'?GE_missions():curP==='vente'?lMissions('Vente','ve-'):LO_missions();
-const curWho=()=>{const a=ACCOUNTS[ACC];return a.all&&curP!=='support'?'Président':a.who};
+const curPilot=()=>curP,curMissions=()=>curP==='support'?missions():curP==='inside'?IS_missions():curP==='gestion'?GE_missions():curP==='vente'?lMissions('Vente','ve-'):curP==='commercial'?CO_missions():LO_missions();
+const curWho=()=>{const a=ACCOUNTS[ACC];return a.all&&curP!==a.p?(a.p==='support'?'Président':a.who):a.who};
 function navHtml(){const P=PILOTS[curP],a=ACCOUNTS[ACC];return P.nav.map(n=>`<a href="#${n[0]}" data-u="${n[0]}">${svg2(n[1])}<span>${n[2]}</span>${curP==='support'?`<i id="b${{com:'Com',dev:'Dev',ag:'Ag',eq:'Eq'}[n[0]]||'X'+n[0]}"></i>`:''}</a>`).join('')+`<button type="button" id="openTools">${svg2('tools')}<span>Boîte à outils</span></button>`}
 function badges(){const set=(id,n)=>{const e=$(id);if(!e)return;e.textContent=n;e.classList.toggle('on',n>0)};
  set('#bCom',['social','email','ads'].reduce((s,a)=>s+lateCnt(a),0)+R.filter(r=>r.act==='social'&&r.status==='À valider').length);
@@ -916,7 +952,7 @@ async function sp(path){return `/sites/${await siteId()}/drive/root:/${CONF.fold
 /* --- ce que contient chaque pilote --- */
 const fill=(arr,v)=>{arr.splice(0,arr.length,...(v||[]))};
 const SER={
- support:{get:()=>({R,PIL,ALR,SUPR,AUTO,JAL,KBS,COLL:Object.fromEntries(Object.entries(COLL).map(([k,c])=>[k,c.rows])),TASKS:TB.support}),
+ support:{get:()=>({R,PIL,ALR,SUPR,AUTO,JAL,KBS,COLL:Object.fromEntries(Object.entries(COLL).filter(([k,c])=>!c.own).map(([k,c])=>[k,c.rows])),TASKS:TB.support}),
   set:d=>{fill(R,d.R);fill(PIL,d.PIL);fill(ALR,d.ALR);fill(SUPR,d.SUPR);if(d.AUTO)fill(AUTO,d.AUTO);if(d.JAL)fill(JAL,d.JAL);fill(KBS,d.KBS);Object.entries(d.COLL||{}).forEach(([k,v])=>COLL[k]&&fill(COLL[k].rows,v));fill(TB.support,d.TASKS);nid=Math.max(1,...R.map(r=>r.id+1))},
   empty:()=>({R:[],PIL:[],ALR:[],SUPR:[],KBS:[],COLL:{},TASKS:[]})},
  inside:{get:()=>({IS,leads:LEADS.filter(l=>l.owner==='inside'),TASKS:TB.inside}),
@@ -927,12 +963,15 @@ const SER={
  vente:{get:()=>({VE,leads:LEADS.filter(l=>l.pole==='Vente'&&l.owner!=='inside'),TASKS:TB.vente}),
   set:d=>{Object.assign(VE,d.VE||{});rmLeads(l=>l.pole==='Vente'&&l.owner!=='inside');LEADS.push(...(d.leads||[]));fill(TB.vente,d.TASKS)},
   empty:()=>({VE:{biens:[],tpl:VE.tpl},leads:[],TASKS:[]})},
+ commercial:{get:()=>({CO,COLL:Object.fromEntries(Object.entries(COLL).filter(([k,c])=>c.own==='commercial').map(([k,c])=>[k,c.rows])),TASKS:TB.commercial}),
+  set:d=>{if(d.CO){Object.assign(CO.obj,d.CO.obj||{});Object.assign(CO.real,d.CO.real||{})}Object.entries(d.COLL||{}).forEach(([k,v])=>COLL[k]&&COLL[k].own==='commercial'&&fill(COLL[k].rows,v));fill(TB.commercial,d.TASKS)},
+  empty:()=>({CO:{obj:{},real:{}},COLL:{},TASKS:[]})},
  location:{get:()=>({LO,leads:LEADS.filter(l=>l.pole==='Location'&&l.owner!=='inside'),TASKS:TB.location}),
   set:d=>{Object.assign(LO,d.LO||{});rmLeads(l=>l.pole==='Location'&&l.owner!=='inside');LEADS.push(...(d.leads||[]));fill(TB.location,d.TASKS)},
   empty:()=>({LO:{b:[],q:'',f:'',view:'table',tpl:LO.tpl},leads:[],TASKS:[]})}};
 
 /* --- mode réel : aucune donnée d'exemple, et nettoyage des exemples déjà enregistrés --- */
-['support','inside','gestion','vente','location'].forEach(p=>{if(!LIVE)BB[p]=JSON.parse(JSON.stringify(BIENS))});
+['support','inside','gestion','vente','location','commercial'].forEach(p=>{if(!LIVE)BB[p]=JSON.parse(JSON.stringify(BIENS))});
 const DATEK=/^(id|d|date|recu|maj|dp|da|hist|ech|due)$/;
 const sig=x=>JSON.stringify(x&&typeof x==='object'?Object.keys(x).filter(k=>!DATEK.test(k)).sort().map(k=>[k,x[k]]).filter(e=>!(typeof e[1]==='string'&&/^\d{4}-\d\d-\d\d/.test(e[1]))):x);
 function demoLists(){const o={R,PIL,ALR,SUPR,AUTO,JAL,KBS,LEADS,AVIS,COMS,REPS,'VE.biens':VE.biens,'LO.b':LO.b};
@@ -944,13 +983,13 @@ if(LIVE){const o=demoLists();Object.entries(o).forEach(([k,a])=>{DEMO[k]=new Set
  Object.keys(BIENS).forEach(k=>delete BIENS[k]);Object.assign(IS,{mandats:0,fichier:0,lv:0,lb:0,lp:0});
  if(Array.isArray(IS.month))IS.month.forEach(m=>m[2]=0);if(Array.isArray(IS.secret))IS.secret.forEach(x=>x.ok=false);
  if(Array.isArray(GE.frise))GE.frise.forEach(a=>a.ok=false);TASKS.length=0;
- Object.assign(SYN,{copro:0,lots:0,ca:0});
+ Object.assign(SYN,{copro:0,lots:0,ca:0});Object.keys(CO.obj).forEach(k=>{CO.obj[k]=0;CO.real[k]=0});
  const dt=document.getElementById('demoTag');if(dt)dt.remove();}
 function stripDemo(){let n=0;const o=demoLists();Object.entries(o).forEach(([k,a])=>{const S=DEMO[k];if(!S)return;for(let i=a.length-1;i>=0;i--)if(S.has(sig(a[i]))){a.splice(i,1);n++}});
  Object.values(BB).forEach(b=>Object.keys(b).forEach(k=>{if(DEMO_BIENS.has(k)){delete b[k];n++}}));
  if(IS.mandats===DEMO_IS.mandats&&IS.fichier===DEMO_IS.fichier){Object.assign(IS,{mandats:0,fichier:0,lv:0,lb:0,lp:0});n++}
  return n}
-['support','inside','gestion','vente','location'].forEach(p=>{const g=SER[p].get,st=SER[p].set,em=SER[p].empty;
+['support','inside','gestion','vente','location','commercial'].forEach(p=>{const g=SER[p].get,st=SER[p].set,em=SER[p].empty;
  SER[p].get=()=>Object.assign(g(),{BIENS:BB[p]||{}},p==='support'?{AVIS,COMS,REPS,SYN}:{});
  SER[p].set=d=>{st(d);BB[p]=d.BIENS||{};if(p==='support'){fill(AVIS,d.AVIS);fill(COMS,d.COMS);fill(REPS,d.REPS);if(d.SYN&&!(d.SYN.copro===12&&d.SYN.lots===340&&d.SYN.ca===96000))Object.assign(SYN,d.SYN)}};
  SER[p].empty=()=>Object.assign(em(),{BIENS:{}})});
@@ -973,9 +1012,9 @@ async function savePilot(p){const L=await loc(p);const h={'Content-Type':'applic
  if(!r.ok){toast('Enregistrement impossible ('+r.status+'), nouvel essai dans 10 secondes');DIRTY.add(p);setTimeout(flush,10000);return}
  ETAG[p]=(await r.json()).eTag;shareWithDirector(p);setSync('Enregistré dans '+(ONEDRIVE[p]?'OneDrive':'SharePoint')+' · à l’instant')}
 /* --- partage automatique du dossier OneDrive Vente/Location avec le Président (une seule fois) --- */
-async function shareWithDirector(p){try{if(!ONEDRIVE[p]||!ACC||!CONF.owners||CONF.owners[p]!==ACC)return;const k='pilote-partage-'+p;if(localStorage.getItem(k))return;
- const dir=CONF.director||'paris16d@mon-agence.fr';
- const r=await gfetch('/me/drive/root:/Pilote:/invite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({recipients:[{email:dir}],roles:['write'],requireSignIn:true,sendInvitation:false})});
+async function shareWithDirector(p){try{if(!ONEDRIVE[p]||!ACC||!CONF.owners||CONF.owners[p]!==ACC)return;const k='pilote-partage2-'+p;if(localStorage.getItem(k))return;
+ const to=[...new Set([CONF.director||'paris16d@mon-agence.fr',...Object.keys(ACCOUNTS).filter(u=>ACCOUNTS[u].all)])].filter(u=>u!==ACC);
+ const r=await gfetch('/me/drive/root:/Pilote:/invite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({recipients:to.map(email=>({email})),roles:['write'],requireSignIn:true,sendInvitation:false})});
  if(r.ok)localStorage.setItem(k,'1')}catch(_){}}
 function setSync(t){const e=document.querySelector('.topin .sp');if(e)e.textContent=t}
 function scheduleSave(){if(!LIVE||!ACC)return;DIRTY.add(curP);clearTimeout(saveT);saveT=setTimeout(flush,1200);setSync('Enregistrement…')}
@@ -989,7 +1028,7 @@ async function pullTransmissions(p){const r=await gfetch((await sp('Transmission
 async function sendReport(p,txt){const d=D(0);await gfetch((await sp(`Rapports/${p}-${d}.json`))+'/content',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({p,d,txt})})}
 async function pullReports(){const r=await gfetch((await sp('Rapports'))+'/children');if(!r.ok)return;const items=((await r.json()).value||[]).sort((a,b)=>a.name<b.name?1:-1);const seen=new Set();
  for(const it of items){const k=it.name.split('-')[0];if(seen.has(k))continue;seen.add(k);const c=await gfetch(`/sites/${await siteId()}/drive/items/${it.id}/content`);if(!c.ok)continue;const o=await c.json();
-  const n={inside:'Inside Sales',gestion:'Gestion',vente:'Ventes',location:'Location'}[o.p]||o.p;let e=PIL.find(x=>x.p===n);if(!e){e={p:n};PIL.push(e)}e.s='Reçu';e.k=(o.txt||'').slice(0,120)+' · '+fmt(o.d)}}
+  const n={inside:'Inside Sales',gestion:'Gestion',vente:'Ventes',location:'Location',commercial:'Commercial'}[o.p]||o.p;let e=PIL.find(x=>x.p===n);if(!e){e={p:n};PIL.push(e)}e.s='Reçu';e.k=(o.txt||'').slice(0,120)+' · '+fmt(o.d)}}
 /* --- branchements sur le prototype --- */
 if(LIVE){
   document.addEventListener('change',()=>setTimeout(scheduleSave,0),true);
