@@ -896,8 +896,140 @@ V.pilotes=()=>sec('Les pilotes','Ouvrez le pilote de chaque service, en lecture 
 /* ================= LIENS, DOCUMENTS, TÂCHES ================= */
 const LIENS=[['Gestion','https://mon-agence-gestion-locative.contact41213.chatgpt.site/'],['Vente','https://mon-agence-vente-immobiliere.contact41213.chatgpt.site/'],['Location','https://mon-agence-location-immobiliere.contact41213.chatgpt.site/'],['Recherche','https://mon-agence-recherche-immobiliere.contact41213.chatgpt.site/'],['Service','https://mon-agence-services-immobiliers.contact41213.chatgpt.site/']];
 $('#liens').innerHTML=LIENS.map((l,i)=>`<div class="row"><a class="ext" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a><button type="button" class="cp" data-copy="${i}">Copier</button></div>`).join('');
-const DOCS=['Prospectus Location Gestion','Prospectus Recherche Vente','Courrier location','Courrier immeuble gestion','Courrier immeuble vente','Plaquette Mona'];
-$('#docs').innerHTML=DOCS.map((d,i)=>`<button type="button" data-doc="${i}">${d}</button>`).join('');
+const WEBSITE='www.mon-agence.fr';
+const DOCS=[
+ {g:'Prospectus',n:'Prospectus Recherche Vente',img:'docs/prospectus-recherche-vente.jpg'},
+ {g:'Prospectus',n:'Prospectus Location Gestion',img:'docs/prospectus-location-gestion.jpg'},
+ {g:'Courriers',n:'Courrier immeuble gestion',s:'Un projet immobilier dans votre immeuble ?',t:`Madame, Monsieur,
+
+Notre agence, Mon-agence.fr, vient de louer un appartement dans votre immeuble et en assure désormais la gestion locative. C’est l’occasion de nous présenter et de vous laisser nos coordonnées.
+
+Vous envisagez de louer votre appartement ? Nous vous proposons une estimation locative gratuite et pouvons vous accompagner le cas échéant, dans la gestion quotidienne de votre bien. Sachez que nous travaillons en étroite collaboration avec des entreprises à la recherche de logements pour leurs salariés.
+
+Que vous envisagiez de mettre en location un appartement dans cet immeuble ou un bien dans un autre secteur, nous serons ravis d’échanger avec vous sur votre projet, qu’il soit prévu prochainement ou à moyen terme.
+
+Vous pouvez nous joindre au 01 77 37 06 30 pour un premier échange sans engagement.
+
+Bien cordialement,`},
+ {g:'Courriers',n:'Courrier immeuble vente',s:'Nous venons de vendre un appartement dans votre immeuble',t:`Madame, Monsieur,
+
+Notre agence, Mon-agence.fr, vient de vendre un appartement dans votre immeuble. Si vous envisagez de vendre le vôtre, voici comment nous pouvons vous accompagner.
+
+Un prix de mise en vente expliqué. Nous visitons votre appartement et analysons les ventes récentes du quartier. L’étage, la luminosité, le plan et l’état du bien nous permettent d’affiner l’estimation et de vous expliquer le prix que nous préconisons.
+
+Une mise en vente préparée avec vous. Nous identifions les atouts à mettre en avant, soignons la présentation de votre bien et choisissons les canaux de diffusion adaptés. Nous organisons les visites et vous faisons part des retours pour que vous sachiez comment les acheteurs perçoivent votre appartement.
+
+Des offres examinées jusqu’à la signature. Nous vous aidons à comparer les offres en tenant compte du prix, du financement et du calendrier de chaque acquéreur. Une fois l’offre acceptée, nous suivons le dossier avec les notaires jusqu’à la signature.
+
+Vous recherchez aussi votre prochain logement ?
+Nous pouvons vous accompagner dans votre recherche et vous aider à coordonner votre vente et votre achat selon votre calendrier.
+
+Pour une estimation gratuite et sans engagement, ou simplement pour échanger sur votre projet, vous pouvez nous joindre au 01 77 37 06 30.
+
+Bien cordialement,`},
+ {g:'Mails commerciaux',n:'Mail simple commercial',s:'Votre projet immobilier avec Mon-agence.fr',t:`Bonjour,
+
+Je me permets de vous contacter au sujet de [votre projet de vente / la mise en location de votre bien / la gestion de votre bien / une possible collaboration entre nos structures].
+
+Je vous joins la plaquette de Mon-agence.fr pour vous présenter nos services. Vous pouvez également retrouver notre offre sur notre site ${WEBSITE}.
+
+Je vous propose un court échange téléphonique pour faire le point sur vos besoins et voir comment nous pourrions travailler ensemble.
+
+Choisir un créneau pour échanger : [lien de votre agenda]
+
+Dans l’attente de votre retour,
+
+Bien cordialement,`},
+ {g:'Mails commerciaux',n:'Première relance commerciale',s:'Votre projet immobilier – suite à mon précédent message',t:`Bonjour,
+
+Je reviens vers vous à la suite de mon précédent message. Votre projet est-il toujours d’actualité ou votre calendrier a-t-il évolué depuis ?
+
+Je vous joins de nouveau notre plaquette commerciale. Vous retrouverez également le détail de nos services sur notre site ${WEBSITE}.
+
+Si vous souhaitez en parler, vous pouvez réserver un créneau pour que je vous rappelle au moment qui vous convient.
+
+Réserver un appel : [lien de votre agenda]
+
+Dans l’attente de votre retour,
+
+Cordialement,`},
+ {g:'Mails commerciaux',n:'Deuxième relance commerciale',s:'Un premier échange sur votre projet ?',t:`Bonjour,
+
+Si vous êtes encore en réflexion, je vous propose un premier échange pour [vous donner un avis sur le prix de vente de votre bien / faire le point sur le loyer envisageable et la mise en location / vous présenter les modalités de notre gestion locative / identifier les dossiers sur lesquels nous pourrions collaborer].
+
+Je vous joins notre plaquette commerciale et vous laisse le lien vers notre site ${WEBSITE} pour découvrir notre accompagnement.
+
+Choisir un créneau pour en parler : [lien de votre agenda]
+
+Dans l’attente de votre retour,
+
+Bien cordialement,`},
+ {g:'Mails commerciaux',n:'Troisième relance commerciale',s:'Dernière relance – votre projet',t:`Bonjour,
+
+Je me permets de revenir une dernière fois vers vous au sujet de [votre projet / notre proposition de collaboration]. Si le sujet est toujours d’actualité, je serais ravi d’en parler avec vous.
+
+Je vous joins à nouveau notre plaquette commerciale et vous laisse nos coordonnées ainsi que le lien vers notre site ${WEBSITE}, si vous souhaitez reprendre contact plus tard.
+
+Choisir un créneau dans mon agenda : [lien de votre agenda]
+
+Vous pouvez aussi me répondre en quelques mots si le projet a évolué ou si vous préférez que je revienne vers vous à une autre date.
+
+Dans l’attente de votre retour,
+
+Bien cordialement,`},
+ {g:'Mails commerciaux',n:'Mail après visite',s:'Suite à notre visite',t:`Bonjour,
+
+J’ai eu plaisir à vous faire découvrir ce bien. Comme convenu, vous trouverez en pièces jointes les documents qui vous permettront d’en savoir plus et de poursuivre votre réflexion.
+
+Je vous propose un court échange téléphonique pour revenir sur ce qui vous a plu lors de la visite, répondre à vos questions et voir ensemble dans quelle mesure le bien correspond à votre projet. Si vous souhaitez le revoir ou avancer sur une offre, nous pourrons également en parler à cette occasion.
+
+Choisir un créneau dans mon agenda : [lien de votre agenda]
+
+Au plaisir d’échanger avec vous,
+
+Bien cordialement,`},
+ {g:'Développement · confidentiel',n:'Échange confidentiel gestion locative',s:'Échange confidentiel gestion locative',t:`Bonsoir,
+
+J’espère que vous allez bien.
+
+Je me permets de vous contacter dans le cadre du développement de notre activité d’administration de biens à Paris.
+
+Dans une logique de croissance, nous étudions ponctuellement des opportunités de rapprochement avec des cabinets disposant d’un portefeuille de gestion cohérent et d’une implantation qualitative.
+
+Nous attachons une attention particulière à la continuité des équipes, à la relation client ainsi qu’à la préservation de l’identité du cabinet.
+
+Je ne sais pas si ce sujet peut trouver un écho chez vous, aujourd’hui ou à moyen terme, mais si une réflexion autour de l’avenir de votre structure, d’un adossement ou d’une éventuelle transmission devait être envisagée, je serais ravi d’en échanger avec vous de manière totalement confidentielle.
+
+Au plaisir d’échanger si le sujet peut vous intéresser.
+
+Bien cordialement,`},
+ {g:'Développement · confidentiel',n:'Courrier rachat de société',s:'Échange confidentiel entre confrères',t:`Cher Confrère, chère Consœur,
+
+Je me permets de vous écrire à titre personnel et confidentiel. Je dirige Mon-agence.fr, une agence immobilière indépendante implantée à Paris dans le 16ᵉ arrondissement et active dans l’ouest parisien. Nous accompagnons nos clients en transaction, en location, en gestion locative et en syndic de copropriété.
+
+Si vous envisagez, aujourd’hui ou à plus long terme, de transmettre votre cabinet ou de céder votre portefeuille de gestion locative ou de syndic, je serais heureux d’en discuter directement avec vous.
+
+Dans un projet de transmission, j’attache une importance particulière à la continuité du service et à la relation de confiance que vous avez bâtie avec vos bailleurs et vos copropriétaires. La place de vos collaborateurs et le rythme de la transition sont aussi des sujets que je souhaiterais aborder avec vous dès les premiers échanges.
+
+Même si votre réflexion en est à ses débuts, ce serait un plaisir de faire votre connaissance autour d’un café ou lors d’un bref appel, à votre convenance. Auriez-vous un créneau dans les prochaines semaines ? Notre échange restera bien entendu strictement confidentiel.
+
+Bien confraternellement,`},
+ {g:'Développement · confidentiel',n:'Message court rachat (LinkedIn / WhatsApp)',s:'Message confidentiel',t:`Bonjour [Prénom],
+
+Je dirige Mon-agence.fr, agence indépendante spécialisée notamment en gestion locative et en syndic à Paris et dans l’ouest parisien.
+
+Si vous envisagez à terme de transmettre votre cabinet ou de céder votre portefeuille de gestion ou de syndic, je serais heureux d’en parler avec vous en toute confidentialité, même si votre réflexion en est à ses débuts.
+
+Seriez-vous disponible prochainement pour un café ou un bref appel ?
+
+Bien confraternellement,`},
+ {g:'À ajouter',n:'Courrier location',todo:1},
+ {g:'À ajouter',n:'Plaquette Mona',todo:1}];
+$('#docs').innerHTML=[...new Set(DOCS.map(d=>d.g))].map(g=>`<div class="muted" style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:8px 0 2px">${g}</div>`+DOCS.map((d,i)=>d.g===g?`<button type="button" data-doc="${i}"${d.todo?' style="color:#8A8B8E"':''}>${d.n}</button>`:'').join('')).join('');
+function docModal(d){if(d.todo)return modal(d.n,`<p class="muted">Ce document n’a pas encore été fourni. Envoyez-le à Claude pour l’ajouter ici.</p><div class="mfoot"><button type="button" class="btn" data-close>Fermer</button></div>`);
+ if(d.img)return modal(d.n,`<img src="${d.img}" alt="${esc(d.n)}" style="width:100%;height:auto;display:block;border:1px solid #EDEDEE"><div class="mfoot"><button type="button" class="btn" data-close>Fermer</button><a class="btn" href="${d.img}" target="_blank" rel="noopener">Ouvrir en grand</a><a class="btn pri" href="${d.img}" download="${esc(d.n)}.jpg">Télécharger</a></div>`);
+ modal(d.n,`<label class="field">Objet<input id="docS" value="${esc(d.s||'')}" readonly></label><div id="docT" style="white-space:pre-wrap;border:1px solid #EDEDEE;background:#FAFAFA;padding:14px 16px;margin-top:10px;max-height:52vh;overflow:auto;line-height:1.5">${esc(d.t)}</div><p class="muted" style="font-size:12px;margin-top:8px">Votre signature Outlook s’ajoute automatiquement à l’envoi. Remplacez les éléments entre crochets avant d’envoyer.</p><div class="mfoot"><button type="button" class="btn" data-close>Fermer</button><button type="button" class="btn" data-dcopy="s">Copier l’objet</button><button type="button" class="btn pri" data-dcopy="t">Copier le texte</button></div>`);
+ $$('[data-dcopy]').forEach(b=>b.onclick=()=>{const v=b.dataset.dcopy==='s'?d.s:d.t;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Copié'),()=>{const r=document.createRange();r.selectNodeContents($('#docT'));getSelection().removeAllRanges();getSelection().addRange(r);toast('Texte sélectionné : Ctrl + C')})})}
 const TASKS=[{t:'Valider le Reel du 3 pièces',d:D(0),done:false},{t:'Envoyer la newsletter à la relecture',d:D(2),done:false},{t:'Rappeler l’étude notariale',d:D(-1),done:false},{t:'Mettre à jour les liens commerciaux',d:'',done:true}];
 let tTab=0;
 function drawTasks(){const L=TASKS.map((t,i)=>({...t,i})).filter(t=>t.done===!!tTab);$('#tList').innerHTML=L.map(t=>`<div class="item${t.done?' done':''}"><input type="checkbox" id="tk${t.i}" ${t.done?'checked':''}><label for="tk${t.i}">${esc(t.t)}${t.d?`<br><span class="muted ${!t.done&&diff(t.d)<0?'late':''}">${fmt(t.d)}</span>`:''}</label><button type="button" class="btn sm" data-tedit="${t.i}" style="margin-left:auto;flex:none">Modifier</button></div>`).join('')||'<p class="muted" style="margin-top:14px">Rien ici.</p>'}
@@ -960,7 +1092,7 @@ document.addEventListener('click',e=>{const t=e.target;let x;
  if(x=t.closest('[data-tool]')){$('#tools').classList.remove('on');$('#tools2').classList.remove('on');TOOLS[x.dataset.tool]();return}
  if(x=t.closest('[data-copy]')){const u=LIENS[+x.dataset.copy][1];copyTxt(u);return}
  if(x=t.closest('[data-copytxt]')){const el=document.getElementById(x.dataset.copytxt);copyTxt(el?el.value:'');return}
- if(x=t.closest('[data-doc]')){const n=DOCS[+x.dataset.doc];$('#tools').classList.remove('on');modal(n,`<div class="drop" style="min-height:200px;display:flex;align-items:center;justify-content:center">Aperçu de « ${esc(n)} »<br>(fichier du pilote d’origine, à relier)</div><div class="mfoot"><button type="button" class="btn" data-close>Fermer</button></div>`);return}
+ if(x=t.closest('[data-doc]')){$('#tools').classList.remove('on');docModal(DOCS[+x.dataset.doc]);return}
  if(x=t.closest('[data-mdone]')){const m=curMissions().find(m=>m.id===x.dataset.mdone);if(!m)return;G.done[m.id]=1;
   if(m.fn)m.fn();else{if(m.rec){const r=R.find(r=>r.id===m.rec);if(m.act==='valider')r.status=CFG[r.act].statuses[CFG[r.act].statuses.indexOf('À valider')+1];else if(isLate(r))r.date=D(2)}if(m.go==='rapports'){const p=PIL.find(p=>'p'+p.p===m.id);if(p)p.s='Relancé'}}
   saveG();gain(m.xp,'mission accomplie');if(curMissions().every(q=>G.done[q.id])){confetti();if(!G.badges.includes('zero'))G.badges.push('zero');saveG()}render();return}
