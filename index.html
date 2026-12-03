@@ -242,7 +242,7 @@ details.fold summary{font-weight:400;cursor:pointer;color:#2F3033;text-transform
 #tools #liens,#tools #docs{display:flex;flex-direction:column;gap:4px;position:static;box-shadow:none;border:0;padding:0;min-width:0}
 #tools .row{display:flex;gap:4px}#tools .row a{flex:1}
 #tools .cp{border:1px solid #CFCFD1;background:#fff;font:inherit;font-size:11px;font-weight:400;text-transform:uppercase;padding:0 10px;cursor:pointer}
-#tools #docs button{min-height:40px;background:#F8F8F8;border:1px solid #EDEDEE;text-align:left;padding:0 12px;font:inherit;font-weight:400;cursor:pointer}
+#tools2 .pdocs{display:flex;flex-direction:column;gap:4px}#tools2 .pdocs button,#tools #docs button{min-height:40px;background:#F8F8F8;border:1px solid #EDEDEE;text-align:left;padding:0 12px;font:inherit;font-weight:400;cursor:pointer}
 .auto-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:10px 12px;background:#E4F1F3;border:1px solid #B5DCE3;font-size:14px}
 .conf{position:fixed;top:-12px;width:10px;height:14px;z-index:70;pointer-events:none;animation:fall 1.4s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.7}}
@@ -1026,6 +1026,101 @@ Bien confraternellement,`},
  {g:'À ajouter',n:'Courrier location',todo:1},
  {g:'À ajouter',n:'Plaquette Mona',todo:1}];
 $('#docs').innerHTML=[...new Set(DOCS.map(d=>d.g))].map(g=>`<div class="muted" style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:8px 0 2px">${g}</div>`+DOCS.map((d,i)=>d.g===g?`<button type="button" data-doc="${i}"${d.todo?' style="color:#8A8B8E"':''}>${d.n}</button>`:'').join('')).join('');
+const PDOCS={gestion:[
+ {g:'Mails locataires',n:'Bienvenue dans votre logement',s:'Bienvenue dans votre logement – Votre service Gestion Mon-agence.fr',t:`Bonjour,
+
+Bienvenue dans votre nouveau logement !
+
+Toute l'équipe de Mon-agence.fr est heureuse de vous accompagner dans votre location et vous souhaite une excellente installation.
+
+Afin de faciliter nos échanges et d'assurer un suivi efficace de vos demandes tout au long de votre location, nous vous invitons à prendre connaissance des informations suivantes.
+
+📩 Une seule adresse pour toutes vos demandes
+Pour toute question ou demande concernant votre logement (problème technique, entretien, travaux, questions administratives, etc.), nous vous remercions de bien vouloir nous contacter exclusivement par e-mail à l'adresse suivante :
+gestion@mon-agence.fr
+
+Cette adresse permet à notre équipe de centraliser les demandes, d'en assurer la traçabilité et de vous apporter une réponse adaptée dans les meilleurs délais.
+
+Notre équipe prendra connaissance de votre message et reviendra vers vous dès qu'elle disposera d'éléments à vous communiquer ou si des informations complémentaires sont nécessaires.
+
+🔧 Vous rencontrez un problème technique ?
+Afin de nous permettre de traiter votre demande efficacement, merci de préciser dans votre e-mail :
+• L'adresse complète de votre logement et votre numéro de téléphone.
+• Une description précise du problème, en indiquant l'équipement concerné, la date d'apparition et les conséquences constatées.
+• Des photos ou vidéos illustrant le problème, si possible.
+• Vos disponibilités si une intervention sur place est nécessaire.
+
+Ces informations nous permettront d'identifier rapidement le bon interlocuteur et d'organiser les éventuelles interventions.
+
+🏠 Entretien et réparations du logement
+Nous vous rappelons que l'entretien courant du logement ainsi que les petites réparations locatives relèvent généralement de la responsabilité du locataire, sous réserve des exceptions prévues par la réglementation, notamment en cas de vétusté.
+
+Lorsqu'une intervention est nécessaire, la prise en charge des frais dépend de l'origine du problème et des responsabilités de chacun. Si des frais vous incombent, nous vous en préciserons le motif et le montant, justificatifs à l'appui.
+
+🚨 En cas d'urgence
+En cas de situation urgente nécessitant une intervention rapide, nous vous invitons à nous adresser un e-mail à gestion@mon-agence.fr et à contacter également notre agence au 01 77 37 06 30.
+
+Notre engagement
+Notre objectif est de vous accompagner tout au long de votre location en assurant une gestion sérieuse, organisée et transparente de votre logement.
+
+Nous vous remercions par avance de votre collaboration et vous souhaitons une très bonne installation.
+
+Bien cordialement,`},
+ {g:'Mails locataires',n:'Réception du congé du locataire',s:'Réception de votre congé et préparation de votre départ – [Adresse]',t:`Bonjour,
+
+Nous vous confirmons la réception de votre congé pour le logement situé [adresse]. Votre préavis prendra fin le [date].
+
+Pour que nous puissions organiser l’état des lieux de sortie et la remise des clés, merci de nous indiquer la date à laquelle vous prévoyez de libérer le logement.
+
+Avant le rendez-vous, nous vous invitons à reprendre votre état des lieux d’entrée et à effectuer les réparations ou remplacements qui vous incombent. Merci de prévoir le nettoyage du logement et de ses annexes, ainsi que la restitution de l’ensemble des clés, badges et télécommandes. Si des réparations à votre charge restent à effectuer après votre départ, les frais correspondants pourront être déduits de votre dépôt de garantie, sur justificatifs.
+
+Si vous avez constaté des dysfonctionnements dans le logement ou sur ses équipements, merci de nous les signaler dès à présent. Nous pourrons ainsi engager les démarches nécessaires avant la remise en location.
+
+Le dernier loyer et les charges restent à régler selon les modalités habituelles. Votre dépôt de garantie sera traité séparément, après la remise des clés et la comparaison des états des lieux d’entrée et de sortie.
+
+Enfin, merci de nous communiquer votre nouvelle adresse et de nous confirmer vos coordonnées bancaires pour le versement de la somme à vous restituer.
+
+Nous restons à votre disposition pour préparer votre départ.
+
+Bien cordialement,`},
+ {g:'Mails propriétaires',n:'Bienvenue au propriétaire bailleur',s:'Bienvenue chez Mon-agence.fr – Gestion et protection de votre bien',t:`Bonjour,
+
+Nous sommes heureux de vous compter parmi les propriétaires bailleurs qui nous font confiance. Merci de nous avoir confié la gestion de votre bien.
+
+Notre équipe sera votre interlocutrice au quotidien, du suivi des loyers aux demandes de votre locataire. Nous vous tiendrons informé des démarches concernant votre bien et vous consulterons lorsqu’une décision sera nécessaire.
+
+Pour finaliser la mise en place de votre gestion, merci de nous transmettre les éléments que vous n’avez pas encore communiqués à notre équipe.
+• Pour le versement de vos loyers : votre RIB.
+• Pour le suivi des charges : le dernier avis de taxe foncière et, si le bien est en copropriété, les coordonnées du syndic, le dernier appel de fonds et le dernier décompte annuel des charges.
+• Si votre bien est déjà loué : le bail et ses annexes, l’état des lieux d’entrée et le montant du dépôt de garantie, en nous précisant qui le détient.
+
+Si votre bien est en copropriété, indiquez-nous également si vous souhaitez régler directement les appels de fonds du syndic ou nous en confier le règlement dans le cadre du mandat.
+
+Profitons de la mise en place de votre gestion pour protéger votre bien et vos revenus locatifs.
+
+Nous vous proposons une assurance propriétaire non occupant (PNO) pour couvrir votre bien selon les garanties choisies et, sous réserve d’éligibilité, une garantie loyers impayés (GLI) pour protéger vos revenus en cas d’impayé.
+
+Si vous disposez déjà d’une PNO, vous pouvez nous adresser votre attestation et, si vous l’avez sous la main, le tableau des garanties. Nous pourrons en tenir compte dans notre proposition. Si vous conservez votre contrat actuel, pensez à informer votre assureur que Mon-agence.fr est votre mandataire afin de faciliter les déclarations de sinistre pour votre compte.
+
+Pour recevoir une proposition chiffrée, répondez simplement à ce mail en nous indiquant « PNO », « GLI » ou « les deux ». Nous reviendrons vers vous avec les tarifs, les garanties et les conditions de souscription.
+
+Au plaisir de vous accompagner,`},
+ {g:'Mails propriétaires',n:'Congé des locataires (au propriétaire)',s:'Congé de vos locataires – Remise en location et restitution du dépôt de garantie',t:`Bonjour,
+
+Nous revenons vers vous au sujet de votre logement situé [adresse]. Vos locataires, [noms], nous ont donné congé et leur préavis prendra fin le [date].
+
+Pour préparer la remise en location dans les meilleures conditions, notre collègue du service location prendra contact avec eux afin d’organiser les visites. De notre côté, nous conviendrons avec eux d’un rendez-vous pour l’état des lieux de sortie et la remise des clés. Nous ferons également le point avec eux sur le règlement du dernier loyer et des charges. Nous vous tiendrons informé de l’avancement de ces démarches.
+
+Le dépôt de garantie de [montant] € vous a été reversé au cours du premier mois de gestion. Pour vous simplifier les démarches, nous pouvons nous charger de sa restitution à vos locataires.
+
+Si cette solution vous convient, nous conserverons temporairement le dernier loyer encaissé afin de verser à vos locataires le montant qui leur revient, après déduction des éventuelles retenues justifiées. Nous vous reverserons le solde du loyer, s’il y en a un. Si le dernier loyer ne suffit pas à couvrir le remboursement, nous vous indiquerons le complément à nous verser.
+
+Si vous préférez effectuer le remboursement directement, nous vous accompagnerons également dans cette démarche. Après comparaison des états des lieux, nous vous communiquerons le montant à restituer, les éventuels justificatifs de retenue et la date limite de remboursement. À compter de la remise des clés, le délai est d’un mois maximum si l’état des lieux de sortie est conforme à celui d’entrée, et de deux mois maximum s’il fait apparaître des différences.
+
+Merci de nous indiquer la solution qui vous convient le mieux. Nous restons à votre disposition si vous souhaitez en échanger.
+
+Bien cordialement,`}]};
+const docList=(arr,attr)=>[...new Set(arr.map(d=>d.g))].map(g=>`<div class="muted" style="font-size:11px;letter-spacing:.06em;text-transform:uppercase;margin:8px 0 2px">${g}</div>`+arr.map((d,i)=>d.g===g?`<button type="button" ${attr}="${i}">${d.n}</button>`:'').join('')).join('');
 function docModal(d){if(d.todo)return modal(d.n,`<p class="muted">Ce document n’a pas encore été fourni. Envoyez-le à Claude pour l’ajouter ici.</p><div class="mfoot"><button type="button" class="btn" data-close>Fermer</button></div>`);
  if(d.img)return modal(d.n,`<img src="${d.img}" alt="${esc(d.n)}" style="width:100%;height:auto;display:block;border:1px solid #EDEDEE"><div class="mfoot"><button type="button" class="btn" data-close>Fermer</button><a class="btn" href="${d.img}" target="_blank" rel="noopener">Ouvrir en grand</a><a class="btn pri" href="${d.img}" download="${esc(d.n)}.jpg">Télécharger</a></div>`);
  modal(d.n,`<label class="field">Objet<input id="docS" value="${esc(d.s||'')}" readonly></label><div id="docT" style="white-space:pre-wrap;border:1px solid #EDEDEE;background:#FAFAFA;padding:14px 16px;margin-top:10px;max-height:52vh;overflow:auto;line-height:1.5">${esc(d.t)}</div><p class="muted" style="font-size:12px;margin-top:8px">Votre signature Outlook s’ajoute automatiquement à l’envoi. Remplacez les éléments entre crochets avant d’envoyer.</p><div class="mfoot"><button type="button" class="btn" data-close>Fermer</button><button type="button" class="btn" data-dcopy="s">Copier l’objet</button><button type="button" class="btn pri" data-dcopy="t">Copier le texte</button></div>`);
@@ -1078,7 +1173,7 @@ $$('[data-acc]').forEach(b=>b.onclick=()=>login(b.dataset.acc));
 window.addEventListener('hashchange',()=>{route();window.scrollTo({top:0})});
 function openTools(){if(curP==='support'){$('#tools').classList.add('on');$('#tClose2').focus();return}
  const L={inside:[['La Poste','https://www.laposte.fr/'],['Pappers Immobilier','https://immobilier.pappers.fr/'],['Hektor','https://www.la-boite-immo.com/logiciel-immobilier'],['Pigimmo','https://www.pigimmo.com/']],gestion:GE.links,vente:[['Hektor','https://www.la-boite-immo.com/logiciel-immobilier'],['SeLoger Pro','https://myselogerpro.com/dashboard']],location:[['Hektor','https://www.la-boite-immo.com/logiciel-immobilier']]}[curP]||[];
- $('#t2body').innerHTML=`<h4>Actions rapides</h4><div class="tool"><button type="button" data-opentasks>Mes tâches</button><button type="button" data-tool="ecrire">Écrire à l’équipe</button><a href="https://teams.cloud.microsoft/" target="_blank" rel="noopener">Chat Teams ↗</a><button type="button" data-spsvc>SharePoint</button>${curP==='inside'?'<button type="button" data-toast="Plaquettes de biens : dossier SharePoint (lien à brancher)">Plaquettes de biens</button><button type="button" data-toast="Flamme rouge : repris du pilote actuel (à préciser)">Flamme rouge</button>':''}${curP==='vente'||curP==='inside'?'<button type="button" data-tool="estim">Estimation rapide</button>':''}<button type="button" data-tool="bien">Vie du bien</button></div><h4>Liens utiles</h4><div class="tool">${L.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div>`;
+ $('#t2body').innerHTML=`<h4>Actions rapides</h4><div class="tool"><button type="button" data-opentasks>Mes tâches</button><button type="button" data-tool="ecrire">Écrire à l’équipe</button><a href="https://teams.cloud.microsoft/" target="_blank" rel="noopener">Chat Teams ↗</a><button type="button" data-spsvc>SharePoint</button>${curP==='inside'?'<button type="button" data-toast="Plaquettes de biens : dossier SharePoint (lien à brancher)">Plaquettes de biens</button><button type="button" data-toast="Flamme rouge : repris du pilote actuel (à préciser)">Flamme rouge</button>':''}${curP==='vente'||curP==='inside'?'<button type="button" data-tool="estim">Estimation rapide</button>':''}<button type="button" data-tool="bien">Vie du bien</button></div>${PDOCS[curP]?`<h4>Documents</h4><div class="pdocs">${docList(PDOCS[curP],'data-pdoc')}</div>`:''}<h4>Liens utiles</h4><div class="tool">${L.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')}</div>`;
  $('#tools2').classList.add('on');$('#tClose3').focus()}
 $('#tClose2').onclick=()=>$('#tools').classList.remove('on');$('#tClose3').onclick=()=>$('#tools2').classList.remove('on');
 const openTasksFn=()=>{$('#tools').classList.remove('on');$('#tools2').classList.remove('on');$('#tasks').classList.add('on');drawTasks();$('#tTxt').focus()};
@@ -1092,6 +1187,7 @@ document.addEventListener('click',e=>{const t=e.target;let x;
  if(x=t.closest('[data-tool]')){$('#tools').classList.remove('on');$('#tools2').classList.remove('on');TOOLS[x.dataset.tool]();return}
  if(x=t.closest('[data-copy]')){const u=LIENS[+x.dataset.copy][1];copyTxt(u);return}
  if(x=t.closest('[data-copytxt]')){const el=document.getElementById(x.dataset.copytxt);copyTxt(el?el.value:'');return}
+ if(x=t.closest('[data-pdoc]')){$('#tools2').classList.remove('on');docModal(PDOCS[curP][+x.dataset.pdoc]);return}
  if(x=t.closest('[data-doc]')){$('#tools').classList.remove('on');docModal(DOCS[+x.dataset.doc]);return}
  if(x=t.closest('[data-mdone]')){const m=curMissions().find(m=>m.id===x.dataset.mdone);if(!m)return;G.done[m.id]=1;
   if(m.fn)m.fn();else{if(m.rec){const r=R.find(r=>r.id===m.rec);if(m.act==='valider')r.status=CFG[r.act].statuses[CFG[r.act].statuses.indexOf('À valider')+1];else if(isLate(r))r.date=D(2)}if(m.go==='rapports'){const p=PIL.find(p=>'p'+p.p===m.id);if(p)p.s='Relancé'}}
