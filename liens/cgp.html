@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Votre profil investisseur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Questionnaire profil investisseur — marque blanche (aucune couleur ni logo d'agence) */
+:root{--bg:#F4F1EA;--card:#FFFFFF;--ink:#1D2B27;--mut:#5B6762;--line:#DCD6CA;--acc:#1F5A4C;--acc2:#E4EEE9;--warm:#C9A25E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0;line-height:1.12;text-wrap:balance}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,36px)}
+header{padding:22px 0}
+.mark{display:flex;align-items:center;gap:12px;font-weight:600}
+.mark i{width:38px;height:38px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
+.mark i svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mark small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;padding:18px 0 34px}
+.intro h1{font-size:clamp(32px,5vw,50px)}
+.intro p{color:var(--mut);font-size:17px;max-width:520px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.facts li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px}
+.art{position:relative;aspect-ratio:5/4;border-radius:22px;background:linear-gradient(160deg,#2A6E5D,#173F36);overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,36px);box-shadow:0 18px 40px rgba(29,43,39,.07);margin-bottom:56px}
+.prog{display:flex;gap:6px;margin-bottom:8px}
+.prog span{flex:1;height:6px;border-radius:6px;background:var(--line);transition:background .3s}
+.prog span.on{background:var(--acc)}
+.stepl{font-size:14px;color:var(--mut);margin:0 0 18px}
+.step{display:none}.step.on{display:block}
+.step h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+.step>p{color:var(--mut);margin:0 0 20px}
+.q{margin:0 0 22px;border:0;padding:0}
+.q legend,.q>label.t{font-weight:600;margin-bottom:10px;display:block;padding:0}
+.q .hint{font-weight:400;color:var(--mut);font-size:14px}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0}
+.opt span{display:flex;align-items:center;min-height:50px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
+.opt input:checked+span{border-color:var(--acc);background:var(--acc2);font-weight:600}
+.opt input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
+.opt span:hover{border-color:#9FB8AF}
+.grid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.f label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+.f textarea{min-height:90px}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut);margin-top:16px}
+.consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
+.btn{min-height:50px;padding:0 24px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.err{color:#A3321F;font-size:14px;min-height:20px;margin-top:10px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.gauge{width:100%;max-width:340px;margin:0 auto;display:block}
+.prof{font-family:Fraunces,Georgia,serif;font-size:clamp(34px,5vw,46px);color:var(--acc)}
+.bars{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.bar b{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
+.bar div{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:8px;background:var(--acc);border-radius:8px}
+.ok{background:var(--acc2);border-radius:14px;padding:14px 16px;margin-top:18px}
+.legal{font-size:13px;color:var(--mut);margin-top:20px}
+footer{padding:0 0 40px;font-size:13px;color:var(--mut)}
+@media(max-width:800px){.intro,.res{grid-template-columns:1fr}.art{max-height:240px;aspect-ratio:auto;height:220px}}
+@media(prefers-reduced-motion:reduce){.prog span,.opt span{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap"><div class="mark"><i><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M6 16l4-5 3 3 5-7"/></svg></i><span id="brand">Conseil en gestion de patrimoine<small id="brandSub">Bilan patrimonial offert</small></span></div></header>
+
+<main class="wrap">
+ <section class="intro" id="intro">
+  <div>
+   <h1>Quel investisseur êtes-vous&nbsp;?</h1>
+   <p>Répondez à quelques questions sur votre situation, vos objectifs et votre rapport au risque. Vous obtenez votre profil tout de suite, et un conseiller vous recontacte pour en parler, sans engagement.</p>
+   <ul class="facts"><li>5 minutes</li><li>6 étapes</li><li>Résultat immédiat</li><li>Sans engagement</li></ul>
+  </div>
+  <div class="art" aria-hidden="true">
+   <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E8D3A4"/><stop offset="1" stop-color="#C9A25E"/></linearGradient></defs>
+    <circle cx="390" cy="90" r="46" fill="#E8D3A4" opacity=".9"/>
+    <path d="M0 330 C90 300 140 250 210 260 S330 200 400 150 S470 110 500 100 V400 H0Z" fill="#ffffff" opacity=".08"/>
+    <g fill="url(#g1)">
+     <rect x="70" y="260" width="48" height="90" rx="6"/><rect x="140" y="225" width="48" height="125" rx="6"/>
+     <rect x="210" y="190" width="48" height="160" rx="6"/><rect x="280" y="150" width="48" height="200" rx="6"/>
+     <rect x="350" y="115" width="48" height="235" rx="6"/>
+    </g>
+    <g fill="#ffffff" opacity=".18"><rect x="70" y="260" width="10" height="90"/><rect x="140" y="225" width="10" height="125"/><rect x="210" y="190" width="10" height="160"/><rect x="280" y="150" width="10" height="200"/><rect x="350" y="115" width="10" height="235"/></g>
+    <path d="M60 250 L160 205 L230 175 L300 135 L410 90" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="410" cy="90" r="8" fill="#fff"/>
+    <rect x="0" y="350" width="500" height="50" fill="#123129"/>
+   </svg>
+  </div>
+ </section>
+
+ <section class="box" aria-live="polite">
+  <div class="prog" id="prog"></div>
+  <p class="stepl" id="stepl"></p>
+  <form id="form" novalidate>
+   <div id="steps"></div>
+   <p class="err" id="err" role="alert"></p>
+   <div class="nav"><button type="button" class="btn" id="prev">← Retour</button><button type="button" class="btn pri" id="next">Continuer →</button></div>
+  </form>
+  <div id="result" hidden></div>
+ </section>
+</main>
+<footer class="wrap">Les informations recueillies servent uniquement à vous recontacter au sujet de votre projet. Ce questionnaire donne une indication et ne constitue pas un conseil en investissement.</footer>
+
+<script>
+{
+/* ===== RÉGLAGES (marque blanche) =====
+   brand / sub : nom affiché en haut (laisser générique pour la marque blanche)
+   leadsTo     : adresse e-mail qui reçoit les leads
+   Paramètres d'URL possibles : ?marque=...&email=... pour une version par partenaire */
+const P=new URLSearchParams(location.search);
+const CFG={brand:P.get('marque')||'Conseil en gestion de patrimoine',sub:'Bilan patrimonial offert',leadsTo:P.get('email')||'contact@mon-agence.fr'};
+document.getElementById('brand').firstChild.textContent=CFG.brand;
+
+const S=[
+ {t:'Votre situation',d:'Pour situer votre projet.',q:[
+  {k:'age',l:'Votre âge',o:['Moins de 30 ans','30 à 44 ans','45 à 59 ans','60 à 74 ans','75 ans et plus']},
+  {k:'famille',l:'Situation familiale',o:['Célibataire','En couple, sans enfant','En couple, avec enfants','Seul(e), avec enfants']},
+  {k:'statut',l:'Situation professionnelle',o:['Salarié(e)','Chef d’entreprise','Profession libérale','Fonctionnaire','Retraité(e)','Autre']}]},
+ {t:'Votre patrimoine',d:'Des fourchettes suffisent.',q:[
+  {k:'revenus',l:'Revenus nets annuels du foyer',o:['Moins de 50 000 €','50 000 à 100 000 €','100 000 à 200 000 €','Plus de 200 000 €']},
+  {k:'patrimoine',l:'Patrimoine total estimé',o:['Moins de 150 000 €','150 000 à 500 000 €','500 000 à 1,5 M€','Plus de 1,5 M€']},
+  {k:'immo',l:'Part de l’immobilier dans votre patrimoine',o:['Moins d’un tiers','Entre un tiers et deux tiers','Plus des deux tiers']},
+  {k:'invest',l:'Montant que vous envisagez d’investir',o:['Moins de 20 000 €','20 000 à 100 000 €','100 000 à 500 000 €','Plus de 500 000 €']}]},
+ {t:'Vos objectifs',d:'Plusieurs réponses possibles.',q:[
+  {k:'objectifs',l:'Ce que vous recherchez',m:1,o:['Préparer ma retraite','Percevoir des revenus complémentaires','Réduire mes impôts','Faire fructifier mon capital','Transmettre mon patrimoine','Financer un projet immobilier']},
+  {k:'horizon',l:'Dans combien de temps aurez-vous besoin de cet argent ?',o:['Moins de 3 ans','3 à 8 ans','8 à 15 ans','Plus de 15 ans'],s:[0,1,2,3]}]},
+ {t:'Vos connaissances',d:'Il n’y a pas de mauvaise réponse.',q:[
+  {k:'produits',l:'Les placements que vous détenez ou avez déjà détenus',m:1,o:['Livrets, fonds euros','Assurance-vie en unités de compte','SCPI','Actions, ETF','PER','Private equity','Aucun']},
+  {k:'connaissance',l:'Comment jugez-vous vos connaissances financières ?',o:['Débutant','Notions de base','Bonnes connaissances','Expert'],s:[0,1,2,3]}]},
+ {t:'Votre rapport au risque',d:'La question la plus importante pour définir votre profil.',q:[
+  {k:'baisse',l:'Vos placements perdent 20 % en quelques mois. Que faites-vous ?',o:['Je vends tout','Je vends une partie','J’attends que ça remonte','J’en profite pour investir plus'],s:[0,1,2,3]},
+  {k:'perte',l:'Quelle perte temporaire pouvez-vous accepter sur la somme investie ?',o:['Aucune','Jusqu’à 10 %','Jusqu’à 25 %','Plus de 25 %'],s:[0,1,2,3]},
+  {k:'precaution',l:'Votre épargne disponible en cas d’imprévu',o:['Moins de 3 mois de dépenses','3 à 6 mois','6 à 12 mois','Plus de 12 mois'],s:[0,1,2,3]},
+  {k:'esg',l:'Souhaitez-vous des placements responsables (ESG) ?',o:['Oui, c’est important','Si possible','Ce n’est pas un critère']}]},
+ {t:'Recevez votre profil',d:'Un conseiller vous recontacte pour en parler.',contact:1}
+];
+const A={};let cur=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+$('prog').innerHTML=S.map(()=>'<span></span>').join('');
+$('steps').innerHTML=S.map((s,i)=>'<div class="step" data-i="'+i+'"><h2>'+s.t+'</h2><p>'+s.d+'</p>'+(s.contact?contactHTML():s.q.map(q=>'<fieldset class="q"><legend>'+q.l+(q.m?' <span class="hint">(plusieurs choix)</span>':'')+'</legend><div class="opts">'+q.o.map((o,j)=>'<label class="opt"><input type="'+(q.m?'checkbox':'radio')+'" name="'+q.k+'" value="'+j+'"><span>'+o+'</span></label>').join('')+'</div></fieldset>').join(''))+'</div>').join('');
+function contactHTML(){return '<div class="grid2">'+
+ [['prenom','Prénom','text','given-name'],['nom','Nom','text','family-name'],['email','E-mail','email','email'],['tel','Téléphone','tel','tel'],['cp','Code postal','text','postal-code']].map(f=>'<div class="f"><label for="c-'+f[0]+'">'+f[1]+'</label><input id="c-'+f[0]+'" name="'+f[0]+'" type="'+f[2]+'" autocomplete="'+f[3]+'"'+(f[0]==='cp'?' inputmode="numeric" maxlength="5"':'')+'></div>').join('')+
+ '<div class="f"><label for="c-rappel">Meilleur moment pour vous rappeler</label><select id="c-rappel" name="rappel"><option>Indifférent</option><option>Le matin</option><option>Le midi</option><option>L’après-midi</option><option>En soirée</option></select></div></div>'+
+ '<div class="f" style="margin-top:14px"><label for="c-msg">Votre projet en quelques mots (facultatif)</label><textarea id="c-msg" name="msg"></textarea></div>'+
+ '<label class="consent"><input type="checkbox" id="c-ok"><span>J’accepte d’être recontacté(e) par un conseiller au sujet de mon projet. Mes données ne sont pas cédées à des tiers.</span></label>';}
+
+function show(){
+ document.querySelectorAll('.step').forEach(e=>e.classList.toggle('on',+e.dataset.i===cur));
+ document.querySelectorAll('#prog span').forEach((e,i)=>e.classList.toggle('on',i<=cur));
+ $('stepl').textContent='Étape '+(cur+1)+' sur '+S.length;
+ $('prev').style.visibility=cur?'visible':'hidden';
+ $('next').textContent=cur===S.length-1?'Voir mon profil →':'Continuer →';
+ $('err').textContent='';
+}
+function read(i){
+ const s=S[i];if(s.contact)return true;
+ for(const q of s.q){
+  const v=[...document.querySelectorAll('[name="'+q.k+'"]:checked')].map(x=>+x.value);
+  if(!v.length){$('err').textContent='Merci de répondre à : « '+q.l+' »';return false}
+  A[q.k]=q.m?v:v[0];
+ }
+ return true;
+}
+function score(){
+ const g=k=>(S.flatMap(s=>s.q||[]).find(q=>q.k===k).s||[])[A[k]]??0;
+ const appetit=(g('baisse')+g('perte'))/6;                       /* goût du risque 0..1 */
+ const capacite=(g('horizon')+g('precaution'))/6;                /* capacité à subir des pertes 0..1 */
+ const connaissance=(g('connaissance')+Math.min(3,(A.produits||[]).filter(x=>x!==6).length*.75))/6;
+ const retenu=Math.min(appetit,capacite);                        /* on retient le plus prudent des deux */
+ const n=retenu<.3?0:retenu<.55?1:retenu<.8?2:3;
+ return {appetit,capacite,connaissance,n};
+}
+const PROF=[
+ ['Prudent','Vous privilégiez la sécurité de votre capital. Placements garantis ou peu volatils, épargne disponible.'],
+ ['Équilibré','Vous acceptez quelques variations pour viser un meilleur rendement sur la durée, avec une base sécurisée.'],
+ ['Dynamique','Vous visez la performance à moyen ou long terme et acceptez des baisses temporaires marquées.'],
+ ['Offensif','Vous recherchez le potentiel de rendement maximal et êtes prêt(e) à supporter de fortes variations.']];
+const label=k=>{const q=S.flatMap(s=>s.q||[]).find(q=>q.k===k);const v=A[k];return Array.isArray(v)?v.map(i=>q.o[i]).join(', '):q.o[v]};
+
+function lead(sc){
+ const c={};['prenom','nom','email','tel','cp','rappel','msg'].forEach(k=>c[k]=(document.querySelector('[name="'+k+'"]')||{}).value||'');
+ const L={_subject:'Nouveau lead CGP : '+c.prenom+' '+c.nom+' ('+PROF[sc.n][0]+')',_template:'table',_captcha:'false',
+  Source:CFG.brand+' — questionnaire profil investisseur',Profil:PROF[sc.n][0],'Goût du risque':Math.round(sc.appetit*100)+' %','Capacité à subir des pertes':Math.round(sc.capacite*100)+' %','Connaissances':Math.round(sc.connaissance*100)+' %',
+  Prénom:c.prenom,Nom:c.nom,'E-mail':c.email,Téléphone:c.tel,'Code postal':c.cp,'Rappel souhaité':c.rappel,Message:c.msg};
+ S.flatMap(s=>s.q||[]).forEach(q=>L[q.l]=label(q.k));
+ return {L,c};
+}
+function mailtoOf(L){return 'mailto:'+CFG.leadsTo+'?subject='+encodeURIComponent(L._subject)+'&body='+encodeURIComponent(Object.entries(L).filter(e=>e[0][0]!=='_').map(e=>e[0]+' : '+e[1]).join('\n'))}
+
+async function finish(){
+ const g=k=>document.querySelector('[name="'+k+'"]').value.trim();
+ if(!g('prenom')||!g('nom')){$('err').textContent='Merci d’indiquer votre prénom et votre nom.';return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('email'))){$('err').textContent='Merci d’indiquer une adresse e-mail valide.';return}
+ if(g('tel').replace(/\D/g,'').length<9){$('err').textContent='Merci d’indiquer un numéro de téléphone.';return}
+ if(!$('c-ok').checked){$('err').textContent='Merci de cocher la case pour être recontacté(e).';return}
+ const sc=score(),{L,c}=lead(sc);
+ $('next').disabled=true;$('next').textContent='Envoi…';
+ let sent=false;
+ try{
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),12000);
+  const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(CFG.leadsTo),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(L),signal:ctl.signal});
+  clearTimeout(tm);sent=r.ok;
+ }catch(e){sent=false}
+ render(sc,c,sent,L);
+}
+function render(sc,c,sent,L){
+ $('form').hidden=true;$('prog').hidden=true;$('stepl').hidden=true;
+ const ang=Math.PI*(1-(sc.n+.5)/4),x=170+120*Math.cos(ang),y=170-120*Math.sin(ang);
+ const seg=i=>{const a1=Math.PI*(1-i/4),a2=Math.PI*(1-(i+1)/4);return 'M'+(170+140*Math.cos(a1))+' '+(170-140*Math.sin(a1))+' A140 140 0 0 1 '+(170+140*Math.cos(a2))+' '+(170-140*Math.sin(a2))};
+ const cols=['#A9C9BE','#6FA392','#2F7A65','#174A3D'];
+ $('result').hidden=false;
+ $('result').innerHTML='<div class="res"><div><svg class="gauge" viewBox="0 0 340 200" role="img" aria-label="Profil '+PROF[sc.n][0]+'">'+
+  [0,1,2,3].map(i=>'<path d="'+seg(i)+'" stroke="'+cols[i]+'" stroke-width="'+(i===sc.n?30:20)+'" fill="none"/>').join('')+
+  '<line x1="170" y1="170" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#1D2B27" stroke-width="5" stroke-linecap="round"/><circle cx="170" cy="170" r="10" fill="#1D2B27"/>'+
+  '<text x="22" y="194" font-size="13" fill="#5B6762">Prudent</text><text x="318" y="194" font-size="13" fill="#5B6762" text-anchor="end">Offensif</text></svg></div>'+
+  '<div><p class="stepl" style="margin:0">'+esc(c.prenom)+', votre profil indicatif</p><div class="prof">'+PROF[sc.n][0]+'</div><p>'+PROF[sc.n][1]+'</p>'+
+  '<div class="bars">'+[['Goût du risque',sc.appetit],['Capacité à subir des pertes',sc.capacite],['Connaissances',sc.connaissance]].map(b=>'<div class="bar"><b><span>'+b[0]+'</span><span>'+Math.round(b[1]*100)+' %</span></b><div><i style="width:'+Math.round(b[1]*100)+'%"></i></div></div>').join('')+'</div></div></div>'+
+  (sent?'<div class="ok"><b>C’est envoyé.</b> Un conseiller vous recontacte '+(c.rappel&&c.rappel!=='Indifférent'?esc(c.rappel.toLowerCase()):'rapidement')+' au '+esc(c.tel)+' pour échanger sur votre profil et vos objectifs.</div>'
+   :'<div class="ok"><b>Dernière étape :</b> l’envoi automatique n’a pas abouti. Cliquez ci-dessous pour nous transmettre vos réponses par e-mail.<div class="nav" style="justify-content:flex-start"><a class="btn pri" style="display:inline-flex;align-items:center;text-decoration:none" href="'+mailtoOf(L)+'">Envoyer mes réponses</a></div><p class="legal" style="margin-top:8px">Adresse : '+esc(CFG.leadsTo)+'</p></div>')+
+  '<p class="legal">Votre profil retient le plus prudent entre votre goût du risque et votre capacité à subir des pertes. Il est indicatif : seul un entretien avec un conseiller permet d’établir une recommandation adaptée à votre situation.</p>';
+ $('result').scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('next').onclick=()=>{if(cur===S.length-1)return finish();if(!read(cur))return;cur++;show();$('stepl').scrollIntoView({behavior:'smooth',block:'center'})};
+$('prev').onclick=()=>{if(cur>0){cur--;show()}};
+show();
+}
+</script>
+</body>
+</html>
