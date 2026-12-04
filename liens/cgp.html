@@ -1,243 +1,833 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Votre profil investisseur</title>
+<title>Gestion de patrimoine Mon-agence.fr — Bilan patrimonial</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Questionnaire profil investisseur — marque blanche (aucune couleur ni logo d'agence) */
-:root{--bg:#F4F1EA;--card:#FFFFFF;--ink:#1D2B27;--mut:#5B6762;--line:#DCD6CA;--acc:#1F5A4C;--acc2:#E4EEE9;--warm:#C9A25E}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0;line-height:1.12;text-wrap:balance}
-.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(16px,4vw,36px)}
-header{padding:22px 0}
-.mark{display:flex;align-items:center;gap:12px;font-weight:600}
-.mark i{width:38px;height:38px;border-radius:50%;background:var(--acc);display:grid;place-items:center}
-.mark i svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.mark small{display:block;font-weight:400;color:var(--mut);font-size:13px}
-.intro{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;padding:18px 0 34px}
-.intro h1{font-size:clamp(32px,5vw,50px)}
-.intro p{color:var(--mut);font-size:17px;max-width:520px}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
-.facts li{padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:14px}
-.art{position:relative;aspect-ratio:5/4;border-radius:22px;background:linear-gradient(160deg,#2A6E5D,#173F36);overflow:hidden}
-.art svg{position:absolute;inset:0;width:100%;height:100%}
-.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,4vw,36px);box-shadow:0 18px 40px rgba(29,43,39,.07);margin-bottom:56px}
-.prog{display:flex;gap:6px;margin-bottom:8px}
-.prog span{flex:1;height:6px;border-radius:6px;background:var(--line);transition:background .3s}
-.prog span.on{background:var(--acc)}
-.stepl{font-size:14px;color:var(--mut);margin:0 0 18px}
-.step{display:none}.step.on{display:block}
-.step h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
-.step>p{color:var(--mut);margin:0 0 20px}
-.q{margin:0 0 22px;border:0;padding:0}
-.q legend,.q>label.t{font-weight:600;margin-bottom:10px;display:block;padding:0}
-.q .hint{font-weight:400;color:var(--mut);font-size:14px}
-.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
-.opt{position:relative}
-.opt input{position:absolute;opacity:0;inset:0}
-.opt span{display:flex;align-items:center;min-height:50px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;transition:border-color .15s,background .15s}
-.opt input:checked+span{border-color:var(--acc);background:var(--acc2);font-weight:600}
-.opt input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
-.opt span:hover{border-color:#9FB8AF}
-.grid2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.f label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
-.f input,.f select,.f textarea{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
-.f textarea{min-height:90px}
-.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--acc2)}
-.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut);margin-top:16px}
-.consent input{width:20px;height:20px;margin-top:2px;accent-color:var(--acc);flex:none}
-.nav{display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap}
-.btn{min-height:50px;padding:0 24px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
-.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn:disabled{opacity:.5;cursor:default}
-.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.err{color:#A3321F;font-size:14px;min-height:20px;margin-top:10px}
-.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
-.gauge{width:100%;max-width:340px;margin:0 auto;display:block}
-.prof{font-family:Fraunces,Georgia,serif;font-size:clamp(34px,5vw,46px);color:var(--acc)}
-.bars{display:flex;flex-direction:column;gap:10px;margin-top:16px}
-.bar b{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
-.bar div{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin-top:4px}
-.bar i{display:block;height:8px;background:var(--acc);border-radius:8px}
-.ok{background:var(--acc2);border-radius:14px;padding:14px 16px;margin-top:18px}
-.legal{font-size:13px;color:var(--mut);margin-top:20px}
-footer{padding:0 0 40px;font-size:13px;color:var(--mut)}
-@media(max-width:800px){.intro,.res{grid-template-columns:1fr}.art{max-height:240px;aspect-ratio:auto;height:220px}}
-@media(prefers-reduced-motion:reduce){.prog span,.opt span{transition:none}}
+*{box-sizing:border-box}
+body{margin:0;background:#F8F8F8;font-family:"Helvetica Neue",Arial,sans-serif;color:#3A3B3E;font-size:15px;line-height:22px}
+h1,h2,h3,h4{font-family:Oswald,"Arial Narrow",sans-serif;margin:0;font-weight:600;text-transform:uppercase;letter-spacing:.01em;color:#5E5F63}
+h2 em,h3 em{font-style:normal;color:#2F3033;background:linear-gradient(transparent 58%,#FFCB05 58%)}
+a{color:#2F3033}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.top{background:#fff;border-bottom:4px solid #FFCB05;position:sticky;top:0;z-index:20}
+.topin{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:10px 0}
+.brand{display:flex;align-items:center;gap:14px;flex:1 1 auto}
+.logo{height:56px;width:auto;display:block}
+.pill{padding:6px 14px;background:#FFCB05;color:#2F3033;font-family:Oswald,sans-serif;font-weight:600;letter-spacing:.04em;font-size:15px;text-transform:uppercase}
+.call{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid #CFCFD1;background:#fff;font-weight:700;font-size:13px;text-transform:uppercase;text-decoration:none;color:#2F3033}
+.call:hover{border-color:#FFCB05}
+.uni{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 0}
+.uni button{display:flex;align-items:center;justify-content:center;gap:10px;min-height:60px;padding:0 10px;background:#fff;border:1px solid #E3E3E5;border-bottom:5px solid #E3E3E5;color:#5E5F63;font:inherit;font-weight:700;font-size:13px;text-transform:uppercase;cursor:pointer}
+.uni svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.uni button.on{background:#2F3033;color:#fff;border-bottom-color:#FFCB05}
+.uni button:hover{border-bottom-color:#FFCB05}
+.view{display:none}.view.on{display:block}
+.hello{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin-top:22px}
+.hcard{background:#6D6E71;color:#fff;padding:30px 30px;position:relative;overflow:hidden}
+.hcard h1{color:#fff;font-size:42px;line-height:48px;font-weight:700}
+.hcard h1 em{font-style:normal;color:#FFD84D}
+.hcard p{color:#EDEDEE;margin:12px 0 0;max-width:560px}
+.hcard .house{position:absolute;right:-20px;bottom:-30px;width:210px;opacity:.13}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.act{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:1px solid #fff;font:inherit;font-weight:700;font-size:14px;text-transform:uppercase;background:transparent;color:#fff;text-decoration:none;cursor:pointer}
+.act.main{background:#FFCB05;border-color:#FFCB05;color:#2F3033}
+.act.main::after{content:"→"}
+.act:hover{filter:brightness(.96)}
+.side{background:#fff;border:1px solid #E3E3E5;border-top:6px solid #FFCB05;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.side h3{font-size:20px;color:#2F3033}
+.side ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.side li{display:flex;gap:10px;align-items:flex-start}
+.side li b{flex:none;width:26px;height:26px;border-radius:999px;background:#FFCB05;color:#2F3033;display:flex;align-items:center;justify-content:center;font-family:Oswald,sans-serif;font-size:14px}
+.zone{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:44px 0 16px}
+.num{width:42px;height:42px;border-radius:999px;background:#FFCB05;color:#2F3033;display:flex;align-items:center;justify-content:center;font-family:Oswald,sans-serif;font-weight:600;font-size:20px}
+.zone h2{font-size:30px;line-height:36px;font-weight:700}
+.zone .sub{color:#6D6E71;flex:1 1 100%;margin:-8px 0 0 56px}
+.offers{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.offer{background:#fff;border:1px solid #E3E3E5;border-bottom:6px solid #FFCB05;padding:24px 26px;display:flex;flex-direction:column;gap:14px;transition:transform .15s,box-shadow .15s}
+.offer:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.08)}
+.ohead{display:flex;gap:14px;align-items:center}
+.ohead svg{width:40px;height:40px;fill:none;stroke:#2F3033;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;background:#FFF4C4;padding:9px;border-radius:999px;box-sizing:content-box;flex:none}
+.offer h3{font-size:24px;line-height:28px;color:#2F3033}
+.tag{display:inline-block;padding:3px 9px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;background:#F2F2F3;color:#4E4F52;border:1px solid #CFCFD1}
+.for{font-weight:700;font-size:13px;text-transform:uppercase;color:#6D6E71}
+.offer ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.offer li{padding:10px 12px;background:#F8F8F8;border:1px solid #EDEDEE;display:flex;gap:10px}
+.offer li::before{content:"✓";font-weight:700;color:#1F4D2E}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:1px solid #BDBDC0;background:#fff;font:inherit;font-weight:700;font-size:13px;text-transform:uppercase;color:#3A3B3E;text-decoration:none;cursor:pointer}
+.btn.pri{background:#FFCB05;border-color:#FFCB05;color:#2F3033}
+.btn:hover{filter:brightness(.96)}
+.ext::after{content:" ↗"}
+.faq details{background:#fff;border:1px solid #E3E3E5;margin-top:8px}
+.faq summary{cursor:pointer;padding:14px 16px;font-weight:700;color:#2F3033;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:Oswald,sans-serif;font-size:20px;color:#6D6E71}
+.faq details[open] summary::after{content:"–"}
+.faq details[open]{border-left:4px solid #FFCB05}
+.faq p{margin:0;padding:0 16px 14px;color:#4E4F52}
+.frame{background:#fff;border:1px solid #E3E3E5;border-top:6px solid #FFCB05;margin-top:22px}
+.fbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #EDEDEE}
+.fbar h2{font-size:24px;color:#2F3033}
+.fbar p{margin:2px 0 0;color:#6D6E71;font-size:14px}
+iframe{display:block;width:100%;height:78vh;min-height:620px;border:0;background:#F8F8F8}
+.note{font-size:13px;color:#6D6E71;padding:10px 18px;background:#FFFDF2;border-top:1px dashed #E0B400}
+.report{background:#6D6E71;color:#fff;padding:26px 30px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin:48px 0 0}
+.report h2{color:#fff;font-size:26px}
+.report p{margin:4px 0 0;color:#EDEDEE}
+.report .act{border-color:#fff}
+footer{margin-top:0;background:#2F3033;color:#CFCFD1;padding:26px 0;font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:#FFCB05}
+.btn:focus-visible,.act:focus-visible,.uni button:focus-visible,summary:focus-visible,.call:focus-visible{outline:3px solid #2F3033;outline-offset:2px}
+
+/* ===== Questionnaire bilan patrimonial — vert forêt ===== */
+.qz{scroll-margin-top:96px;--fg:#1F4D2E;--fg2:#2E6B40;--fgl:#E8F1EA;--fgline:#CADBCE;background:#fff;border:1px solid var(--fgline);border-top:6px solid var(--fg);margin-top:22px}
+.qhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 22px;background:var(--fg);color:#fff}
+.qhead h2{color:#fff;font-size:24px}
+.qhead p{margin:2px 0 0;color:#D5E6D9;font-size:14px}
+.qhead .btn{background:transparent;border-color:#fff;color:#fff}
+.qhead .btn.light{background:#fff;color:var(--fg)}
+.qprog{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding:14px 22px 0}
+.qprog button{border:0;border-top:5px solid var(--fgline);background:none;padding:7px 2px 0;text-align:left;font:700 11px/1.25 "Helvetica Neue",Arial,sans-serif;text-transform:uppercase;letter-spacing:.02em;color:#8A8B8E;cursor:pointer}
+.qprog button.done{border-top-color:var(--fg2);color:var(--fg2)}
+.qprog button.on{border-top-color:var(--fg);color:var(--fg)}
+.qprog button:focus-visible{outline:3px solid #2F3033;outline-offset:2px}
+.qbody{padding:18px 22px 24px}
+.qs{display:none}.qs.on{display:block}
+.qs>h3{font-size:26px;line-height:30px;color:var(--fg)}
+.qs>.lead{color:#6D6E71;margin:4px 0 16px}
+.qnote{font-size:14px;color:#2F3033;padding:10px 14px;background:var(--fgl);border-left:4px solid var(--fg);margin-bottom:16px}
+.blk{margin-top:24px}
+.blk>h4{font-size:17px;color:#2F3033;margin-bottom:12px;padding-bottom:6px;border-bottom:2px solid var(--fgl)}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.f label,.lg{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:#4E4F52;margin-bottom:5px}
+.f input,.f select,.f textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid #CFCFD1;border-radius:0;font:inherit;background:#fff;color:#2F3033}
+.f textarea{min-height:96px;resize:vertical}
+.qz input:focus,.qz select:focus,.qz textarea:focus{outline:none;border-color:var(--fg);box-shadow:0 0 0 3px var(--fgl)}
+.req::after{content:" *";color:#A3321F}
+.persons{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.pcard{border:1px solid var(--fgline);border-left:5px solid var(--fg);padding:16px;background:#FBFDFB}
+.pcard>h4{color:var(--fg);font-size:18px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid #CFCFD1;background:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.chip span:hover{border-color:var(--fg2)}
+.chip input:checked+span{background:var(--fg);border-color:var(--fg);color:#fff}
+.chip input:focus-visible+span{outline:3px solid #2F3033;outline-offset:2px}
+fieldset.f{border:0;padding:0;margin:0}
+fieldset.f legend{padding:0}
+.tw{overflow-x:auto;border:1px solid var(--fgline)}
+table.t{width:100%;border-collapse:collapse;min-width:560px}
+.t th{background:var(--fgl);color:var(--fg);font:600 13px Oswald,sans-serif;text-transform:uppercase;letter-spacing:.03em;text-align:left;padding:9px 8px}
+.t td{padding:4px;border-top:1px solid #EDEDEE}
+.t td:first-child{font-size:14px;font-weight:600;padding-left:10px;color:#2F3033}
+.t input{width:100%;min-height:40px;padding:6px 8px;border:1px solid #DADADC;font:inherit;text-align:right}
+.t input[readonly],.f input[readonly]{background:var(--fgl);border-color:transparent;font-weight:700;color:var(--fg)}
+.sub2{display:block;font-weight:400;font-size:12px;color:#6D6E71}
+.rowc{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));padding:14px;border:1px solid var(--fgline);border-left:5px solid var(--fg2);background:#FBFDFB;margin-bottom:10px;position:relative}
+.rowc .rtitle{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font:600 15px Oswald,sans-serif;text-transform:uppercase;color:var(--fg)}
+.del{border:1px solid #CFCFD1;background:#fff;min-height:34px;padding:0 10px;font:inherit;font-size:12px;font-weight:700;text-transform:uppercase;cursor:pointer;color:#4E4F52}
+.del:hover{border-color:#A3321F;color:#A3321F}
+.add{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px dashed var(--fg);background:var(--fgl);color:var(--fg);font:inherit;font-weight:700;font-size:13px;text-transform:uppercase;cursor:pointer}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:16px}
+.kpi{background:var(--fgl);padding:14px 16px;border-bottom:4px solid var(--fg)}
+.kpi small{display:block;font-size:12px;text-transform:uppercase;font-weight:700;color:#4E4F52;letter-spacing:.02em}
+.kpi b{display:block;font:600 26px/1.2 Oswald,sans-serif;color:var(--fg);margin-top:4px}
+.kpi.warn{border-bottom-color:#B4501E}.kpi.warn b{color:#B4501E}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#4E4F52;margin-top:18px;padding:14px;border:1px solid var(--fgline);background:#FBFDFB}
+.consent input{width:20px;height:20px;margin-top:1px;accent-color:#1F4D2E;flex:none}
+.qerr{color:#A3321F;font-weight:700;min-height:22px;margin:12px 0 0}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:16px 22px;border-top:1px solid #EDEDEE;background:#F7FAF8}
+.qnav .mid{font-size:13px;color:#6D6E71}
+.qbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:1px solid var(--fg);background:#fff;color:var(--fg);font:inherit;font-weight:700;font-size:13px;text-transform:uppercase;cursor:pointer;text-decoration:none}
+.qbtn.pri{background:var(--fg);color:#fff}
+.qbtn:hover{filter:brightness(1.08)}
+.qbtn:disabled{opacity:.5;cursor:default}
+.qbtn:focus-visible,.add:focus-visible,.del:focus-visible{outline:3px solid #2F3033;outline-offset:2px}
+.done-box{padding:22px;background:var(--fgl);border-left:5px solid var(--fg);margin-top:16px}
+.done-box h3{color:var(--fg);font-size:24px}
+.hide{display:none!important}
+body.solo .c2{display:none!important}
+.recap dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);margin:0;border:1px solid var(--fgline)}
+.recap dt,.recap dd{margin:0;padding:7px 10px;border-top:1px solid #EDEDEE;font-size:14px}
+.recap dt{color:#4E4F52;font-weight:600;background:#FBFDFB}
+.recap h5{font:600 14px Oswald,sans-serif;text-transform:uppercase;color:var(--fg);margin:16px 0 6px}
+
+@media(max-width:900px){.hello{grid-template-columns:1fr}.qprog{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:10px}}
+@media(max-width:600px){.hcard h1{font-size:30px;line-height:36px}.uni button{flex-direction:column;gap:4px;min-height:66px;font-size:11px}.zone .sub{margin-left:0}.call span{display:none}.logo{height:44px}.qbody,.qhead,.qnav{padding-left:14px;padding-right:14px}.qprog{padding:12px 14px 0}.recap dl{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.offer{transition:none}.offer:hover{transform:none}}
+@media print{
+ .top,.uni,footer,.qprog,.qnav,.qhead .btns,.add,.del,#v-home,#v-profil{display:none!important}
+ body{background:#fff}.wrap{max-width:none;padding:0}
+ .view#v-bilan{display:block!important}.qs{display:block!important;break-inside:auto}.qs+.qs{margin-top:18px}
+ .qz{border:0}.qhead{background:#fff;color:#1F4D2E;border-bottom:3px solid #1F4D2E}.qhead h2{color:#1F4D2E}
+}
 </style>
 </head>
-<body>
-<header class="wrap"><div class="mark"><i><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M6 16l4-5 3 3 5-7"/></svg></i><span id="brand">Conseil en gestion de patrimoine<small id="brandSub">Bilan patrimonial offert</small></span></div></header>
+<body class="solo">
+<header class="top">
+ <div class="wrap topin">
+  <div class="brand"><img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAS4AAADKCAYAAAAb4q1jAAAw50lEQVR4Xu2dB5Qc1Znvv1vV3RM0ChM0ozTKXrwOeN97BiQwHNv7HosN2D4gBMYglIXijCYpIaGI4iiChALZfm+NRnrrdNbvrI/3mBxsv2d2AUkzEgKhMFGTejpW3Xe+6umZznWrY93W/Z3VglF3ddWtW//67pcugEAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIMgnJ5I8nm5O//GfqUWiyDxs/oaMb7dTwc1T7P7D32mHhwvlZdV94Rrkwg0rEw+8lUAWoqxU6usqhZFpD1syrrLmQ119voCo+/NREwmUQl8sFn3zyCXg9Hti7d3fW3Bte8Z5/iMqyBycVn5dAVQDXVQD7GVBVAp3q96B42q+zYl5lxUWcajhNParK7/yiFOy9vdDY2AhOp1N7UGSLBfYJ8coY7qafUqvcl7HfTxgULeclAMd5ABUtRgIq2KDD+10YOf1X3D/3UsIDlGEaGk5Rt8K5aNnt0NTUpIkWihi+3xWvF1ZW1XL6qucbz4WHqFXiWbQUn6XV5xcthIIELiiy/Dtce2cm9/OKa+FC0fKq/D4kKFJutxsaz52Dvr6+oGWuJl6KAitX1nA/yXgCfVoW4kYDhU/Q0nK3ANg/BaDhvjkJ3DDS8ntofvsnXM8rXm8PnEZLS+XXp6UtD+12TbQcDkfMh8Qiy7Bv3x5u7xUveC/MpDKKVtQoisnRfFpXAOxnAag35smqNAc6vHfByNt/w+W84tLiOn3qNHUrlGtHPPq0mhobdUULUVQVVlYJyyuVeM8/SGWJZ9HC5eE1JtFCJMkNRdY/QfM7D3BpeXEnXA0NDT6fVipncYpBCwt9WnqWlh+0zhSvAlXVwueVCpQLD1FZUviOHrqbAeyf6FpaAZMKJPBAieXfoPmt+7l7nLgyE081nKIeFS2tVEzf9NCL0cNz5wYc8UYgBMBqsUB9vUiVSBZZET10fQnQ19QfPTQKRhut0Oa+E8ru+B03esCNxXXqFEYP+RUttJpQtM4HRA+NgoLt8XihSkQbk4Ln/EzOo4f9Pq2g6KFR0PJyQ4n1Lbj69gxuTAIuFNYfPeQ1uRTPG1Mdznz6aVyWViiEEJAkAvv31XNx/8yI9/wMKmNGPK8jqIkW+rRweagkZYhVaoMW13dh9J3mT1I1/W3zLQ/5jh5iqsO5s2eZfVqsWCwy7Nsroo1GcTc9RK2YEc+rp9RA9NAoCs2Fdvc0KPvO702tDaZeKmL0EGsPebW0EL9Pi9URbwSvV+R5GcVzfga1yjxHD/1lPPopD/EgEyeU5LwDV9/6samXjaYVLlweurz8Rw/Rp5UK0fKjJalWVZt6kpkFd9MMKks8F0xjcikuDzG5NHaeViJgtLE0549w7a17TTuvTClcuDz0YsU0x2By6dkzZzTRSqXF6CsPUqG6po7vAUsxjnMPU4vkMb9vJBqapXW5P08rOT6t6KDD3gsjbW9B81s/NOW8Mt069vQptLRMOVZM+KOHF86fDyvjSSV4I2WRYR8R17kZ1GrxaOkkXOJPLu07B6DiMjd9qJADV513w7g7T5pq9Ex1Mg0nGzRHPK+gaGFrGoweptrSigRGG2WJwD4RbRzA0/SAllzKr2j11x72fpzS5WEssKtEs+tuGPMd8/TzMo1wnW44TV0Kv6qFouXA6GF/wXQmsVpl2Fsvoo1oadms6Avi1IIP6KeVSp8WCwrkQpv7uzDqjn8xhWaY4iRONzRQV6qX7Smmt6dHK+PB1AczYLnB+3m5G33LQ24ZyNNKrSPeCD7L6x4Y853XM64bGXfOnzyJGfFGhs98GK09TAeK4oXqG7S20d34ILVYUhd1SzkoWh5/axrzXAdGG8tyfg9XTdDPK6PKiWU8Hq0JYEZPIyECW9OkMnoYDziqVqsV6ut38TvABsHoYY7FybdPS4seNkbsp5V5fJ1U27z/A8qmZ87nlTGLS6s99GJyKZ/PlL+flr81jdlEC0HPjsfjuWFqG53nZnIuWgqAGzuXNplUtHyzCjuplsh/gKvvPJox52FGVCMbyniw9hDLeEI7l5qVbC8P8jRhPy0vv5YWYJ5WC0Av1h7y4ZtDy6vVcx+Muv1/pl1H0v6DfkuLV7ToocMxIFo8gS1xsnH3oOyoPfTtxpPp6KFRVC3a+D0ou+N/p1VL0rpUPIVNADlOLkX6+tstmyV6aASPN/ta4nia+K491DZHcWETQP5EC5HACSXWP0LLuw+nddmYNuHy9dMy8piZDxQrM6U8xIPX64XqLOnnhQXTFtk8UTejqFSC1q5x0Pj5TeBVZG0LMR6RiBuKLf8KzWkUr7QIl7bvIe+WVn9rGl58WtHQHPZeL9TU8N0G2tn4iK+fFqfJpSqVobljApT9l8PkpnteI2da7wMvtQHlUrz8baB/D23vp6eHfcqFC2sPtZQHHl8l+Fj078Zj5uihUfBeuN385nm5zj1MbbKDW0e8qspwpXUsjPn2/gET65v3/YKcab4XPEoex+LlgkLy79D8XuqjjSm1TbPBEa9FD7GMx243ZcpDIvBYmO1pnEFlmdeCaQIqJdDaOQpG/dcjEZ+9j371E3pT2Z/AKjuBcPq6x8LsdvojKL31tZTpS8osrmwQLSyYxpQH3ErMjHlaiYKWl1dRuMnzcjfN1DLi+SyY9olWc0dpVNFCbv7xv5BPm78PimLj1+cFLiiWfgvtH6auh31KhOv0aV9yKc/4+2nhP7Md9HmZfcdsV+NMapVdHPu0AK60lcKYbx/VtUL+4cenyMet94BXRfHiE4k6YAT5A7S8/9OUCIHuIBqFd0sLQQd8Y2NjVi4PY2HWPC9P00PUwnGPeEUlcK1tBIy77WVDz9tHv5tB/77438DCbatp39Zn7fR+KL31F4auXY+kWlxa7SHnlpbT4dD2PcxGn5YemCpRY7JOqhg9tHC8w7SqSvDltRLDoqUtG+9tIB+33AOKauV02eiLNhaT30HbB8nN80qaCmL0kPd9D3FZeB47l2ahI54VnBDYEscMGfaOs4/QHCu/0UNFleDStWKYdMeJhJ6zj34zg3515B/AIrs4dtjnQpv6AJTd9mJCY+EnKQfxW1opWcymAf++h2hpoXhloyPeCFq0McNbn+HyUJbc/DriteXhcBhrcHkYjY9+O4PeVPJHsGIaCKdPGpYHtdKZMOrWYwnrTsJLxYEuD0aeDDNBKbjdbi16iFuJJUu0huTlapu2Yjtl3tCijV4FqjLUz8vd9DBFvw6HQ6ct6XCfly9bCpMmWtqy8b4Gcrb1H0GlvC4bfeVBI+EktL7/eMJykZBwnT7VQD2cl/HIMoCz53pSo4coVuNGl8CEMaUgSQkNcUbxeLywsqom4UlmBNc53KzVaeQrpkJVAS5dK4QJ05OzJArk5vtPko+b7waFWkx1zUaQiAOKpN9A64dzE5pXcZsDvLemQXGxSAAzZjyojcGKiiqaLGsLj33wwF7tuAf37qbnv7gGKs5oTrFZLVBfvzvuucIKFkz7ag8TmtMZQ6ESXG0ZBuXTXknpWP2/Xz9Ev172f0CLtFIex8rXjLCdzoTSW4/HNVZxmQMNDWhp8b3DtIUMilYqWVFVS6ZOGM295VVTsyqlT4jrHEYP+a09REf855cLUy5ayD/8CC2vfwJFRcsrruc+w2C00Q3FUgO0fTgrrnllWLiwNY1X5fWd6MNmITDjIZ+llQ6Wr6whk8t94sWrzwv9gKnqYe8891NqtTr5fAZxQ15VgouXC2HKnclfHkZDE69rd4NHzeG4ttEJhfBbaP1gnmHxMiRcvh7xnFqn/VhlAg8+mD7R8lNRXUMmjxulOex5xNcG2pt0hz1GD22Y8sDl8pAARg8vNw+HqXelT7T8fOtHp8iZlu+DR8nl0/KiaHn1QRE5BS0fPmlIvJiFC31aWo94Hp86vK2EgFUiAz6tTFBRU0smlZdxbXlhtLG6ui4p08DdiBnxbn5FiwJcai6CCbcby4hPJjfff5qca/0ex0mqvmhjMfkltH3IHm1kEi4tesivb1nDKkNal4fRqKiqI5PHj+JyyYhgAMOtbcCRWLTR3fgwtVrSu518MvGJVjFMvD39llYo37z/dH+GPcfRRuqAQvgds3jpCtfpk69Tl7YbT1JesmkHLS2bDBlZHkYXr1oySVs26g6/afF4Fairjc9h3/q3JdRqwYJpPsEynistRTBx+gumWfd/6/7Xyadt/wReNQeXF1wOrARYmP2vTOeu++RoLQD51CwNiVB4cMYM093JyppaMnU839FGNd6XmfY9PieVVnvYUgzl0zJvaYVZXvc2kLNt/53jZSMFgpvhMqArXJzOL99mqDKBmQ+ZT7T8LK+qGUiV4DHaeKOBovVFy0iYMD2x2sNU8o17T5FPWtHy4refFwv6wsUpFvRp9SeXmhlMlZg0rgwkTs37GwKC0UMJrrUXwqTpidfZpZqb7z1Jmq5/F9zctoHWJ+uECy0XXB7OMOHyMBqVNXVk6oQxIMuY56V/0wTpBEULmwAWwthbzbc8jMbf3/Mr0tTxPVBodlpe+sLF2YOEZTwPz3yIs7MGWLaymkwuR4c9blMlMAtawfS1EihPUjuWdPL1H54iZ1vv1jbnyDb0hYsjH2qm87QSBcuDJo0tAxkrvwUZR1FlaLmOeVrm9Wnp8Y17T5Iz7T8AL83R+yhX6AsXJ7aLjMmlaSzjSRWYpPqVCWO4TpXIBtCn1dxeBKP/Gz/Lw2h8/YcnyZnWe7huiROKvnCZ3OIajB6mv4wnVSytrNJSJXw+L07eHFkEitbl1jIYeyu/llYo37z3l+TT1h+AQq2c1jYGoy9cJn5u8KHWLC0OoodGwVSJiRht5LS2kVd80cMRMH7a8yae+fHxjXtf13xeWNvI547Zg+gLl0ktLjREsDD3oSyytEKprK7TMuzR5yUsr1TjK5hu7sDo4UtZJ1p+vn5vAznX9j3ul436wmXCW6j1RNeih+ZNLk0WFdW1ZMJY7KRqwhuRRWD0sPl6KYy5hX+flh7fvO80+bSF72ijvnCZ0OKyyAQe4ihPK1FW1tSRiZrlpX+7BMbRdphuHwFjvm3+5NJk8c37cOuzH4DC6aaz+k+CyZzDcpo6l5qNymr+C7PNCIrW1dZCGHNL5lrTZArsYX+27W5QtR725rDoWe0kfeFiPlQaoCrMvAGWh9HAZePE/k6qgmSgQne3Fcbdlr0+LT3Q59Xing4UzJE7yCqfDMKVebCljsPhgJZrlzN/Mhlm6pSJMHLkSOGsTxTsQuBug57rHYkeiXtc0mSgeZMBCG59xgemFy4ULdwavqmxEXp7evkY1RQiSzJMmjwZSkpKRJJq3FAATwdAz38AVfntC5YscLkMeRMB8soBSGYtL9YeywzCxWq8JR//DtOffvIJ9PT0cNvMMKkQ0AQLxQstL56bEWYGCuBqAej9DwDq5bRtdHLR3NhEAkCrC/+wyEKGYRAuVndZ8sHl4fmmJm2HacEg2p6QFgtMnDQJiktKxLKRlf7lIdg/AVD5bRudbAZyBNHaypsAkI/LxsxaXnowCFdmLC6Px6OJFlpagshgYuqkSZOgtLRUiJceKFqe69ryUIhWMAStLT+aeOGycWJGLC/CqDcM3fXR4kqveDn6HNDU1KhZWoG97jNn+5mIkEFAy6t8/HggkgTN166J5XQkNEurGcB+DoDiprODiDkFQEN3WdfEaxKmeQM4zgNQJW0PAJc+LhSpvr4+OH/etzzkdYOOdGOz2WB8eTmUiGhjOJql1e4TLdWZ7lvDBaoaQZg08Rrvs7wIg32TJLizuPzRQ79PS4iWMSxWK0yZPFmzjdva2kANfYvekFAAb6dveRhiaQ0gTC7f3iWR0MQLnfUEwPFZWi0vPRikNPXLRH/0EFMehE8rfiRZ1hz2iBAvCuBuBej9OLpoCTRiRqa1aCP6u1C8cNnItgtPqmFwzqf+leTsjx4K0dJHzweAPi902BcXF9+4DnvNp9XuEy2d6GGObNcf9CxHt/OIP9qYN8WXNmECGCyu1OJ2u6FJpDwkFdligclTpmgO+9aWlhtr2Y2i5cXo4UdMltbIgkbwfjgs9g6R8b67U7BYMXpIp3coFEy/HPtrLAf1ixfS15TxfTEzKlwOp9OXES8c8UkHUyXGjx/vWza2tt4YPi/N0moBsJ9hEi1tmQTomNaJmrE82CZFBq/umTFfXqB4OS5k1OeVEbvPX3uoOeJFRnzKsFqtMGHCBG3ZmPUZ9lr0sA3AfhZAlPEYhDWWh66u/iRVTJdIY7QxlLQLF4oWJpfi8rCnu9vgMiZemz2LMDAE6LtA8cJlY1FRURaLF9YeXu/3aYmUB6Og39TAtOoXL0xSnZCxDPu0CheKFvq0zp49G4doCTSY7fpBcNk4ZerULLW8/NHDj3Qd8YLIxDGl+sVrUn+ialplREPfx2VIimPjdDrh/PnzmmjFR1xDLMAcaFmGyZMxJwegvb09S3xevtY0LNFDQQrwlwfhc9l3Qd9XyACr7acvlUnSCpfL5as9jFu04jI2so57f/RA3HfEH23MilQJzRGP0cP/FJZWgiRkmwwUZuOyUV9O9GD1tun/UkJX5QNFq/HcOdGaxgSg5TVh4kQoLSvTz98xK5ojHpNL/5M5eiiITtxvQj/+DHutGWF6ukroLxUTuCp/RvwFXB6K6KFp0Gobx4/XlouYKsFXeVVg9FA44k3DwLIRABwXtV5nqSRlFpc/eog+rW7D0UNBNH7369NJsIHBF23krpMqRg87fT4txSEmidnwi1fuuLhTJTLq4/KL1rlz56C7q4uzN7q5ScTHFYrWz4ubTqoYPWwH6Pmb8GmZGRSv/Km+VAkGuyhe9C2uOMDoIfq0ULQEySVZFpcfrG1En5e5Hfb9ooXtlkXnUvPj7+eVjwX/KZGY5B8VHfHo08LloSD5JNPiChQvTFI15+5B6NPC5aEQLa7wLxsx2mhAZpIXVTSAP3oofFqpI9kWlx+ttnHCBJNFG/vztLBgWlha/OGPNmIPewPixUJS7Dh/7aG/nxZfUSq+SIXF5QejjeXl5ebYgMPfmgYLpkX0kFOIz0nv72HPkCqRPOe8Dv4yHv/yUIhWakmVxRUoXlOmTPH5vKSkvNfiADuXdonoYZqgieQ8saA57CcD5I6PO9oYin4eVwz80UPNES98WmkhKbkQOmjlQVOmaJ9q7+gI30yhn9ScCzrisYxHZMRnFZp4YSNC7KSKeV6JdVLVF64Ys9NfeyhEK42kRi3C32j9zQjx5dSB4hW71V6S8EcP9TuXCthI03RhY2D3IH9tY/jZJc85HyVz3uV0+jLihaWVVrRdh9MEitfUr3wFitLSBrp/30PN0nKl6QqznzROFzYGfF6JpUrEZXFp0cP+jS3S8yYWZAr/prMSIdoGHKm53/4uD7jDtBCtZGIqi8uPtmz0beoCzviWjfrCFSDZ/tpDrTWNqD28YdA6qU6cqN1/bImTVPHKcOdStzIE+jyFQKlvog886Nq/+P7X4H/rj3n5l8395q/vmyG2TcD/HPxXRvsHg3ExZ1fEg0fE7R0CAM0mm6v90UYUrwGfl7FNZ/WFq/+uBUYPjXcuFSSLtLiaQsBOqpgqgc0Ik+vz6t/3MIOWVkvf30H5999lVBRBUtGWjZN8veudXxoqzGaOd3u9Xi1Pq0vUHmYU3a2kUkhgJ9XEUyWwYNpfe5i55aGK28wLMoe/tjG33FA/L32LC/tpYefSCxc00RJkmsx6LbR9G/s7qfb0xFvW5Y8emiDlIbPDKdBW2f5UCQmg7xrTmOhaXC6XEy4I0TIRmV/VoM8Ll41FxUXxjYuWXIq1h5mztAbI/HAK/OKFGfaYpMqArnB1tLVBl+inZSLMYSLgsnHieCygNY6Kb1VRe2gizDGn0PKiWl2jPrrCRVU1uVEkQdaAPezjIhMRhigIg8tMYLRRV5I0dD9lEi0WCASCAXSFS7yRBAKB2dAVLmFxCbIZMb/5RFe4hMUlyGbE/OYTXeESbyRBNiPmN5/oCpd4I5kNcUeSiRhNPtEVLvFGMhvijiQTMZp8oitcArMhbASBQAgXdwgbQZBceJxRDMJlnjc8jwMsMDdETCouYRAugUCQ1XAo3kK4BAIBdwjhEghudMzjDWImzvL+7EOWpeAuGH7zOY6byrrFkkAgiA8hXP3s27snDokS8A+HDh6BWCoKbnTE+4rHERA+LsENjrC4eEQIl0Ag4A4G4RJvJFNhqtsR7yLDVBch4BAG4Yp3cgpSgbke+XjPxjxzKt4rEKQIxhvCIFyMRxIIuETMbx5hEC7zvB0FguQj5jePMAiXeCMJBNkMj084g3CJN5KZIOJ2CAQswsWjHmcvJtpLVSDIGPoWl9AtUyEsruQiDFg+0RcugSDpmOdtaJ4zySAcDoIQLkEGMI+dY54zySAcDoIQLkEGMM8r3jxnkkE4HAR94eJQjQUCATs8PuL6wsWhGmcz2RBVNNOUMtO5ZArK4SjoCxePcpzNiPuRVMRwApdjoC9c4pUkEGQ5/Mm3vnAJTEVW9LM3y3NilvMQGEa357wky5Bjs/p8K3ijQ/+ZLiiAzSKn69dMCwqXlNYs1Bgmd5wPvsNbCl3uqVHG2Pd7g7684N+P9t+jEfPzlILdWWTae50uXB4b9DlyteRmHC//9MJ/R/+XRbZoOoC3W6U0dS9PgsfXlSSBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoFAIBAIBAKBQCAQCAQCgUAgEAgEAoHpMdyYpPvd2UF9RiiRYfi0F3SPc+WtOlpgaQ3sVwIK2KBw+jHd7+rR+e58apPsIBNF+6NQCVQqg0Jzod09HibctTmu3+h+fx4lVA36+R6lFMbcsZPpeJ3vLaEycQx+nxLopaUwevoOpu/zwJraatrZbQdVVUFRFJAkArIswZGj8d/XZUsWU98A+f5/UGvh/tmXl2uF3fsORh3HtbXV9Jnd9UkZ5+oVy2j9wWfjPlbl0iXU7nCColKg2BaG4BgRyLXZ4NCR5w0d98kFCyi2ncFjRONwAmMfi8oVFdroR/ptbLVUv39fzGupqqzAy9fuK55+4YhhsH5jfM+moeY3l99cTQusnwRdGwUJmt+uoGV3HIh50kW5X4INeoO+qxr7+SA+f2MDHZl/EfKgCyi0BP2dNHAmfZBv6QDXXx6h152jYNQd+w1Nknz5OkjgDTp2rtwFF9/cQifeuV73WLnWbrDR7oDvE/DAkLTr0a5nttC29k7YVZ+cBxmpWL6MdvfYgUgoUuEP3/IlS2if0wWjRxbB1p27dcfKz+qaKtra0QUvvKj/MoyF0+2CZYsX0WePHGX+7Wg4XO6YvxWNxQsXULvDBZJM4PiLL4adx8rlS+msx2fRvFwbHD1+guk8nW4PvPzKy0yfTTZd3T3w1akTwWbL0QTYh69BH76w9Oi43g2TJ5ZDQX6+9r3evj5YsngJdTpdMGn8WFi/iV3EDAlXXk5P2LkRoDDCejXmOV9842lqoR+FNbcOFQVWut6dTwusf+tvfKbfW9pK+6A05wK43p9Jc257XX+EYyATL4zO+U/WUzUFFy9dhp7evqSdCz5sBfl5cOBQdCvk0OHD2jgvXrSILlqwgB49fpxp3PHNPWxIXsLnig9We2dv0sTLKI899hg9ciz2Ne879Jw2JmjR/exnj9Ff/OLnumM0JC/X6Kkkjfz8XFj11Abdc4yGxWKBDVHEadGCRfTpp9bRTVu3MR3fUOtmG0GLKfS4FCwk9hupNLcJJFAiXs+FP23WV54AHO//lBZY2zTBNLrljVVygufDBwz9XiQsxAn29x9P+DjporfXARZZhh1bNyV0zpvWr6Wzn5hNX33tVbKN0Yo6cvQoGT50COD3mK83CR1esVNsfl4O9NidsHL5MvbfTgJPzJpFf/5zfRHyg8tQFK0VS55kOE+Gj5iUWLf16PGj5PLVZuYzNyRcOYBv7QgDRyi0vrc86oja0M8TRUeHWNqYT9b+3uPUJjuAQLDfiRkCmg/M/cGMhO4+IRRy5R5oeafK8HGYXidJZE1dDR07uhReevklcvlq8JLaKJ99cSWuZcquvftJ4fACWLxooeHxihsCUJCXC6+8+grpsSfP2tRj9hOz6CuvvhrXbT54mMXfFdehTULscx9ZXAira2uY5ogh4ZLBFXEA8HSGy9ci/t2Vt2ooIdGFJk8OX35GovmdCppn6YkgWgQUaoE+ZTi0uqfAZdfN0Oy6Cbq9peBVbYAdsoOhYJHc4PjgZ0wDFA20+Iqsn8HFN7cZOo6hDyeB9uvdsH2Xz8fU53DGfcSFCxbQRHwr+w4+S4YPLYj79w2juV589/7Eiy+SRfPnp3zo582ZQ19+JT7RujGIfQvGjRkNzW0dTENhSLgCvN7hYkBccPFP68POrCTnom9ZFwWLFOz8jkaJ7XNAyy4QSgm4aR5YbzlNCm57jZTdvo+U37GVjL5jNxkx7QSx3dpAHEohUAjfZMMm9cKXbz+lM5ljvSEoSESB0bkfMQ20n3S/L3GjEz+jSothVQ3bGy2QDWtX0xybzdB1RmLHnr3pu/yQXzp64gSZP3eOzv2OnxVLFtEcmyGXsSCEpZVVhKpst4hZuK69tRJjuTEHuzjny6C/v/CnLdTn/4r+vWhWXCBt7yyh2vIw8PcpgJfaIPeWf475MBTc9jLp8owGIMGXimJabD0f83pYsBIH2N+fxTbaMUci+VQsX04nlo8dOPC2HbtIR2eX4R+61tIOh57zOZK5QbsjwbflxIsvkdlPPMF8r4zQ2+eCw0fZAhCCyGzdtInaAl60sWAWLvTp6BG67CvO/WJwr6MoyHJkp30gBdb2sG+rYIWcW08yPUxF0w8TlxKehmCT4lk6hf9kntQJze/UMT0QTCecJDweD1SvXhv0k1aLcavAwu22cOGj/fIrr5BZj6dGvNJBOudPurl0+QocO86W/8csXBiRCyf465LkgYtvbhx4gPOljpDIH2bOhVg+VF+4Ii0ne6mx/fBatH38wv1dX7y5gUlw/HQpY8CtYB5KAASgOKcJPn9rq6FjpZLVtbW0cMTwsJ+YMG40rOxPJGRh3apaOjQJ6QmsYBqD16s/J9iIfDtefe0VMmd2cpeNuTmDS/JU4lWTNTbGUbxxBsUYqKupplYr+0uV+ZM2iyvI8qZggU53GYywXR10mFMKpbaz2mleenMNlaVPAr5DwK4UablbefLgcgUz0z97YxOddNfTUV8mEvUEXTo63PvchQzDMciE72wiyl8foEQd9KlhdNBmNRZxsqslUDj9CMG0Cszp8iNRBcpsHxs6p1TS1dMLR54/EjammIezdPESZoHttTvgwLPxZ40bBU/sencPzJs7j2JOY8QTpehwTyxBFaOs8+bMpS+8FJ4YapRF8+fRdC0Te+1OmDtnTn9lQTgYj8AlsdFrYMHe1wcL5i+gkhRifGAlgCTBc0d8uXvRUCP4r+p3bqcXPr8EnV09zNYWwixc+GAGolAZim8/Qpx/foTatDQJHzbJBV+8sY6OzDkfZG2pRIY212QYYf0ySLjQWsmxxBYPHJjBTF1fyYFC43AWhz4FWvkFyy0bhPbvtNvm/gqU5ZwJ8KNQsEoOsH8wlw65Nf6H4fr7y6iEgqhFxYJ3DleoFYqmHWI6Y1uMt1dR4TBYVVNNd+7Rz6R3uYNfGqkG86+GDsnX8r8S/63Yh0DRMpIcGw2HK31jhFn2x19ITLTjJS83B46diN+PhyVhc+bMpbKEzzNAfl4etLS1w6Tx46AmxKWhB7NwaSkNAQ++V/WZxi2OSVCe98lAPRlaVKPyzmoZ5oHg8mrSXetJc4Tcp1wptv/Ml9IQ8OOUgk0KqAFkJDy6SUBVwiOOsfE9DKPv2Em63ltICyzNA8fFAEKu1AHN71TTstvrUW4Zz2yQAss1kGnkhF6PypZRvnD+AnrgUHSB2/LMDvLkwkVMJxerJi4aSxY9SZWBJc3gz2hbulOA4y9EL2/BF0m6ll0IZvQ/uXAhff4Ym28lEgzVLknDZk3PkjQSrI7zaGANK5Zy+Wse9x+MXSYYCybh+vytjRToX4OOo6g+i2f8nduJ98MZVPJnzxM040IePArQ5pqifd7pLQCwBQsRFkjHAvO05KBjUsi1GouOffEmpmqEpi4Q8ChsYhCJ4dOOEc+fZ9DAc0PxKrGdhyvvrKGEXIwVUE0ZXkXfD8IqSAVDcmH9mjq6ZfsuZgvocITaRT/z582LKZgx/9IoDOVgCIrWwvnz6bETbPWCoQwtiH8O8USi90aSfEYCCta8eYnl1TEJV750PWx83TDooO5ThkGBBSN/kS9NASuMv3OTNvGxU4P65x8FfdBGYi8V8fvBwgWQR4wJV1HO52ElQioQGH/nRuYHMhLWbzcQz4czqBxQ9oTiVWY7A0SNw5mZ4Ox4+qm19OIXV2D92jXUapGDlth+cNmNKQ7z582nJ2JYP8juvfvJimVLEzyrQWItYZGEbkYC5NqssHzxk9Rotwbk0OGjZMG8ufT4C/G7CG40vnHTVFi4YCFljSKGwhRVzJPDhcvpHTZwrGHTXoz5Au9Tgh3podnsoa1jQrFHcMSjUNg/YMufuvL2KpovBXZp8OFRklOw2uUpBzUkyZVotZnGn/ce7xjo9I6L+KdHGa07vy98/iWUFI8At9sN9j4n9Dlc/X/8/+4Ep8sNQ/JzwetlS/51OuPrjhCJSA7aQIJa2KSRg4ePEJWqULGUPXARiKLE8ZK6gVlZt5oMLcgHLKyOZxiYLK6wVAhCYOydwT2l3GouWAmmTISeB4Hh04JNcGxnI8OgQxOjexfe2EIn3xW5VUzx7YeJ8uef+JJQ+0H/Ua7cDd3vzafDQo4fSPPbVbQopynieaFAJIOS2/eR6+89SYfLVxI2GYqmRe8xpQe2r7l0uRnq97G176murKAb162lG7c9E9PQGTIkD9bW1dBndu1J2CDSX6Im/BNx89zzx8jSJxfSiqVP0gPPsdQNDhJPftyNDs7TOXPiS0thsrik0KLmCMHYTjdmaIdPur4Ay8yPSoIjguj4j2QRBdLrLQ07PlpqQyyt0PfBoxTTLwI/f/GNzbT7g/m0OOczkLWeWsGCiln3WBqUrMlTOO154s5Ar61ArlxrgfFjRzFfUv3+A+TLq5FrTAPZd+AgaWnvZD5uNCqXL6Mji0boHCeuF3DSQPFyuNgs0UCwpGjubAMdMAQa3/raV7Ulo9HhYBIu37JnEExtCKXsjr1EDRU0IkGnZ0zYZ1E0gsHC59hRQnSEY9F06LzWLC+pF8bmfgzKXx6gnj8/SJW/PEjL8/8KBVJLfzudgHEhROuO2uL6O6NjpUvuLf+LoD8uU3R126F27VOGxNjGWIM4smg4LFpofIIF4nC6YPN2ve6xhk4/JaCTPp6i7BdffpnMmyPEywiVtasI+j23bRpMXGdBV7jQksGlXLBwRV5hYvRvwOpCgQAJxt0ZPlEVKcTiAtByoPSw3XqSKFIUYcCkfOrVlqCEeqK0vsH8EQKd3rEw7jtsDcuMct0zMUJHikEMv1oYeWrNajqqtITx04Mcfv55UrFMv1/V9t31BJv8Va7Q/2wk5syezdhMMFkjlNhxfEXZc7WDMAYnNbDvmf97qSGx6zIjzx4+TC5did2MNBRd4cqV7WH5T4oaOffpivNrmlhpN1sF6HaNjDhOTkdIyQwmb8psSXxf2m8GL82Ja/yxWXeHexyUTE9dJnjp9HpiV8qi+uVTZU80t7TB9l3sKQuBdPXGTkfxg0mhWPaBXU1Zb8C6ulr6xKwn6Esvs7cbNiIU0Ul8pLEdzuOPPU5Zxwc5euIFYrVIYLSYG8VuxZLFDOOa+HWZkSkTx8PypewvRV3hslrQEgoeT6c7cl+lSXdtIl7VF6lDB3zR7ZGzn53KsLjbOGNpkO2Wk8SujIhp2QRDwK3mwSX7t2Dk7UZEi2EeRWDYbceIh+I4hE+y+I6ojyQbTaQdpKRwBGzeoNfixwe2ZC4tKYTZT8yhNZW+zROiMeeJObTteqfWzC/W54KgAB6PcR9Tqnjt568RtKKMcOTYCeIr5p5Fse98rO8uWbiQYsdUFEmMbOr9jocxEsxC1fKldMmi2OeXLmrXrCN5ubnMbZd0o4qypIJXGkwbwJHFpn3RsHtHgJyrgtsb3Soaf9cW4vm/D9PAMh6guhoaxNDbfA3brr+7gA6xdmqdTXFxSijVYgfYgws38nB68uG6dwKUf2eL7qQIRZFyBjf06P92JP9eJHJufZ24/vpTSkiAf1CLiybfB7Z21SqKbYrjZc++fWTpYpa3vY9N23wR5bV11RSz9LF2DaOFWMKG1hKmBqDfwt933giESICbbGCiKpb/IJFSJPJybHAoxoPuOydjcyoa2KrayDX48X8PrSkcF0mWNEsBlQzLX/CfNpsFDh9jP77b44V52FcsSrUiVh5gX/oDz8WuG0Q6e/q047GSmxP/HEP0iqh31e9hrugQCAQCgUAgEAgEAoFAIBAIBAKBQCDIHHt3bk9VtoJAcENx5ND+lD5LyYkXZwm9adw4VCDIZvr69CthEkEIVwBBeWUCgSBuUv0sCeHigJqVK1NqdmcLq6oqxTiZhLgydg1gCuHavCF8B2zBIJjZLsZDn5172fqQCdJBaqesKYRLjafFcZayf/dOYTUIsoDUTuOotYrPbN5I124I7seOhbgbNm8NktJd27bQ5rYObU07rKAANm4N/ns/ddXV2s4vQ/LzYXNIx83m1jaoq66iu+r3Bh170/p1tLvXDqpCoXzsKKhatSa1Mh6FdatXUSz8dbs9MKF8LKysWxXxPGqqVg7sObcrwtZfeI3Ythrr1Pbu30+2bnyaPrXR14sfWV1bQ5s++wJ2bt1CVz012A0WN3fdsTu86SEuIX01eQCRthrb8vQGOmxoAVy+2gyKqkJ9Gi23lcuXUavVCrv2RrcWV65YTrFVjtUqw449kT+HrZRD6+4qli6lbo8bjhxj3yoLj4OtmQ8djt7ZFDufYmvpQ0eSsTVabPS6rC5bvJDi+/zw0ci7D61cvoR6var23D37fOTz9X1GAYvFAvsOPRdxzi5fvIhinenBGONSVbGC7j0Q3JkXX7CXr7Zo9am4+w/uHBV4xVgDifO4o7NbM0x27428FR7ObTTO8Dp27k68w25EsDWwzv2AXVvDP7Nudezt6TdG6Du9Yd1a3d+KRcXy5RQ3g8CHV++c/WxaH94hgbVrwr5dO2L+zlNrgju0bn56A12/Nvwa9+8Jt7hQEEOvoX7HM7rXtaqmJugzKMCsY4GgsMyd4+tJFS/VFSsS+j4vzJ41iy5dxN5oMVpXhmqGfmdVDJ9ha5ETH3u268+9mqqqoPse6Xne+Uzwzu+7GY7LROBW7du3hHco3Lbp6bBJuX7tat2JunPr5qDPbHmazce1pq5W99gIdkt45JFHtT+zHn+C6TtIqHAd2rsn4ne3b94U9N9rq6tj/sbu7dsi/n0kwY5EbYhwrVsV+UUQev4b1wdvRLBzW/C4x2L39q300Ud/po0htrBhmjCMVFfEbofDG4/97HFtnB599LGkjpMftM7MNCbbt+gbMFtDtGHDuuC5GE2kdm7TPzYSs63NvoANG3GL7FAuXWmGyuXLteWPn+udsTd3RdBk1wObigVu9Y3LITtjbgguP/C7mq2dAFeuNUf89poNTweZxcOHDon5K729kbdfy8llaxMSOmvlKP2heu3BuTOhGzj428SwULvmKYIPIrbGNrrbtx5dvb3a0i1w3uBy4tkjkftR1a6spLsZNwDJLInry6IF86gU0o7H49XfJ9MoC+bOpdh6KPCMKVW1XmJ6xxo+NHI/vkDCW+AEj82ly1dhxbLl1GIZ7HWG7ZBa2jr0fl5fuJAdWzbT1es3kEg+lMkTxkLd2sg78yTKoeeMNPwLZuuOHaR6ZSXt6uqFr900BV6N82S274q8mcbObVvpqnWDvd17dDqIFhSEdnz14XK64jqzaM3kcHv2ZDKmrASud3ZrW9Un87jDhgyBvQfZdzMyu2j9/BevkdlPzKLDhkS+z0Y4evyFpI51NI6/GP897e2LvQ8qoncRhSOGwqatsXeXioVuVFFRvFF9VJGSzLZtNNb0PhqRlpx7oiy5IoFbH5148QRJ1KEfycfl9QbvMziqNHKLaj/Y3TH0erZu3EDdHrZ21aGgoIb61Pbt2kk3P7Ndb74YYs++/cSoaIX6tCL1szciWolSV5WeZenLr7xKYjm4swkPw7zVsz1RtA7s2aX3sajodkBdt3Fz1Idh1boNZMO61bSn1wGyLIHNYoF1G/V3hrbIoT8b/hMYpVhVW0N9m5YSKC4cDjVr1iX1wQwl0Gz1g1FU9GFh71KXW4Gxo0eGWZm4uSV+vnJFBc2xWcDl9mrbjAceH6+nurKSYhdMjFA+tXEz2byBLXAQunRA8DcrV6ygGNHxepSIkU5cMgdCpJQOn0b9gYNkTW01xRcertT37A8eh0Aqli31LVcohT37wy2wStxBmwDkWG2wM0Z0Mha79h4guCzFocAl13NRInBmAh3ruGzDi3/2SOQo6Iolvr7/bo8Kzx9nj66GgtFLnF9GRHfd0xsJ+rk6rndo54idTbfvDN7vQMZwYwCR3BsVNXXayshmtYJXUWF3feTIo0AgEAgEAoFAIOCeFUuXBvkt1tTEThURCAQC01AXIWlWIBAIBAKBQCAQCAQCgUAgEAgEAoFAwCn/H4VY1FAL1HAhAAAAAElFTkSuQmCC" alt="Mon-agence.fr"><span class="pill">Gestion de patrimoine</span></div>
+  <a class="call" href="tel:+33177370630">☎ <span>01 77 37 06 30</span></a>
+ </div>
+</header>
 
 <main class="wrap">
- <section class="intro" id="intro">
-  <div>
-   <h1>Quel investisseur êtes-vous&nbsp;?</h1>
-   <p>Répondez à quelques questions sur votre situation, vos objectifs et votre rapport au risque. Vous obtenez votre profil tout de suite, et un conseiller vous recontacte pour en parler, sans engagement.</p>
-   <ul class="facts"><li>5 minutes</li><li>6 étapes</li><li>Résultat immédiat</li><li>Sans engagement</li></ul>
+ <nav class="uni" aria-label="Rubriques">
+  <button class="on" data-v="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Notre accompagnement</span></button>
+  <button data-v="bilan"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/></svg><span>Bilan patrimonial</span></button>
+  <button data-v="profil"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M6 16l4-5 3 3 5-7"/></svg><span>Profil investisseur</span></button>
+ </nav>
+
+ <!-- ACCUEIL -->
+ <section class="view on" id="v-home">
+  <div class="hello">
+   <div class="hcard">
+    <h1>Faites le point sur <em>votre patrimoine</em></h1>
+    <p>Revenus, fiscalité, crédits, placements, projets&nbsp;: Mon-agence.fr et son conseiller en gestion de patrimoine partenaire vous aident à y voir clair et à construire une stratégie adaptée à votre situation. Le bilan est offert et sans engagement.</p>
+    <div class="actions">
+     <button class="act main" data-go="bilan">Je remplis mon bilan</button>
+     <button class="act" data-go="profil">Mon profil en 5 minutes</button>
+    </div>
+    <svg class="house" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.2"><path d="M4 19h16"/><path d="M6 16l4-5 3 3 5-7"/></svg>
+   </div>
+   <aside class="side">
+    <h3>Comment ça marche&nbsp;?</h3>
+    <ul>
+     <li><b>1</b><span>Remplissez votre bilan patrimonial en ligne, à votre rythme&nbsp;: vos réponses sont gardées sur cet appareil.</span></li>
+     <li><b>2</b><span>Votre conseiller analyse votre situation et prépare ses recommandations.</span></li>
+     <li><b>3</b><span>Vous échangez ensemble lors d'un rendez-vous de restitution.</span></li>
+    </ul>
+    <span class="tag">Confidentiel · Gratuit · Sans engagement</span>
+   </aside>
   </div>
-  <div class="art" aria-hidden="true">
-   <svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
-    <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#E8D3A4"/><stop offset="1" stop-color="#C9A25E"/></linearGradient></defs>
-    <circle cx="390" cy="90" r="46" fill="#E8D3A4" opacity=".9"/>
-    <path d="M0 330 C90 300 140 250 210 260 S330 200 400 150 S470 110 500 100 V400 H0Z" fill="#ffffff" opacity=".08"/>
-    <g fill="url(#g1)">
-     <rect x="70" y="260" width="48" height="90" rx="6"/><rect x="140" y="225" width="48" height="125" rx="6"/>
-     <rect x="210" y="190" width="48" height="160" rx="6"/><rect x="280" y="150" width="48" height="200" rx="6"/>
-     <rect x="350" y="115" width="48" height="235" rx="6"/>
-    </g>
-    <g fill="#ffffff" opacity=".18"><rect x="70" y="260" width="10" height="90"/><rect x="140" y="225" width="10" height="125"/><rect x="210" y="190" width="10" height="160"/><rect x="280" y="150" width="10" height="200"/><rect x="350" y="115" width="10" height="235"/></g>
-    <path d="M60 250 L160 205 L230 175 L300 135 L410 90" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>
-    <circle cx="410" cy="90" r="8" fill="#fff"/>
-    <rect x="0" y="350" width="500" height="50" fill="#123129"/>
-   </svg>
+
+  <div class="zone"><span class="num">1</span><h2>Choisissez <em>votre point de départ</em></h2><p class="sub">Un bilan complet pour une étude personnalisée, ou un questionnaire rapide pour connaître votre profil.</p></div>
+  <div class="offers">
+   <article class="offer">
+    <div class="ohead"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M9 13h7M9 17h5"/></svg><div><span class="tag">15 minutes</span><h3>Bilan patrimonial complet</h3></div></div>
+    <p class="for">Pour vous si vous voulez une étude complète de votre situation.</p>
+    <ul>
+     <li>État civil, situation familiale et professionnelle</li>
+     <li>Revenus, fiscalité, crédits et taux d'endettement</li>
+     <li>Placements, projets et objectifs</li>
+    </ul>
+    <div class="btns"><button class="btn pri" data-go="bilan">Remplir ici</button></div>
+   </article>
+   <article class="offer">
+    <div class="ohead"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M6 16l4-5 3 3 5-7"/></svg><div><span class="tag">5 minutes</span><h3>Profil investisseur</h3></div></div>
+    <p class="for">Pour vous si vous voulez d'abord savoir quel investisseur vous êtes.</p>
+    <ul>
+     <li>Quelques questions sur vos objectifs et votre rapport au risque</li>
+     <li>Votre profil indicatif affiché tout de suite</li>
+     <li>Un conseiller vous recontacte pour en parler</li>
+    </ul>
+    <div class="btns">
+     <button class="btn pri" data-go="profil">Commencer ici</button>
+     <a class="btn ext" href="profil-investisseur.html" target="_blank" rel="noopener">Nouvel onglet</a>
+    </div>
+   </article>
+  </div>
+
+  <div class="zone"><span class="num">2</span><h2>Vos <em>questions</em></h2></div>
+  <div class="faq">
+   <details><summary>Le bilan patrimonial est-il payant&nbsp;?</summary><p>Non. Le bilan et le premier rendez-vous de restitution sont offerts, sans engagement de votre part.</p></details>
+   <details><summary>Quels documents préparer&nbsp;?</summary><p>Votre dernier avis d'imposition, les tableaux d'amortissement de vos crédits et les derniers relevés de vos placements. Des montants approximatifs suffisent pour commencer.</p></details>
+   <details><summary>Mes informations restent-elles confidentielles&nbsp;?</summary><p>Oui. Elles servent uniquement à l'étude de votre situation par Mon-agence.fr et son conseiller partenaire, et ne sont jamais cédées à des tiers.</p></details>
+   <details><summary>Je ne connais pas tous les montants, est-ce grave&nbsp;?</summary><p>Non. Laissez vides les cases dont vous n'êtes pas sûr&nbsp;: votre conseiller les complétera avec vous lors du rendez-vous.</p></details>
+  </div>
+
+  <div class="report">
+   <div><h2>Besoin d'en parler&nbsp;?</h2><p>Un interlocuteur unique vous est dédié. Chacune de vos demandes est notre priorité.</p></div>
+   <div class="actions" style="margin:0">
+    <a class="act main" href="tel:+33177370630">01 77 37 06 30</a>
+    <a class="act" href="mailto:contact@mon-agence.fr?subject=Gestion%20de%20patrimoine">Nous écrire</a>
+   </div>
   </div>
  </section>
 
- <section class="box" aria-live="polite">
-  <div class="prog" id="prog"></div>
-  <p class="stepl" id="stepl"></p>
-  <form id="form" novalidate>
-   <div id="steps"></div>
-   <p class="err" id="err" role="alert"></p>
-   <div class="nav"><button type="button" class="btn" id="prev">← Retour</button><button type="button" class="btn pri" id="next">Continuer →</button></div>
-  </form>
-  <div id="result" hidden></div>
+ <!-- BILAN PATRIMONIAL -->
+ <section class="view" id="v-bilan">
+  <div class="qz">
+   <div class="qhead">
+    <div><h2>Relevé d'informations patrimoniales</h2><p>Confidentiel · vos réponses sont enregistrées sur cet appareil au fil de la saisie</p></div>
+    <div class="btns"><button class="btn" data-go="home">← Retour</button><button class="btn light" type="button" id="printBtn">Imprimer / PDF</button></div>
+   </div>
+   <nav class="qprog" id="qprog" aria-label="Étapes du bilan"></nav>
+
+   <form id="bp" novalidate autocomplete="on">
+   <div class="qbody">
+
+    <!-- 1. ÉTAT CIVIL -->
+    <div class="qs" data-t="État civil">
+     <h3>État civil</h3>
+     <p class="lead">Qui compose votre foyer&nbsp;?</p>
+     <fieldset class="f"><legend class="lg">Vous remplissez ce bilan</legend>
+      <div class="chips">
+       <label class="chip"><input type="radio" name="foyer" value="Seul(e)" checked><span>Seul(e)</span></label>
+       <label class="chip"><input type="radio" name="foyer" value="En couple"><span>En couple</span></label>
+      </div>
+     </fieldset>
+     <div class="persons blk">
+      <div class="pcard" data-p="Vous">
+       <h4>Vous</h4>
+       <div class="g">
+        <div class="f"><label for="p1_civ">Civilité</label><select id="p1_civ" name="p1_civ"><option></option><option>Monsieur</option><option>Madame</option></select></div>
+        <div class="f"><label for="p1_nom" class="req">Nom</label><input id="p1_nom" name="p1_nom" autocomplete="family-name"></div>
+        <div class="f"><label for="p1_prenom" class="req">Prénom</label><input id="p1_prenom" name="p1_prenom" autocomplete="given-name"></div>
+        <div class="f"><label for="p1_naiss">Date de naissance</label><input id="p1_naiss" name="p1_naiss" type="date" autocomplete="bday"></div>
+        <div class="f"><label for="p1_lieu">Lieu de naissance</label><input id="p1_lieu" name="p1_lieu"></div>
+        <div class="f"><label for="p1_age">Âge</label><input id="p1_age" name="p1_age" readonly tabindex="-1"></div>
+       </div>
+       <div class="g" style="margin-top:12px">
+        <div class="f" style="grid-column:1/-1"><label for="p1_adr">Adresse</label><input id="p1_adr" name="p1_adr" autocomplete="street-address"></div>
+        <div class="f"><label for="p1_cp">Code postal</label><input id="p1_cp" name="p1_cp" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div>
+        <div class="f"><label for="p1_ville">Ville</label><input id="p1_ville" name="p1_ville" autocomplete="address-level2"></div>
+        <div class="f"><label for="p1_tel">Téléphone fixe</label><input id="p1_tel" name="p1_tel" type="tel"></div>
+        <div class="f"><label for="p1_port" class="req">Portable</label><input id="p1_port" name="p1_port" type="tel" autocomplete="tel"></div>
+        <div class="f" style="grid-column:1/-1"><label for="p1_mail" class="req">E-mail</label><input id="p1_mail" name="p1_mail" type="email" autocomplete="email"></div>
+       </div>
+      </div>
+      <div class="pcard c2" data-p="Conjoint">
+       <h4>Votre conjoint(e)</h4>
+       <div class="g">
+        <div class="f"><label for="p2_civ">Civilité</label><select id="p2_civ" name="p2_civ"><option></option><option>Monsieur</option><option>Madame</option></select></div>
+        <div class="f"><label for="p2_nom">Nom</label><input id="p2_nom" name="p2_nom"></div>
+        <div class="f"><label for="p2_prenom">Prénom</label><input id="p2_prenom" name="p2_prenom"></div>
+        <div class="f"><label for="p2_naiss">Date de naissance</label><input id="p2_naiss" name="p2_naiss" type="date"></div>
+        <div class="f"><label for="p2_lieu">Lieu de naissance</label><input id="p2_lieu" name="p2_lieu"></div>
+        <div class="f"><label for="p2_age">Âge</label><input id="p2_age" name="p2_age" readonly tabindex="-1"></div>
+       </div>
+       <div class="g" style="margin-top:12px">
+        <div class="f" style="grid-column:1/-1"><label for="p2_adr">Adresse <span class="sub2">si différente de la vôtre</span></label><input id="p2_adr" name="p2_adr"></div>
+        <div class="f"><label for="p2_cp">Code postal</label><input id="p2_cp" name="p2_cp" inputmode="numeric" maxlength="5"></div>
+        <div class="f"><label for="p2_ville">Ville</label><input id="p2_ville" name="p2_ville"></div>
+        <div class="f"><label for="p2_tel">Téléphone fixe</label><input id="p2_tel" name="p2_tel" type="tel"></div>
+        <div class="f"><label for="p2_port">Portable</label><input id="p2_port" name="p2_port" type="tel"></div>
+        <div class="f" style="grid-column:1/-1"><label for="p2_mail">E-mail</label><input id="p2_mail" name="p2_mail" type="email"></div>
+       </div>
+      </div>
+     </div>
+
+     <div class="blk">
+      <h4>Situation familiale</h4>
+      <fieldset class="f"><legend class="lg req">Situation familiale actuelle</legend>
+       <div class="chips" id="sitfam">
+        <label class="chip"><input type="radio" name="sitfam" value="Marié(e)"><span>Marié(e)</span></label>
+        <label class="chip"><input type="radio" name="sitfam" value="PACS"><span>PACS</span></label>
+        <label class="chip"><input type="radio" name="sitfam" value="Vie maritale"><span>Vie maritale</span></label>
+        <label class="chip"><input type="radio" name="sitfam" value="Célibataire"><span>Célibataire</span></label>
+        <label class="chip"><input type="radio" name="sitfam" value="Divorcé(e)"><span>Divorcé(e)</span></label>
+        <label class="chip"><input type="radio" name="sitfam" value="Veuf(ve)"><span>Veuf(ve)</span></label>
+       </div>
+      </fieldset>
+      <div class="g" style="margin-top:12px">
+       <div class="f" id="w-dmar"><label for="d_mar">Date du mariage ou du PACS</label><input id="d_mar" name="d_mar" type="date"></div>
+       <div class="f" id="w-reg"><label for="regime">Régime matrimonial</label><select id="regime" name="regime"><option></option><option>Communauté légale</option><option>Séparation de biens</option><option>Communauté universelle</option><option>Participation aux acquêts</option><option>Autre / je ne sais pas</option></select></div>
+       <div class="f" id="w-ddiv"><label for="d_div">Date du divorce</label><input id="d_div" name="d_div" type="date"></div>
+      </div>
+     </div>
+
+     <div class="blk">
+      <h4>Enfants</h4>
+      <div class="g">
+       <div class="f"><label for="nbenf">Nombre d'enfants</label><input id="nbenf" name="nbenf" type="number" min="0" max="8" inputmode="numeric" value="0"></div>
+       <div class="f"><label for="parts">Nombre de parts fiscales</label><input id="parts" name="parts" type="number" min="1" step="0.25" inputmode="decimal"></div>
+      </div>
+      <div id="enfants" style="margin-top:12px"></div>
+     </div>
+    </div>
+
+    <!-- 2. ACTIVITÉ PROFESSIONNELLE -->
+    <div class="qs" data-t="Activité">
+     <h3>Activité professionnelle</h3>
+     <p class="lead">Votre métier et votre statut.</p>
+     <div class="persons">
+      <div class="pcard" data-p="Vous" id="pro1"><h4>Vous</h4></div>
+      <div class="pcard c2" data-p="Conjoint" id="pro2"><h4>Votre conjoint(e)</h4></div>
+     </div>
+     <div class="blk">
+      <h4>Impôt sur la fortune immobilière</h4>
+      <div class="g">
+       <fieldset class="f"><legend class="lg">Êtes-vous assujetti(e) à l'IFI&nbsp;?</legend>
+        <div class="chips">
+         <label class="chip"><input type="radio" name="ifi" value="Non"><span>Non</span></label>
+         <label class="chip"><input type="radio" name="ifi" value="Oui"><span>Oui</span></label>
+        </div>
+       </fieldset>
+       <div class="f hide" id="w-ifi"><label for="ifi_mt">Montant de l'IFI payé (€)</label><input id="ifi_mt" name="ifi_mt" type="number" min="0" inputmode="numeric"></div>
+      </div>
+     </div>
+     <div class="blk">
+      <div class="f"><label for="comm">Commentaire(s)</label><textarea id="comm" name="comm" placeholder="Changement de situation à venir, départ à la retraite, création d'entreprise…"></textarea></div>
+     </div>
+    </div>
+
+    <!-- 3. REVENUS ET FISCALITÉ -->
+    <div class="qs" data-t="Revenus">
+     <h3>Revenus et fiscalité</h3>
+     <p class="lead">Montants en euros. Votre dernier avis d'imposition vous aidera.</p>
+     <div class="qnote">Des montants approximatifs suffisent&nbsp;: laissez vide ce que vous ne savez pas.</div>
+     <div class="tw"><table class="t">
+      <thead><tr><th>Revenus</th><th>Vous</th><th class="c2">Conjoint</th><th>Foyer fiscal</th></tr></thead>
+      <tbody id="revT"></tbody>
+     </table></div>
+
+     <div class="blk">
+      <h4>Impôt sur le revenu</h4>
+      <div class="g">
+       <div class="f"><label for="f_parts">Nombre de parts</label><input id="f_parts" name="f_parts" type="number" min="1" step="0.25" inputmode="decimal"></div>
+       <div class="f"><label for="f_rni">Revenu net imposable (€)</label><input id="f_rni" name="f_rni" type="number" min="0" inputmode="numeric"></div>
+       <div class="f"><label for="f_tmi">Tranche marginale (TMI)</label><select id="f_tmi" name="f_tmi"><option></option><option>0 %</option><option>11 %</option><option>30 %</option><option>41 %</option><option>45 %</option><option>Je ne sais pas</option></select></div>
+       <div class="f"><label for="f_ir">Impôt sur le revenu (€)</label><input id="f_ir" name="f_ir" type="number" min="0" inputmode="numeric"></div>
+       <div class="f"><label for="f_red">Réductions ou crédits d'impôt (€)</label><input id="f_red" name="f_red" type="number" min="0" inputmode="numeric"></div>
+       <div class="f"><label for="f_exig">Impôt exigible (€)</label><input id="f_exig" name="f_exig" readonly tabindex="-1"></div>
+      </div>
+     </div>
+
+     <div class="blk">
+      <h4>Prévoyance</h4>
+      <div class="g">
+       <fieldset class="f"><legend class="lg">Avez-vous une prévoyance décès&nbsp;?</legend>
+        <div class="chips">
+         <label class="chip"><input type="radio" name="prev" value="Oui"><span>Oui</span></label>
+         <label class="chip"><input type="radio" name="prev" value="Non"><span>Non</span></label>
+        </div>
+       </fieldset>
+      </div>
+      <div class="g hide" id="w-prev" style="margin-top:12px">
+       <div class="f"><label for="prev_cie">Compagnie</label><input id="prev_cie" name="prev_cie"></div>
+       <div class="f"><label for="prev_cap">Capital assuré (€)</label><input id="prev_cap" name="prev_cap" type="number" min="0" inputmode="numeric"></div>
+       <div class="f"><label for="prev_cout">Coût mensuel (€)</label><input id="prev_cout" name="prev_cout" type="number" min="0" inputmode="numeric"></div>
+      </div>
+     </div>
+    </div>
+
+    <!-- 4. LOGEMENT ET CRÉDITS -->
+    <div class="qs" data-t="Crédits">
+     <h3>Logement et charges</h3>
+     <p class="lead">Votre résidence et vos crédits en cours.</p>
+     <fieldset class="f"><legend class="lg">Pour votre résidence principale, vous êtes</legend>
+      <div class="chips">
+       <label class="chip"><input type="radio" name="logt" value="Propriétaire"><span>Propriétaire</span></label>
+       <label class="chip"><input type="radio" name="logt" value="Locataire"><span>Locataire</span></label>
+       <label class="chip"><input type="radio" name="logt" value="Logement de fonction"><span>Logement de fonction</span></label>
+       <label class="chip"><input type="radio" name="logt" value="Logé(e) gratuitement"><span>Logé(e) gratuitement</span></label>
+      </div>
+     </fieldset>
+     <div class="g hide" id="w-loyer" style="margin-top:12px"><div class="f"><label for="loyer">Loyer mensuel hors charges (€)</label><input id="loyer" name="loyer" type="number" min="0" inputmode="numeric"></div></div>
+
+     <div class="blk">
+      <h4>Crédits en cours</h4>
+      <div id="credits"></div>
+      <button type="button" class="add" id="addCr">+ Ajouter un crédit</button>
+     </div>
+
+     <div class="blk">
+      <h4>Votre capacité</h4>
+      <div class="kpis" id="kpiCr"></div>
+     </div>
+    </div>
+
+    <!-- 5. PLACEMENTS -->
+    <div class="qs" data-t="Placements">
+     <h3>Épargne et placements</h3>
+     <p class="lead">Cochez ce que vous détenez, puis précisez.</p>
+     <fieldset class="f"><legend class="lg">Placements détenus</legend><div class="chips" id="plChips"></div></fieldset>
+     <div id="plCards" class="blk"></div>
+     <div class="blk">
+      <h4>Vos banques</h4>
+      <div class="g">
+       <div class="f"><label for="bq1">Banque principale</label><input id="bq1" name="bq1"></div>
+       <div class="f"><label for="bq2">Banque secondaire</label><input id="bq2" name="bq2"></div>
+      </div>
+     </div>
+    </div>
+
+    <!-- 6. PROJETS -->
+    <div class="qs" data-t="Projets">
+     <h3>Vos projets</h3>
+     <p class="lead">Ce que vous souhaitez construire.</p>
+     <fieldset class="f"><legend class="lg">Vos objectifs <span class="sub2">plusieurs choix possibles</span></legend>
+      <div class="chips">
+       <label class="chip"><input type="checkbox" name="obj" value="Se constituer un capital"><span>Se constituer un capital</span></label>
+       <label class="chip"><input type="checkbox" name="obj" value="Préparer sa retraite"><span>Préparer sa retraite</span></label>
+       <label class="chip"><input type="checkbox" name="obj" value="Percevoir des revenus complémentaires"><span>Percevoir des revenus complémentaires</span></label>
+       <label class="chip"><input type="checkbox" name="obj" value="Protéger sa famille"><span>Protéger sa famille</span></label>
+       <label class="chip"><input type="checkbox" name="obj" value="Transmettre ses biens"><span>Transmettre ses biens</span></label>
+       <label class="chip"><input type="checkbox" name="obj" value="Agir sur sa fiscalité" id="objFisc"><span>Agir sur sa fiscalité</span></label>
+      </div>
+     </fieldset>
+     <fieldset class="f hide blk" id="w-fisc" style="margin-top:14px"><legend class="lg">Quelle fiscalité&nbsp;?</legend>
+      <div class="chips">
+       <label class="chip"><input type="checkbox" name="fisc" value="Impôt sur le revenu"><span>Impôt sur le revenu</span></label>
+       <label class="chip"><input type="checkbox" name="fisc" value="Revenus fonciers"><span>Revenus fonciers</span></label>
+       <label class="chip"><input type="checkbox" name="fisc" value="Plus-values"><span>Plus-values</span></label>
+       <label class="chip"><input type="checkbox" name="fisc" value="IFI"><span>IFI</span></label>
+       <label class="chip"><input type="checkbox" name="fisc" value="CSG / CRDS / prélèvements sociaux"><span>CSG / CRDS / PS</span></label>
+      </div>
+     </fieldset>
+     <div class="blk"><div class="f"><label for="projets">Vos projets en quelques mots</label><textarea id="projets" name="projets" placeholder="Achat d'un bien locatif, études des enfants, départ à la retraite dans 10 ans…"></textarea></div></div>
+     <div class="blk">
+      <h4>Investissements envisagés</h4>
+      <div class="g">
+       <div class="f"><label for="ep_dispo">Épargne disponible (€)</label><input id="ep_dispo" name="ep_dispo" type="number" min="0" inputmode="numeric"></div>
+       <div class="f"><label for="ep_mens">Épargne mensuelle souhaitée (€)</label><input id="ep_mens" name="ep_mens" type="number" min="0" inputmode="numeric"></div>
+      </div>
+     </div>
+     <div class="blk">
+      <h4>Votre profil</h4>
+      <div class="g" id="profilQ"></div>
+     </div>
+    </div>
+
+    <!-- 7. ENVOI -->
+    <div class="qs" data-t="Envoi">
+     <h3>Récapitulatif et envoi</h3>
+     <p class="lead">Vérifiez l'essentiel avant de transmettre votre bilan à votre conseiller.</p>
+     <div class="kpis" id="kpiAll"></div>
+     <div class="blk">
+      <h4>Parrainage <span class="sub2" style="display:inline">facultatif · une personne de votre entourage qui pourrait être intéressée</span></h4>
+      <div class="g">
+       <div class="pcard" data-p="Parrainage 1"><div class="g"><div class="f"><label for="par1_nom">Nom</label><input id="par1_nom" name="par1_nom"></div><div class="f"><label for="par1_tel">Téléphone</label><input id="par1_tel" name="par1_tel" type="tel"></div></div></div>
+       <div class="pcard" data-p="Parrainage 2"><div class="g"><div class="f"><label for="par2_nom">Nom</label><input id="par2_nom" name="par2_nom"></div><div class="f"><label for="par2_tel">Téléphone</label><input id="par2_tel" name="par2_tel" type="tel"></div></div></div>
+      </div>
+     </div>
+     <div class="blk">
+      <div class="g">
+       <div class="f"><label for="rappel">Meilleur moment pour vous rappeler</label><select id="rappel" name="rappel"><option>Indifférent</option><option>Le matin</option><option>Le midi</option><option>L'après-midi</option><option>En soirée</option></select></div>
+      </div>
+      <label class="consent"><input type="checkbox" id="okc"><span>Je suis informé(e) que les informations recueillies sont confidentielles et uniquement destinées à Mon-agence.fr et à son conseiller en gestion de patrimoine partenaire, pour l'étude de ma situation. J'accepte d'être recontacté(e) à ce sujet.</span></label>
+     </div>
+     <div class="recap blk" id="recap"></div>
+     <div id="doneBox"></div>
+    </div>
+
+    <p class="qerr" id="qerr" role="alert"></p>
+   </div>
+   <div class="qnav">
+    <button type="button" class="qbtn" id="qprev">← Précédent</button>
+    <span class="mid" id="qstep"></span>
+    <button type="button" class="qbtn pri" id="qnext">Continuer →</button>
+   </div>
+   </form>
+  </div>
  </section>
+
+ <!-- PROFIL INVESTISSEUR -->
+ <section class="view" id="v-profil">
+  <div class="frame">
+   <div class="fbar"><div><h2>Profil investisseur</h2><p>Quel investisseur êtes-vous&nbsp;? Réponse en 5 minutes</p></div>
+    <div class="btns"><button class="btn" data-go="home">← Retour</button><a class="btn pri ext" href="profil-investisseur.html" target="_blank" rel="noopener">Ouvrir en plein écran</a></div></div>
+   <iframe data-src="profil-investisseur.html" title="Questionnaire profil investisseur" loading="lazy"></iframe>
+   <div class="note">Le questionnaire ne s'affiche pas&nbsp;? <a href="profil-investisseur.html" target="_blank" rel="noopener">Ouvrez-le dans un nouvel onglet</a>.</div>
+  </div>
+ </section>
+ <div style="height:48px"></div>
 </main>
-<footer class="wrap">Les informations recueillies servent uniquement à vous recontacter au sujet de votre projet. Ce questionnaire donne une indication et ne constitue pas un conseil en investissement.</footer>
+
+<footer>
+ <div class="wrap">
+  <span>Mon-agence.fr · 6 rue Corot, 75016 Paris · <a href="tel:+33177370630">01 77 37 06 30</a> · <a href="mailto:contact@mon-agence.fr">contact@mon-agence.fr</a></span>
+  <a href="https://www.mon-agence.fr" target="_blank" rel="noopener">mon-agence.fr ↗</a>
+ </div>
+</footer>
 
 <script>
-{
-/* ===== RÉGLAGES (marque blanche) =====
-   brand / sub : nom affiché en haut (laisser générique pour la marque blanche)
-   leadsTo     : adresse e-mail qui reçoit les leads
-   Paramètres d'URL possibles : ?marque=...&email=... pour une version par partenaire */
-const P=new URLSearchParams(location.search);
-const CFG={brand:P.get('marque')||'Conseil en gestion de patrimoine',sub:'Bilan patrimonial offert',leadsTo:P.get('email')||'contact@mon-agence.fr'};
-document.getElementById('brand').firstChild.textContent=CFG.brand;
+(function(){
+ /* ===== RÉGLAGES ===== */
+ var LEADS='contact@mon-agence.fr';   /* adresse qui reçoit les bilans */
+ var SEUIL=0.40;                       /* taux d'endettement retenu (modèle de bilan : 40 %) */
+ var KEY='ma_bilan_patrimonial_v1';
 
-const S=[
- {t:'Votre situation',d:'Pour situer votre projet.',q:[
-  {k:'age',l:'Votre âge',o:['Moins de 30 ans','30 à 44 ans','45 à 59 ans','60 à 74 ans','75 ans et plus']},
-  {k:'famille',l:'Situation familiale',o:['Célibataire','En couple, sans enfant','En couple, avec enfants','Seul(e), avec enfants']},
-  {k:'statut',l:'Situation professionnelle',o:['Salarié(e)','Chef d’entreprise','Profession libérale','Fonctionnaire','Retraité(e)','Autre']}]},
- {t:'Votre patrimoine',d:'Des fourchettes suffisent.',q:[
-  {k:'revenus',l:'Revenus nets annuels du foyer',o:['Moins de 50 000 €','50 000 à 100 000 €','100 000 à 200 000 €','Plus de 200 000 €']},
-  {k:'patrimoine',l:'Patrimoine total estimé',o:['Moins de 150 000 €','150 000 à 500 000 €','500 000 à 1,5 M€','Plus de 1,5 M€']},
-  {k:'immo',l:'Part de l’immobilier dans votre patrimoine',o:['Moins d’un tiers','Entre un tiers et deux tiers','Plus des deux tiers']},
-  {k:'invest',l:'Montant que vous envisagez d’investir',o:['Moins de 20 000 €','20 000 à 100 000 €','100 000 à 500 000 €','Plus de 500 000 €']}]},
- {t:'Vos objectifs',d:'Plusieurs réponses possibles.',q:[
-  {k:'objectifs',l:'Ce que vous recherchez',m:1,o:['Préparer ma retraite','Percevoir des revenus complémentaires','Réduire mes impôts','Faire fructifier mon capital','Transmettre mon patrimoine','Financer un projet immobilier']},
-  {k:'horizon',l:'Dans combien de temps aurez-vous besoin de cet argent ?',o:['Moins de 3 ans','3 à 8 ans','8 à 15 ans','Plus de 15 ans'],s:[0,1,2,3]}]},
- {t:'Vos connaissances',d:'Il n’y a pas de mauvaise réponse.',q:[
-  {k:'produits',l:'Les placements que vous détenez ou avez déjà détenus',m:1,o:['Livrets, fonds euros','Assurance-vie en unités de compte','SCPI','Actions, ETF','PER','Private equity','Aucun']},
-  {k:'connaissance',l:'Comment jugez-vous vos connaissances financières ?',o:['Débutant','Notions de base','Bonnes connaissances','Expert'],s:[0,1,2,3]}]},
- {t:'Votre rapport au risque',d:'La question la plus importante pour définir votre profil.',q:[
-  {k:'baisse',l:'Vos placements perdent 20 % en quelques mois. Que faites-vous ?',o:['Je vends tout','Je vends une partie','J’attends que ça remonte','J’en profite pour investir plus'],s:[0,1,2,3]},
-  {k:'perte',l:'Quelle perte temporaire pouvez-vous accepter sur la somme investie ?',o:['Aucune','Jusqu’à 10 %','Jusqu’à 25 %','Plus de 25 %'],s:[0,1,2,3]},
-  {k:'precaution',l:'Votre épargne disponible en cas d’imprévu',o:['Moins de 3 mois de dépenses','3 à 6 mois','6 à 12 mois','Plus de 12 mois'],s:[0,1,2,3]},
-  {k:'esg',l:'Souhaitez-vous des placements responsables (ESG) ?',o:['Oui, c’est important','Si possible','Ce n’est pas un critère']}]},
- {t:'Recevez votre profil',d:'Un conseiller vous recontacte pour en parler.',contact:1}
-];
-const A={};let cur=0;
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ var $=function(s,r){return (r||document).querySelector(s)};
+ var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+ var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+ var num=function(v){v=String(v==null?'':v).replace(/\s/g,'').replace(',','.');var n=parseFloat(v);return isNaN(n)?0:n};
+ var eur=function(n){return Math.round(n).toLocaleString('fr-FR')+' €'};
 
-$('prog').innerHTML=S.map(()=>'<span></span>').join('');
-$('steps').innerHTML=S.map((s,i)=>'<div class="step" data-i="'+i+'"><h2>'+s.t+'</h2><p>'+s.d+'</p>'+(s.contact?contactHTML():s.q.map(q=>'<fieldset class="q"><legend>'+q.l+(q.m?' <span class="hint">(plusieurs choix)</span>':'')+'</legend><div class="opts">'+q.o.map((o,j)=>'<label class="opt"><input type="'+(q.m?'checkbox':'radio')+'" name="'+q.k+'" value="'+j+'"><span>'+o+'</span></label>').join('')+'</div></fieldset>').join(''))+'</div>').join('');
-function contactHTML(){return '<div class="grid2">'+
- [['prenom','Prénom','text','given-name'],['nom','Nom','text','family-name'],['email','E-mail','email','email'],['tel','Téléphone','tel','tel'],['cp','Code postal','text','postal-code']].map(f=>'<div class="f"><label for="c-'+f[0]+'">'+f[1]+'</label><input id="c-'+f[0]+'" name="'+f[0]+'" type="'+f[2]+'" autocomplete="'+f[3]+'"'+(f[0]==='cp'?' inputmode="numeric" maxlength="5"':'')+'></div>').join('')+
- '<div class="f"><label for="c-rappel">Meilleur moment pour vous rappeler</label><select id="c-rappel" name="rappel"><option>Indifférent</option><option>Le matin</option><option>Le midi</option><option>L’après-midi</option><option>En soirée</option></select></div></div>'+
- '<div class="f" style="margin-top:14px"><label for="c-msg">Votre projet en quelques mots (facultatif)</label><textarea id="c-msg" name="msg"></textarea></div>'+
- '<label class="consent"><input type="checkbox" id="c-ok"><span>J’accepte d’être recontacté(e) par un conseiller au sujet de mon projet. Mes données ne sont pas cédées à des tiers.</span></label>';}
-
-function show(){
- document.querySelectorAll('.step').forEach(e=>e.classList.toggle('on',+e.dataset.i===cur));
- document.querySelectorAll('#prog span').forEach((e,i)=>e.classList.toggle('on',i<=cur));
- $('stepl').textContent='Étape '+(cur+1)+' sur '+S.length;
- $('prev').style.visibility=cur?'visible':'hidden';
- $('next').textContent=cur===S.length-1?'Voir mon profil →':'Continuer →';
- $('err').textContent='';
-}
-function read(i){
- const s=S[i];if(s.contact)return true;
- for(const q of s.q){
-  const v=[...document.querySelectorAll('[name="'+q.k+'"]:checked')].map(x=>+x.value);
-  if(!v.length){$('err').textContent='Merci de répondre à : « '+q.l+' »';return false}
-  A[q.k]=q.m?v:v[0];
+ /* ---------- navigation entre rubriques (comme la page assurances) ---------- */
+ var tabs=$$('.uni button');
+ function go(v){
+  $$('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v)});
+  tabs.forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});
+  var f=$('#v-'+v+' iframe');
+  if(f&&!f.getAttribute('src'))f.src=f.dataset.src;
+  window.scrollTo({top:0,behavior:'smooth'});
+  try{history.replaceState(null,'','#'+v)}catch(e){}
  }
- return true;
-}
-function score(){
- const g=k=>(S.flatMap(s=>s.q||[]).find(q=>q.k===k).s||[])[A[k]]??0;
- const appetit=(g('baisse')+g('perte'))/6;                       /* goût du risque 0..1 */
- const capacite=(g('horizon')+g('precaution'))/6;                /* capacité à subir des pertes 0..1 */
- const connaissance=(g('connaissance')+Math.min(3,(A.produits||[]).filter(x=>x!==6).length*.75))/6;
- const retenu=Math.min(appetit,capacite);                        /* on retient le plus prudent des deux */
- const n=retenu<.3?0:retenu<.55?1:retenu<.8?2:3;
- return {appetit,capacite,connaissance,n};
-}
-const PROF=[
- ['Prudent','Vous privilégiez la sécurité de votre capital. Placements garantis ou peu volatils, épargne disponible.'],
- ['Équilibré','Vous acceptez quelques variations pour viser un meilleur rendement sur la durée, avec une base sécurisée.'],
- ['Dynamique','Vous visez la performance à moyen ou long terme et acceptez des baisses temporaires marquées.'],
- ['Offensif','Vous recherchez le potentiel de rendement maximal et êtes prêt(e) à supporter de fortes variations.']];
-const label=k=>{const q=S.flatMap(s=>s.q||[]).find(q=>q.k===k);const v=A[k];return Array.isArray(v)?v.map(i=>q.o[i]).join(', '):q.o[v]};
+ document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-go],.uni [data-v]');
+  if(t)go(t.dataset.go||t.dataset.v);
+ });
 
-function lead(sc){
- const c={};['prenom','nom','email','tel','cp','rappel','msg'].forEach(k=>c[k]=(document.querySelector('[name="'+k+'"]')||{}).value||'');
- const L={_subject:'Nouveau lead CGP : '+c.prenom+' '+c.nom+' ('+PROF[sc.n][0]+')',_template:'table',_captcha:'false',
-  Source:CFG.brand+' — questionnaire profil investisseur',Profil:PROF[sc.n][0],'Goût du risque':Math.round(sc.appetit*100)+' %','Capacité à subir des pertes':Math.round(sc.capacite*100)+' %','Connaissances':Math.round(sc.connaissance*100)+' %',
-  Prénom:c.prenom,Nom:c.nom,'E-mail':c.email,Téléphone:c.tel,'Code postal':c.cp,'Rappel souhaité':c.rappel,Message:c.msg};
- S.flatMap(s=>s.q||[]).forEach(q=>L[q.l]=label(q.k));
- return {L,c};
-}
-function mailtoOf(L){return 'mailto:'+CFG.leadsTo+'?subject='+encodeURIComponent(L._subject)+'&body='+encodeURIComponent(Object.entries(L).filter(e=>e[0][0]!=='_').map(e=>e[0]+' : '+e[1]).join('\n'))}
+ /* ---------- construction des blocs répétés ---------- */
+ function field(id,label,type,extra){
+  return '<div class="f"><label for="'+id+'">'+label+'</label>'+(type==='select'?'<select id="'+id+'" name="'+id+'">'+extra+'</select>':'<input id="'+id+'" name="'+id+'"'+(type?' type="'+type+'"':'')+(type==='number'?' min="0" inputmode="decimal"':'')+(extra||'')+'>')+'</div>';
+ }
+ // Activité pro
+ [1,2].forEach(function(p){
+  $('#pro'+p).insertAdjacentHTML('beforeend','<div class="g">'+
+   field('a'+p+'_prof','Profession')+field('a'+p+'_fonc','Fonction')+field('a'+p+'_anc','Ancienneté (années)','number')+field('a'+p+'_soc','Société / employeur')+
+   '</div><fieldset class="f" style="margin-top:12px"><legend class="lg">Statut</legend><div class="chips">'+
+   ['Salarié(e)','Profession libérale','Chef d\'entreprise','Fonctionnaire','Retraité(e)','Autre'].map(function(s){return '<label class="chip"><input type="radio" name="a'+p+'_stat" value="'+s+'"><span>'+s+'</span></label>'}).join('')+'</div></fieldset>');
+ });
+ // Enfants (8 lignes préparées)
+ var enfH='';
+ for(var i=1;i<=8;i++){
+  enfH+='<div class="rowc hide" data-p="Enfant '+i+'" id="enf'+i+'"><div class="rtitle">Enfant '+i+'</div>'+
+   field('e'+i+'_prenom','Prénom')+field('e'+i+'_age','Âge','number')+
+   field('e'+i+'_ch','À charge','select','<option></option><option>Oui</option><option>Non</option>')+'</div>';
+ }
+ $('#enfants').innerHTML=enfH;
+ // Revenus
+ var REV=[['mens','Revenu net mensuel'],['sal','Salaires annuels','déclaration 2042'],['bnc','BNC annuels','profession libérale, 2035'],['bic','BIC annuels','2031'],['fr','Frais réels','si vous avez choisi cette option'],['fon','Revenus fonciers annuels'],['def','Déficit foncier'],['mob','Revenus mobiliers annuels'],['ppay','Pension alimentaire versée'],['prec','Pension alimentaire reçue']];
+ $('#revT').innerHTML=REV.map(function(r){
+  return '<tr><td>'+r[1]+(r[2]?'<span class="sub2">'+r[2]+'</span>':'')+'</td>'+
+   '<td><input name="r_'+r[0]+'_1" type="number" min="0" inputmode="decimal" aria-label="'+r[1]+' — Vous"></td>'+
+   '<td class="c2"><input name="r_'+r[0]+'_2" type="number" min="0" inputmode="decimal" aria-label="'+r[1]+' — Conjoint"></td>'+
+   '<td><input name="r_'+r[0]+'_f" readonly tabindex="-1" aria-label="'+r[1]+' — Foyer"></td></tr>';
+ }).join('');
+ // Crédits (10 lignes préparées)
+ var crH='';
+ for(var c=1;c<=10;c++){
+  crH+='<div class="rowc hide cr" data-p="Crédit '+c+'" id="cr'+c+'"><div class="rtitle"><span>Crédit '+c+'</span><button type="button" class="del" data-del="'+c+'">Supprimer</button></div>'+
+   field('c'+c+'_type','Type','select','<option></option><option>Résidence principale</option><option>Résidence secondaire</option><option>Investissement locatif</option><option>Automobile</option><option>Consommation</option><option>Professionnel</option><option>Autre</option>')+
+   field('c'+c+'_pret','Prêteur')+field('c'+c+'_mt','Montant emprunté (€)','number')+field('c'+c+'_taux','Taux (%)','number',' step="0.01"')+
+   field('c'+c+'_deb','Début','month')+field('c'+c+'_fin','Fin','month')+field('c'+c+'_mens','Mensualité (€)','number')+
+   '<div class="f lyr hide"><label for="c'+c+'_loyer">Loyer perçu (€/mois)</label><input id="c'+c+'_loyer" name="c'+c+'_loyer" type="number" min="0" inputmode="decimal"></div>'+
+   '<div class="f"><label for="c'+c+'_eff">Effort mensuel (€)</label><input id="c'+c+'_eff" name="c'+c+'_eff" readonly tabindex="-1"></div></div>';
+ }
+ $('#credits').innerHTML=crH;
+ // Placements
+ var PL=[['la','Livret A'],['ldd','LDDS'],['cel','CEL'],['pel','PEL'],['ct','Compte-titres'],['cat','Compte à terme'],['pea','PEA / PEE'],['per','PER'],['perp','PERP'],['mad','Madelin'],['av','Assurance-vie'],['av2','2e assurance-vie'],['scpi','SCPI'],['aut','Autre placement']];
+ $('#plChips').innerHTML=PL.map(function(p){return '<label class="chip"><input type="checkbox" name="pl" value="'+p[1]+'" data-pl="'+p[0]+'"><span>'+p[1]+'</span></label>'}).join('');
+ $('#plCards').innerHTML=PL.map(function(p){
+  var k='pl_'+p[0];
+  return '<div class="rowc hide" data-p="'+p[1]+'" id="'+k+'"><div class="rtitle">'+p[1]+'</div>'+
+   field(k+'_tit','Titulaire','select','<option></option><option>Vous</option><option class="c2">Conjoint</option><option class="c2">Commun</option>')+
+   field(k+'_cap','Capital actuel (€)','number')+field(k+'_vers','Versement mensuel (€)','number')+
+   field(k+'_date','Date de souscription','month')+field(k+'_cie','Banque ou compagnie')+field(k+'_obj','Objectif')+
+   (p[0].indexOf('av')===0?'<div class="f" style="grid-column:1/-1"><label for="'+k+'_ben">Bénéficiaires</label><input id="'+k+'_ben" name="'+k+'_ben"></div>':'')+'</div>';
+ }).join('');
+ // Profil
+ $('#profilQ').innerHTML=[['k_fin','Connaissances financières'],['k_jur','Connaissances juridiques'],['k_risk','Appétence au risque']].map(function(q){
+  return '<fieldset class="f"><legend class="lg">'+q[1]+'</legend><div class="chips">'+['Faible','Moyenne','Bonne'].map(function(v){return '<label class="chip"><input type="radio" name="'+q[0]+'" value="'+v+'"><span>'+v+'</span></label>'}).join('')+'</div></fieldset>';
+ }).join('');
 
-async function finish(){
- const g=k=>document.querySelector('[name="'+k+'"]').value.trim();
- if(!g('prenom')||!g('nom')){$('err').textContent='Merci d’indiquer votre prénom et votre nom.';return}
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(g('email'))){$('err').textContent='Merci d’indiquer une adresse e-mail valide.';return}
- if(g('tel').replace(/\D/g,'').length<9){$('err').textContent='Merci d’indiquer un numéro de téléphone.';return}
- if(!$('c-ok').checked){$('err').textContent='Merci de cocher la case pour être recontacté(e).';return}
- const sc=score(),{L,c}=lead(sc);
- $('next').disabled=true;$('next').textContent='Envoi…';
- let sent=false;
- try{
-  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),12000);
-  const r=await fetch('https://formsubmit.co/ajax/'+encodeURIComponent(CFG.leadsTo),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(L),signal:ctl.signal});
-  clearTimeout(tm);sent=r.ok;
- }catch(e){sent=false}
- render(sc,c,sent,L);
-}
-function render(sc,c,sent,L){
- $('form').hidden=true;$('prog').hidden=true;$('stepl').hidden=true;
- const ang=Math.PI*(1-(sc.n+.5)/4),x=170+120*Math.cos(ang),y=170-120*Math.sin(ang);
- const seg=i=>{const a1=Math.PI*(1-i/4),a2=Math.PI*(1-(i+1)/4);return 'M'+(170+140*Math.cos(a1))+' '+(170-140*Math.sin(a1))+' A140 140 0 0 1 '+(170+140*Math.cos(a2))+' '+(170-140*Math.sin(a2))};
- const cols=['#A9C9BE','#6FA392','#2F7A65','#174A3D'];
- $('result').hidden=false;
- $('result').innerHTML='<div class="res"><div><svg class="gauge" viewBox="0 0 340 200" role="img" aria-label="Profil '+PROF[sc.n][0]+'">'+
-  [0,1,2,3].map(i=>'<path d="'+seg(i)+'" stroke="'+cols[i]+'" stroke-width="'+(i===sc.n?30:20)+'" fill="none"/>').join('')+
-  '<line x1="170" y1="170" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#1D2B27" stroke-width="5" stroke-linecap="round"/><circle cx="170" cy="170" r="10" fill="#1D2B27"/>'+
-  '<text x="22" y="194" font-size="13" fill="#5B6762">Prudent</text><text x="318" y="194" font-size="13" fill="#5B6762" text-anchor="end">Offensif</text></svg></div>'+
-  '<div><p class="stepl" style="margin:0">'+esc(c.prenom)+', votre profil indicatif</p><div class="prof">'+PROF[sc.n][0]+'</div><p>'+PROF[sc.n][1]+'</p>'+
-  '<div class="bars">'+[['Goût du risque',sc.appetit],['Capacité à subir des pertes',sc.capacite],['Connaissances',sc.connaissance]].map(b=>'<div class="bar"><b><span>'+b[0]+'</span><span>'+Math.round(b[1]*100)+' %</span></b><div><i style="width:'+Math.round(b[1]*100)+'%"></i></div></div>').join('')+'</div></div></div>'+
-  (sent?'<div class="ok"><b>C’est envoyé.</b> Un conseiller vous recontacte '+(c.rappel&&c.rappel!=='Indifférent'?esc(c.rappel.toLowerCase()):'rapidement')+' au '+esc(c.tel)+' pour échanger sur votre profil et vos objectifs.</div>'
-   :'<div class="ok"><b>Dernière étape :</b> l’envoi automatique n’a pas abouti. Cliquez ci-dessous pour nous transmettre vos réponses par e-mail.<div class="nav" style="justify-content:flex-start"><a class="btn pri" style="display:inline-flex;align-items:center;text-decoration:none" href="'+mailtoOf(L)+'">Envoyer mes réponses</a></div><p class="legal" style="margin-top:8px">Adresse : '+esc(CFG.leadsTo)+'</p></div>')+
-  '<p class="legal">Votre profil retient le plus prudent entre votre goût du risque et votre capacité à subir des pertes. Il est indicatif : seul un entretien avec un conseiller permet d’établir une recommandation adaptée à votre situation.</p>';
- $('result').scrollIntoView({behavior:'smooth',block:'start'});
-}
-$('next').onclick=()=>{if(cur===S.length-1)return finish();if(!read(cur))return;cur++;show();$('stepl').scrollIntoView({behavior:'smooth',block:'center'})};
-$('prev').onclick=()=>{if(cur>0){cur--;show()}};
-show();
-}
+ /* ---------- étapes ---------- */
+ var steps=$$('.qs'),cur=0;
+ $('#qprog').innerHTML=steps.map(function(s,i){return '<button type="button" data-s="'+i+'">'+(i+1)+'. '+s.dataset.t+'</button>'}).join('');
+ function show(i){
+  cur=i;
+  steps.forEach(function(s,j){s.classList.toggle('on',j===i)});
+  $$('#qprog button').forEach(function(b,j){b.classList.toggle('on',j===i);b.classList.toggle('done',j<i)});
+  $('#qstep').textContent='Étape '+(i+1)+' sur '+steps.length;
+  $('#qprev').style.visibility=i?'visible':'hidden';
+  $('#qnext').textContent=i===steps.length-1?'Envoyer mon bilan →':'Continuer →';
+  $('#qerr').textContent='';
+  if(i===steps.length-1)buildRecap();
+  calc();
+ }
+ function valid(i){
+  var err='';
+  if(i===0){
+   if(!$('#p1_nom').value.trim()||!$('#p1_prenom').value.trim())err='Merci d\'indiquer votre nom et votre prénom.';
+   else if(!$('#p1_port').value.trim()&&!$('#p1_mail').value.trim())err='Merci d\'indiquer au moins un portable ou un e-mail pour que votre conseiller puisse vous joindre.';
+   else if($('#p1_mail').value.trim()&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#p1_mail').value.trim()))err='L\'adresse e-mail ne semble pas valide.';
+   else if(!$('[name=sitfam]:checked'))err='Merci d\'indiquer votre situation familiale.';
+  }
+  $('#qerr').textContent=err;
+  return !err;
+ }
+ $('#qprog').addEventListener('click',function(e){
+  var b=e.target.closest('[data-s]');if(!b)return;
+  var t=+b.dataset.s;
+  if(t>0&&cur===0&&!valid(0))return;
+  show(t);scrollQ();
+ });
+ function scrollQ(){$('#v-bilan .qz').scrollIntoView({behavior:'smooth',block:'start'})}
+ $('#qnext').onclick=function(){
+  if(cur===steps.length-1)return send();
+  if(!valid(cur))return;
+  show(cur+1);scrollQ();
+ };
+ $('#qprev').onclick=function(){if(cur>0){show(cur-1);scrollQ()}};
+
+ /* ---------- comportements dynamiques ---------- */
+ function val(n){var e=$('[name="'+n+'"]');return e?e.value:''}
+ function radio(n){var e=$('[name="'+n+'"]:checked');return e?e.value:''}
+ function couple(){return radio('foyer')==='En couple'}
+ function age(d){if(!d)return '';var b=new Date(d),n=new Date(),a=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))a--;return isNaN(a)||a<0?'':a+' ans'}
+
+ function calc(){
+  document.body.classList.toggle('solo',!couple());
+  $('#p1_age').value=age(val('p1_naiss'));$('#p2_age').value=age(val('p2_naiss'));
+  var sf=radio('sitfam');
+  $('#w-dmar').classList.toggle('hide',!(sf==='Marié(e)'||sf==='PACS'));
+  $('#w-reg').classList.toggle('hide',sf!=='Marié(e)');
+  $('#w-ddiv').classList.toggle('hide',sf!=='Divorcé(e)');
+  var ne=Math.max(0,Math.min(8,Math.round(num(val('nbenf')))));
+  for(var i=1;i<=8;i++)$('#enf'+i).classList.toggle('hide',i>ne);
+  $('#w-ifi').classList.toggle('hide',radio('ifi')!=='Oui');
+  $('#w-prev').classList.toggle('hide',radio('prev')!=='Oui');
+  $('#w-loyer').classList.toggle('hide',radio('logt')!=='Locataire');
+  $('#w-fisc').classList.toggle('hide',!$('#objFisc').checked);
+  // revenus foyer
+  REV.forEach(function(r){
+   var a=val('r_'+r[0]+'_1'),b=couple()?val('r_'+r[0]+'_2'):'';
+   $('[name="r_'+r[0]+'_f"]').value=(a===''&&b==='')?'':Math.round(num(a)+num(b)).toLocaleString('fr-FR');
+  });
+  if(!val('f_parts')&&val('parts'))$('#f_parts').placeholder=val('parts');
+  var ir=val('f_ir'),rd=val('f_red');
+  $('#f_exig').value=(ir===''&&rd==='')?'':Math.max(0,num(ir)-num(rd)).toLocaleString('fr-FR');
+  // crédits
+  $$('.cr').forEach(function(r,j){
+   var k=j+1,loc=val('c'+k+'_type')==='Investissement locatif';
+   $('.lyr',r).classList.toggle('hide',!loc);
+   var m=val('c'+k+'_mens');
+   $('#c'+k+'_eff').value=m===''?'':Math.round(num(m)-(loc?num(val('c'+k+'_loyer')):0)).toLocaleString('fr-FR');
+  });
+  // placements
+  $$('[data-pl]').forEach(function(cb){$('#pl_'+cb.dataset.pl).classList.toggle('hide',!cb.checked)});
+  kpis();
+ }
+
+ function figures(){
+  var revM=num(val('r_mens_1'))+(couple()?num(val('r_mens_2')):0);
+  if(!revM){
+   var an=0;['sal','bnc','bic','fon','mob','prec'].forEach(function(k){an+=num(val('r_'+k+'_1'))+(couple()?num(val('r_'+k+'_2')):0)});
+   an-=num(val('r_ppay_1'))+(couple()?num(val('r_ppay_2')):0);
+   revM=Math.max(0,an/12);
+  }
+  var mens=0,loyers=0,nCr=0;
+  $$('.cr').forEach(function(r,j){if(r.classList.contains('hide'))return;var k=j+1;nCr++;mens+=num(val('c'+k+'_mens'));if(val('c'+k+'_type')==='Investissement locatif')loyers+=num(val('c'+k+'_loyer'))});
+  var loyerRP=radio('logt')==='Locataire'?num(val('loyer')):0;
+  var charges=mens+loyerRP,revenus=revM+loyers;
+  var taux=revenus?charges/revenus:0;
+  var dispo=revenus*SEUIL-charges;
+  var epargne=0;$$('[data-pl]').forEach(function(cb){if(cb.checked)epargne+=num(val('pl_'+cb.dataset.pl+'_cap'))});
+  return {revM:revM,mens:mens,loyers:loyers,loyerRP:loyerRP,charges:charges,revenus:revenus,taux:taux,dispo:dispo,epargne:epargne,nCr:nCr};
+ }
+ function kpiHTML(F,all){
+  var k=[
+   ['Revenus mensuels du foyer',F.revM?eur(F.revM):'—'],
+   ['Charges mensuelles',F.charges?eur(F.charges):'—'],
+   ['Taux d\'endettement',F.revenus?(F.taux*100).toFixed(1).replace('.',',')+' %':'—',F.taux>SEUIL],
+   ['Disponible (seuil '+Math.round(SEUIL*100)+' %)',F.revenus?eur(F.dispo):'—',F.revenus&&F.dispo<0]
+  ];
+  if(all)k.push(['Épargne placée',F.epargne?eur(F.epargne):'—'],['Épargne disponible',val('ep_dispo')?eur(num(val('ep_dispo'))):'—']);
+  return k.map(function(x){return '<div class="kpi'+(x[2]?' warn':'')+'"><small>'+x[0]+'</small><b>'+x[1]+'</b></div>'}).join('');
+ }
+ function kpis(){var F=figures();$('#kpiCr').innerHTML=kpiHTML(F)+'<p class="sub2" style="grid-column:1/-1;margin:4px 0 0">Taux d\'endettement = (mensualités'+(F.loyerRP?' + loyer':'')+') ÷ (revenus mensuels + loyers perçus). Montant disponible = '+Math.round(SEUIL*100)+' % des revenus − charges.</p>';$('#kpiAll').innerHTML=kpiHTML(F,1)}
+
+ $('#addCr').onclick=function(){
+  var r=$$('.cr').filter(function(x){return x.classList.contains('hide')})[0];
+  if(!r){$('#qerr').textContent='Dix crédits maximum : précisez les autres dans les commentaires.';return}
+  r.classList.remove('hide');$('select',r).focus();calc();save();
+ };
+ $('#credits').addEventListener('click',function(e){
+  var b=e.target.closest('[data-del]');if(!b)return;
+  var r=$('#cr'+b.dataset.del);
+  $$('input,select',r).forEach(function(x){x.value=''});
+  r.classList.add('hide');calc();save();
+ });
+
+ /* ---------- collecte des réponses ---------- */
+ function hiddenEl(el){return !!el.closest('.hide')||(!couple()&&!!el.closest('.c2'))}
+ function collect(){
+  var out=[],idx={};
+  $$('#bp [name]').forEach(function(el){
+   if(hiddenEl(el))return;
+   if((el.type==='radio'||el.type==='checkbox')&&!el.checked)return;
+   var v=(el.value||'').trim();if(!v)return;
+   var qs=el.closest('.qs'),sec=qs?qs.dataset.t:'';
+   var lab=el.getAttribute('aria-label');
+   if(!lab){var f=el.closest('fieldset');if(f&&(el.type==='radio'||el.type==='checkbox'))lab=$('legend',f).textContent;else{var l=$('label[for="'+el.id+'"]');lab=l?l.childNodes[0].textContent:el.name}}
+   lab=lab.replace(/\s+/g,' ').trim();
+   var p=el.closest('[data-p]');if(p&&!el.getAttribute('aria-label'))lab=p.dataset.p+' — '+lab;
+   if(el.type==='month'||el.type==='date')v=v.split('-').reverse().join('/');
+   var key=sec+'|'+lab;
+   if(idx[key]!=null){out[idx[key]][2]+=', '+v}else{idx[key]=out.length;out.push([sec,lab,v])}
+  });
+  return out;
+ }
+ function buildRecap(){
+  var d=collect(),h='',last='';
+  d.forEach(function(r){if(r[0]!==last){h+=(last?'</dl>':'')+'<h5>'+esc(r[0])+'</h5><dl>';last=r[0]}h+='<dt>'+esc(r[1])+'</dt><dd>'+esc(r[2])+'</dd>'});
+  $('#recap').innerHTML=d.length?'<h4 style="font-size:17px;color:#2F3033;margin-bottom:4px">Vos réponses</h4>'+h+'</dl>':'';
+ }
+
+ /* ---------- envoi ---------- */
+ function mailto(L){
+  var body=Object.keys(L).filter(function(k){return k[0]!=='_'}).map(function(k){return k+' : '+L[k]}).join('\n');
+  if(body.length>1800)body=body.slice(0,1800)+'\n[…] (bilan complet à imprimer depuis la page)';
+  return 'mailto:'+LEADS+'?subject='+encodeURIComponent(L._subject)+'&body='+encodeURIComponent(body);
+ }
+ function send(){
+  if(!valid(0)){show(0);return}
+  if(!$('#okc').checked){$('#qerr').textContent='Merci de cocher la case pour transmettre votre bilan.';return}
+  var F=figures(),d=collect();
+  var L={_subject:'Bilan patrimonial : '+val('p1_prenom')+' '+val('p1_nom'),_template:'table',_captcha:'false',
+   'Source':'Page Gestion de patrimoine — bilan patrimonial','Date':new Date().toLocaleDateString('fr-FR'),
+   'Synthèse · Revenus mensuels du foyer':F.revM?eur(F.revM):'—','Synthèse · Charges mensuelles':F.charges?eur(F.charges):'—',
+   'Synthèse · Taux d\'endettement':F.revenus?(F.taux*100).toFixed(1)+' %':'—','Synthèse · Épargne placée':F.epargne?eur(F.epargne):'—'};
+  L['Synthèse · Disponible (seuil '+Math.round(SEUIL*100)+' %)']=F.revenus?eur(F.dispo):'—';
+  d.forEach(function(r){L[r[0]+' · '+r[1]]=r[2]});
+  L['Envoi · Rappel souhaité']=val('rappel');
+  var b=$('#qnext');b.disabled=true;b.textContent='Envoi…';
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){ctl&&ctl.abort()},15000);
+  fetch('https://formsubmit.co/ajax/'+encodeURIComponent(LEADS),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(L),signal:ctl?ctl.signal:undefined})
+   .then(function(r){clearTimeout(tm);done(r.ok,L)}).catch(function(){clearTimeout(tm);done(false,L)});
+ }
+ function done(ok,L){
+  var b=$('#qnext');b.disabled=false;
+  if(ok){
+   b.classList.add('hide');
+   $('#doneBox').innerHTML='<div class="done-box"><h3>Merci '+esc(val('p1_prenom'))+', votre bilan est transmis</h3><p>Votre conseiller l\'étudie et vous recontacte '+(val('rappel')!=='Indifférent'?esc(val('rappel').toLowerCase()):'rapidement')+' pour fixer un rendez-vous de restitution. Vous pouvez garder une copie avec le bouton «&nbsp;Imprimer / PDF&nbsp;».</p></div>';
+   try{localStorage.removeItem(KEY)}catch(e){}
+  }else{
+   b.textContent='Réessayer l\'envoi →';
+   $('#doneBox').innerHTML='<div class="done-box"><h3>Dernière étape</h3><p>L\'envoi automatique n\'a pas abouti. Transmettez votre bilan par e-mail, ou imprimez-le en PDF pour l\'envoyer à '+esc(LEADS)+'.</p><div class="btns"><a class="qbtn pri" href="'+mailto(L)+'">Envoyer par e-mail</a><button type="button" class="qbtn" onclick="window.print()">Imprimer / PDF</button></div></div>';
+  }
+  $('#doneBox').scrollIntoView({behavior:'smooth',block:'center'});
+ }
+ $('#printBtn').onclick=function(){buildRecap();window.print()};
+
+ /* ---------- brouillon sur l'appareil ---------- */
+ var tSave;
+ function save(){
+  clearTimeout(tSave);tSave=setTimeout(function(){
+   var o={v:{},c:[],cr:[]};
+   $$('#bp [name]').forEach(function(el){
+    if(el.type==='radio'||el.type==='checkbox'){if(el.checked)o.c.push(el.name+'='+el.value)}
+    else if(el.value&&!el.readOnly)o.v[el.name]=el.value;
+   });
+   $$('.cr').forEach(function(r,j){if(!r.classList.contains('hide'))o.cr.push(j+1)});
+   try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}
+  },300);
+ }
+ function restore(){
+  var o;try{o=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){o=null}
+  if(!o)return;
+  Object.keys(o.v||{}).forEach(function(n){var el=$('[name="'+n+'"]');if(el)el.value=o.v[n]});
+  $$('#bp input[type=radio],#bp input[type=checkbox]').forEach(function(el){el.checked=(o.c||[]).indexOf(el.name+'='+el.value)>=0});
+  (o.cr||[]).forEach(function(k){var r=$('#cr'+k);if(r)r.classList.remove('hide')});
+ }
+ $('#bp').addEventListener('input',function(){calc();save()});
+ $('#bp').addEventListener('change',function(){calc();save()});
+ $('#bp').addEventListener('submit',function(e){e.preventDefault()});
+
+ restore();show(0);
+ var h=(location.hash||'').slice(1);
+ if(h==='bilan'||h==='profil')go(h);
+})();
 </script>
 </body>
 </html>
