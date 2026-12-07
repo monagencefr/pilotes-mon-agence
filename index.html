@@ -1400,7 +1400,8 @@ document.addEventListener('click',e=>{const t=e.target;let x;
  if(x=t.closest('[data-lov]')){LO.view=x.dataset.lov;render();return}
  if(x=t.closest('[data-lonext]')){const b=LO.b[+x.dataset.lonext];const i=LET.indexOf(b.et);if(i<7){b.et=LET[i+1];if(b.et==='Loué'){gain(80,'bien loué');confetti()}else toast('Étape : '+b.et);render()}return}
  /* Support (repris) */
- if(x=t.closest('[data-new]')){const a=x.dataset.new;if(a==='programme'){openColl('programme',null);return}if(a==='pick'){modal('Nouvelle action',`<p class="muted" style="margin:0 0 12px">Choisissez le type d’action :</p><div class="tiles">${ACTS.map(k=>`<button type="button" class="tile" data-pick="${k}" style="text-align:left;cursor:pointer;font:inherit;font-weight:400">${CFG[k].label}<span>${CFG[k].add}</span></button>`).join('')}</div>`);return}openRec(0,a);return}
+ if(x=t.closest('[data-new]')){const a=x.dataset.new;if(a==='programme'){openColl('programme',null);return}if(a==='pick'){modal('Nouvelle action',`<p class="muted" style="margin:0 0 12px">Choisissez le type d’action :</p><div class="tiles">${ACTS.map(k=>`<button type="button" class="tile" data-pick="${k}" style="text-align:left;cursor:pointer;font:inherit;font-weight:400">${CFG[k].label}<span>${CFG[k].add}</span></button>`).join('')}<button type="button" class="tile" data-picktask style="text-align:left;cursor:pointer;font:inherit;font-weight:400">Tâches<span>+ Nouvelle tâche</span></button></div>`);return}openRec(0,a);return}
+ if(x=t.closest('[data-picktask]')){close();setTimeout(openTasksFn,40);return}
  if(x=t.closest('[data-pick]')){close();setTimeout(()=>openRec(0,x.dataset.pick),40);return}
  if(x=t.closest('[data-rec]')){openRec(+x.dataset.rec);return}
  if(x=t.closest('[data-cnew]')){openColl(x.dataset.cnew,null);return}
