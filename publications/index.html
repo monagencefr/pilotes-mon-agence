@@ -13,8 +13,9 @@ pre{white-space:pre-wrap;font:14px/1.5 Inter,system-ui;margin:10px 16px;flex:1}.
 .act button{background:var(--y);color:var(--d)}.act a{background:var(--d);color:#fff}.sh{margin:0 16px 16px;background:#fff;border:2px solid var(--d)!important;color:var(--d)}.note{background:#fff8cc;color:var(--d);padding:14px 5vw;font-size:14px;line-height:1.5}
 </style></head><body>
 <header><div class="brand"><b>MON</b>-AGENCE.FR</div><h1>100 publications <span>prêtes à poster</span></h1>
-<p>Instagram, Facebook et LinkedIn · format 1080×1350 · charte jaune / anthracite. Chaque visuel a son texte, ses emojis et ses hashtags : copiez le texte, téléchargez l'image, publiez sur Instagram ou MyPrevisite. Sur téléphone, « Partager » envoie directement l'image vers vos applis (le texte est copié en même temps).</p><p style="margin-top:18px"><a href="mon-agence-100-publications.zip" download style="display:inline-block;background:#FFD500;color:#1E2126;font-weight:800;padding:12px 18px;text-decoration:none">Tout télécharger (100 images + textes, zip)</a></p></header>
-<div class="note"><b>Prêt à publier :</b> chaque visuel et chaque texte peut être posté tel quel. Les biens à louer et à vendre reprennent vos annonces Instagram récentes, les biens Loué et Vendu vos annonces plus anciennes. Les recherches acquéreurs (posts 59 à 73) sont des exemples types. <a href="../publications-claires/" style="color:inherit;font-weight:700">Voir la version claire</a></div>
+<p>Instagram, Facebook et LinkedIn · format 1080×1350 · charte jaune / anthracite. Chaque visuel a son texte, ses emojis et ses hashtags : copiez le texte, téléchargez l'image, publiez sur Instagram ou MyPrevisite. Sur téléphone, « Partager » envoie directement l'image vers vos applis (le texte est copié en même temps).</p><p style="margin-top:18px"><a href="mon-agence-100-publications.zip" download style="display:inline-block;background:#FFD500;color:#1E2126;font-weight:800;padding:12px 18px;text-decoration:none">Tout télécharger (100 images + textes, zip)</a></p><div id="vers" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><span style="align-self:center;font-weight:700;margin-right:4px">Version :</span><button type="button" class="v on" data-v="dark">Dark</button><button type="button" class="v" data-v="claire">Claire</button><button type="button" class="v" data-v="jaune">Jaune</button></div>
+<style>#vers .v{font:700 15px Inter,system-ui;border:2px solid #FFD500;background:transparent;color:#fff;padding:10px 18px;min-height:44px;cursor:pointer}#vers .v.on{background:#FFD500;color:#1E2126}</style></header>
+<div class="note"><b>Prêt à publier :</b> chaque visuel et chaque texte peut être posté tel quel. Les biens à louer et à vendre reprennent vos annonces Instagram récentes, les biens Loué et Vendu vos annonces plus anciennes. Les recherches acquéreurs (posts 59 à 73) sont des exemples types.</div>
 <nav><button class="f on" data-f="all">Tout (100)</button><button class="f" data-f="La Minute Immo">La Minute Immo (22)</button><button class="f" data-f="Le bien à louer">Le bien à louer (9)</button><button class="f" data-f="Loué">Loué (9)</button><button class="f" data-f="Le bien à vendre">Le bien à vendre (9)</button><button class="f" data-f="Vendu">Vendu (9)</button><button class="f" data-f="La recherche immo">La recherche immo (15)</button><button class="f" data-f="Nos services">Nos services (10)</button><button class="f" data-f="L&#x27;agence">L&#x27;agence (10)</button><button class="f" data-f="Temps forts">Temps forts (7)</button></nav><main>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-001.jpg" alt="Visuel 1">
 <div class="meta"><span class="n">#001</span><span class="c">La Minute Immo</span></div>
@@ -1951,4 +1952,15 @@ document.querySelectorAll('.act .cp').forEach(b=>b.onclick=async()=>{try{await n
 
 const canShare=!!(navigator.canShare&&window.File);
 document.querySelectorAll('.sh').forEach(b=>{if(!canShare)return;b.hidden=false;b.onclick=async()=>{const card=b.closest('article');const txt=card.querySelector('.cp').dataset.t;try{await navigator.clipboard.writeText(txt)}catch(e){}try{const r=await fetch(b.dataset.img);const bl=await r.blob();const f=new File([bl],b.dataset.img.split('/').pop(),{type:'image/jpeg'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f],text:txt})}else{location.href=b.dataset.img}}catch(e){}}});
-</script></body></html>
+</script><script>{
+const V={dark:{dir:'img/',zip:'mon-agence-100-publications.zip'},claire:{dir:'../publications-claires/img/',zip:'../publications-claires/mon-agence-100-publications-claires.zip'},jaune:{dir:'../publications-jaunes/img/',zip:'../publications-jaunes/mon-agence-100-publications-jaunes.zip'}};
+const set=v=>{if(!V[v])v='dark';const d=V[v].dir;
+document.querySelectorAll('#vers .v').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+document.querySelectorAll('article img').forEach(i=>{i.src=d+i.getAttribute('src').split('/').pop()});
+document.querySelectorAll('article a.dl').forEach(a=>{a.href=d+a.getAttribute('href').split('/').pop()});
+document.querySelectorAll('article .sh').forEach(b=>{b.dataset.img=d+b.dataset.img.split('/').pop()});
+document.querySelectorAll('a[href$=".zip"]').forEach(a=>{a.href=V[v].zip});
+if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)};
+document.querySelectorAll('#vers .v').forEach(b=>b.addEventListener('click',()=>set(b.dataset.v)));
+set(location.hash.slice(1)||'dark');
+}</script></body></html>
