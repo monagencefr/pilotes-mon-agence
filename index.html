@@ -568,6 +568,20 @@ function missions(){const M=[];
 const OBJ=()=>[['Mandats du mois',4,6,'lead'],['Publications semaine',R.filter(r=>r.act==='social'&&/Publié|Programmé|Validé/.test(r.status)).length,5,'social'],['Fichier contacts',3120,5000,'b2b'],['CA syndic',96,1000,'syndic','k€']];
 
 /* ================= ACCUEIL « MA JOURNÉE » ================= */
+
+/* Défi de la semaine (lundi → dimanche) */
+function defiWeek(){const d=new Date(T0),m=(d.getDay()+6)%7;return D(-m)}
+function defiItems(){const mon=defiWeek(),today=D(0),inW=s=>s&&s>=mon&&s<=today;
+ const soc=R.filter(r=>r.act==='social'&&/Publié|Programmé/.test(r.status)&&inW(r.date));
+ let fb=0;try{const o=JSON.parse(localStorage.getItem('fb-groupes-publies')||'{}');fb=Object.values(o).filter(v=>typeof v==='string'&&inW(v)).length}catch(_){}
+ const b2b=R.filter(r=>r.act==='b2b'&&inW(r.f&&r.f.lastContact)).length;
+ const lk=typeof LKS==='object'?Object.keys(LKS.s).filter(k=>['Invitation envoyée','Message envoyé','Relance envoyée'].includes(LKS.s[k])&&inW(LKS.d[k])).length:0;
+ const vid=soc.filter(r=>r.f&&/vid/i.test(r.f.format||'')).length;
+ return [['Publier 3 contenus sur les réseaux',soc.length,3,'#social'],['Publier 3 contenus dans les groupes Facebook',fb,3,'https://monagencefr.github.io/pilotes-mon-agence/publications-groupes/'],['Envoyer 10 messages à des partenaires B2B',b2b,10,'#b2b'],['Envoyer 10 messages de prospection commerciale',lk,10,'#lkcom'],['Publier 1 vidéo sur les réseaux',vid,1,'#social']]}
+function defiHtml(pub){if(ACC!=='paris16d@mon-agence.fr')return `<section class="chal"><div><h3>Défi de la semaine</h3><p style="margin:6px 0 0;color:#EDEDEE">Publier 3 contenus sur les réseaux d’ici dimanche · badge « 3 publications » à la clé</p></div><div><div class="xpbar"><i style="width:${Math.min(100,pub/3*100)}%"></i></div><p style="margin:6px 0 0;color:#FFCB05;font-weight:400">${Math.min(pub,3)}/3 publications</p></div></section>`;
+ const I=defiItems(),ok=I.filter(x=>x[1]>=x[2]).length,tot=I.reduce((a,x)=>a+Math.min(x[1],x[2]),0),max=I.reduce((a,x)=>a+x[2],0);
+ return `<section class="chal" style="display:block"><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between"><div><h3>Défi de la semaine</h3><p style="margin:6px 0 0;color:#EDEDEE">À réaliser d’ici dimanche · badge « Semaine complète » à la clé</p></div><div><div class="xpbar"><i style="width:${Math.round(tot/max*100)}%"></i></div><p style="margin:6px 0 0;color:#FFCB05;font-weight:400">${ok}/5 défis réussis</p></div></div>
+ <div style="margin-top:14px;display:grid;gap:8px">${I.map(([t,n,c,u])=>`<a href="${u}"${u.startsWith('http')?' target="_blank" rel="noopener"':''} style="display:flex;gap:12px;align-items:center;color:#fff;text-decoration:none"><span style="flex:1">${n>=c?'✓ ':''}${t}</span><span style="width:120px;height:6px;background:#4E4F52;display:inline-block"><i style="display:block;height:6px;background:#FFCB05;width:${Math.min(100,n/c*100)}%"></i></span><b style="color:#FFCB05;font-weight:400;min-width:44px;text-align:right">${Math.min(n,c)}/${c}</b></a>`).join('')}</div></section>`}
 V.home=()=>{const M=curMissions(),late=R.filter(isLate).length+ALR.filter(a=>!a.done).length;const score=Math.max(35,100-late*7);
  const pub=R.filter(r=>r.act==='social'&&/Publié|Programmé/.test(r.status)&&diff(r.date)>=-7).length;
  return `<div class="grid" style="margin-top:6px">
@@ -577,7 +591,7 @@ V.home=()=>{const M=curMissions(),late=R.filter(isLate).length+ALR.filter(a=>!a.
  <div class="grid" style="margin-top:18px">
  <section class="card"><h3>Météo de l’agence</h3><div class="meteo"><span class="sc">${score}</span><span><b>${score>=85?'Grand soleil':score>=65?'Éclaircies':'Ciel chargé'}</b><br><span class="muted">${late} point${late>1?'s':''} à débloquer · chaque retard réglé fait remonter la météo</span></span></div>
  ${ALR.filter(a=>!a.done).map((a,i)=>`<div class="item"><span class="st r">Alerte</span><span style="flex:1"><b>${esc(a.t)}</b><br><span class="muted">${esc(a.s)} · ${esc(a.who)}</span></span><button type="button" class="btn sm" data-alok="${ALR.indexOf(a)}">Réglée</button></div>`).join('')}</section>
- <section class="chal"><div><h3>Défi de la semaine</h3><p style="margin:6px 0 0;color:#EDEDEE">Publier 3 contenus sur les réseaux d’ici dimanche · badge « 3 publications » à la clé</p></div><div><div class="xpbar"><i style="width:${Math.min(100,pub/3*100)}%"></i></div><p style="margin:6px 0 0;color:#FFCB05;font-weight:400">${Math.min(pub,3)}/3 publications</p></div></section></div>
+ ${defiHtml(pub)}</div>
  <section class="card" style="margin-top:18px"><div class="head"><h3>Les 10 prochains jours</h3><button type="button" class="btn sm pri" data-new="pick">+ Nouvelle action</button></div>${friseHtml()}</section>`};
 
 /* ================= HUBS DES UNIVERS ================= */

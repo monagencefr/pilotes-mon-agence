@@ -4206,7 +4206,7 @@ const A=[...document.querySelectorAll('article')];
 function apply(){const s=document.getElementById('fs').value,h=document.getElementById('hd').checked;let n=0;A.forEach(a=>{const id=a.id.slice(1),ok=(F==='all'||a.dataset.cat===F)&&(!s||a.dataset.sect===s)&&!(h&&D[id]);a.style.display=ok?'':'none';a.classList.toggle('is-done',!!D[id]);if(ok)n++});document.getElementById('cnt').textContent=n+' publication'+(n>1?'s':'')+' · '+Object.keys(D).length+' déjà publiée'+(Object.keys(D).length>1?'s':'')}
 document.querySelectorAll('.f').forEach(b=>b.onclick=()=>{document.querySelectorAll('.f').forEach(x=>x.classList.remove('on'));b.classList.add('on');F=b.dataset.f;apply()});
 document.getElementById('fs').onchange=apply;document.getElementById('hd').onchange=apply;
-document.querySelectorAll('[data-done]').forEach(c=>{c.checked=!!D[c.dataset.done];c.onchange=()=>{if(c.checked)D[c.dataset.done]=1;else delete D[c.dataset.done];try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}apply()}});
+document.querySelectorAll('[data-done]').forEach(c=>{c.checked=!!D[c.dataset.done];c.onchange=()=>{if(c.checked){const n=new Date();D[c.dataset.done]=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')}else delete D[c.dataset.done];try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}apply()}});
 document.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.t);b.textContent='Copié ✓'}catch(e){const t=document.createElement('textarea');t.value=b.dataset.t;document.body.appendChild(t);t.select();try{document.execCommand('copy');b.textContent='Copié ✓'}catch(_){}t.remove()}setTimeout(()=>b.textContent='Copier le texte',1500)});
 apply();
 </script></body></html>
