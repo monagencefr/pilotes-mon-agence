@@ -1,20 +1,25 @@
 <!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>100 publications réseaux sociaux — Mon-agence.fr</title>
 <style>
-:root{--y:#FFD500;--d:#1E2126}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f4f4f2;color:var(--d)}
-header{background:var(--d);color:#fff;padding:36px 5vw 28px}header h1{margin:0 0 6px;font-size:clamp(26px,4vw,44px);font-weight:900;letter-spacing:-1px}header h1 span{color:var(--y)}
-header p{margin:0;color:#c9ccd2;max-width:900px;line-height:1.5}.brand{font-weight:700;letter-spacing:1px;margin-bottom:14px}.brand b{color:var(--y)}
-nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #e3e3e0;padding:12px 5vw;display:flex;gap:8px;flex-wrap:wrap}
-nav button{font:600 14px Inter,system-ui;border:1px solid #d6d6d2;background:#fff;padding:9px 14px;cursor:pointer;min-height:40px}nav button.on{background:var(--y);border-color:var(--y)}
-main{padding:28px 5vw 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
-article{background:#fff;border:1px solid #e3e3e0;display:flex;flex-direction:column}article img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
-.meta{display:flex;justify-content:space-between;padding:12px 16px 0;font-size:13px;font-weight:700}.c{background:var(--d);color:#fff;padding:3px 8px}
-pre{white-space:pre-wrap;font:14px/1.5 Inter,system-ui;margin:10px 16px;flex:1}.tags{margin:0 16px 12px;font-size:13px;color:#4b5563}
-.act{display:flex;gap:8px;padding:0 16px 16px}.act button,.act a,.sh{flex:1;text-align:center;font:700 14px Inter,system-ui;padding:11px;min-height:44px;border:0;cursor:pointer;text-decoration:none}
-.act button{background:var(--y);color:var(--d)}.act a{background:var(--d);color:#fff}.sh{margin:0 16px 16px;background:#fff;border:2px solid var(--d)!important;color:var(--d)}.note{background:#fff8cc;color:var(--d);padding:14px 5vw;font-size:14px;line-height:1.5}
+:root{--y:#FFCB05;--d:#2F3033;--g:#6D6E71;--l:#E3E3E5}*{box-sizing:border-box}body{margin:0;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:300;background:#F8F8F8;color:var(--d)}
+header{background:#fff;border-bottom:4px solid var(--y);padding:16px clamp(16px,4vw,40px);display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center}
+header img.logo{height:44px}header h1{margin:0;font-weight:400;text-transform:uppercase;font-size:20px;letter-spacing:.04em}
+header .hx{flex:1;min-width:260px}header p{margin:4px 0 0;color:var(--g);font-size:14px;line-height:1.5;max-width:900px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools a,.tools button,#vers .v{font:400 13px 'Helvetica Neue',Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;border:1px solid #CFCFD1;background:#fff;color:var(--d);padding:0 14px;min-height:40px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:none}
+#vers .v.on,.tools a.pri{background:var(--y);border-color:var(--y)}
+nav{position:sticky;top:0;z-index:5;background:#F8F8F8;border-bottom:1px solid var(--l);padding:10px clamp(16px,4vw,40px);display:flex;gap:8px;flex-wrap:wrap}
+nav button{font:400 13px 'Helvetica Neue',Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.03em;border:1px solid #CFCFD1;background:#fff;color:var(--d);padding:0 12px;cursor:pointer;min-height:40px}nav button.on{background:var(--y);border-color:var(--y)}
+main{padding:24px clamp(16px,4vw,40px) 60px;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
+article{background:#fff;border:1px solid var(--l);border-bottom:4px solid var(--y);display:flex;flex-direction:column}article img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#EDEDEE}
+.meta{display:flex;justify-content:space-between;align-items:center;padding:12px 16px 0;font-size:13px;font-weight:400}.c{background:var(--d);color:#fff;padding:3px 8px;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+pre{white-space:pre-wrap;font:300 14px/1.5 'Helvetica Neue',Helvetica,Arial,sans-serif;margin:10px 16px;flex:1}.tags{margin:0 16px 12px;font-size:13px;color:var(--g)}
+.act{display:flex;gap:8px;padding:0 16px 12px}.act button,.act a,.sh,.pb{flex:1;text-align:center;font:400 13px 'Helvetica Neue',Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em;padding:0 10px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #CFCFD1;cursor:pointer;text-decoration:none;background:#fff;color:var(--d)}
+.act .cp{background:var(--y);border-color:var(--y)}.sh{margin:0 16px 12px}.pb{margin:0 16px 16px}.pb.on{background:#2F3033;color:#fff;border-color:#2F3033}
+.note{background:#fff;border:1px solid var(--l);margin:18px clamp(16px,4vw,40px) 0;padding:14px 18px;font-size:14px;line-height:1.5}
+body.embed header{padding:10px clamp(16px,4vw,40px);border-bottom:1px solid var(--l)}body.embed header img.logo,body.embed header .hx,body.embed .tools a.pri{display:none}body.embed #vers::before{content:'Version des visuels';align-self:center;font-size:13px;color:var(--g);margin-right:4px}body.embed .note{margin-top:0}
 </style></head><body>
-<header><div class="brand"><b>MON</b>-AGENCE.FR</div><h1>100 publications <span>prêtes à poster</span></h1>
-<p>Instagram, Facebook et LinkedIn · format 1080×1350 · charte jaune / anthracite. Chaque visuel a son texte, ses emojis et ses hashtags : copiez le texte, téléchargez l'image, publiez sur Instagram ou MyPrevisite. Sur téléphone, « Partager » envoie directement l'image vers vos applis (le texte est copié en même temps).</p><p style="margin-top:18px"><a href="mon-agence-100-publications.zip" download style="display:inline-block;background:#FFD500;color:#1E2126;font-weight:800;padding:12px 18px;text-decoration:none">Tout télécharger (100 images + textes, zip)</a></p><div id="vers" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:18px"><span style="align-self:center;font-weight:700;margin-right:4px">Version :</span><button type="button" class="v on" data-v="dark">Dark</button><button type="button" class="v" data-v="claire">Claire</button><button type="button" class="v" data-v="jaune">Jaune</button></div>
-<style>#vers .v{font:700 15px Inter,system-ui;border:2px solid #FFD500;background:transparent;color:#fff;padding:10px 18px;min-height:44px;cursor:pointer}#vers .v.on{background:#FFD500;color:#1E2126}</style></header>
+<header><img class="logo" src="../liens/logo.png" alt="Mon-agence.fr"><div class="hx"><h1>100 publications prêtes à poster</h1><p>Instagram, Facebook et LinkedIn · format 1080×1350. Copiez le texte, téléchargez l’image, publiez. Sur téléphone, « Partager » envoie l’image vers vos applis et copie le texte.</p></div>
+<div class="tools"><div id="vers" class="tools"><button type="button" class="v" data-v="claire">Claire</button><button type="button" class="v" data-v="dark">Dark</button><button type="button" class="v" data-v="jaune">Jaune</button></div><a href="mon-agence-100-publications.zip" download>Tout télécharger (zip)</a><a class="pri" href="../#social">Retour au pilote</a></div></header>
 <div class="note"><b>Prêt à publier :</b> chaque visuel et chaque texte peut être posté tel quel. Les biens à louer et à vendre reprennent vos annonces Instagram récentes, les biens Loué et Vendu vos annonces plus anciennes. Les recherches acquéreurs (posts 59 à 73) sont des exemples types.</div>
 <nav><button class="f on" data-f="all">Tout (100)</button><button class="f" data-f="La Minute Immo">La Minute Immo (22)</button><button class="f" data-f="Le bien à louer">Le bien à louer (9)</button><button class="f" data-f="Loué">Loué (9)</button><button class="f" data-f="Le bien à vendre">Le bien à vendre (9)</button><button class="f" data-f="Vendu">Vendu (9)</button><button class="f" data-f="La recherche immo">La recherche immo (15)</button><button class="f" data-f="Nos services">Nos services (10)</button><button class="f" data-f="L&#x27;agence">L&#x27;agence (10)</button><button class="f" data-f="Temps forts">Temps forts (7)</button></nav><main>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-001.jpg" alt="Visuel 1">
@@ -32,7 +37,7 @@ Depuis le 1er janvier 2025, un logement classé G ne peut plus être proposé à
 👉 Propriétaire bailleur ? Faites le point sur votre DPE avec nous avant qu&#x27;il ne soit trop tard.
 📞 01 77 37 06 30
 
-#DPE #PropriétaireBailleur #RénovationÉnergétique #LoiClimat #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-001.jpg" download="mon-agence-post-001.jpg">Télécharger</a></div><button class="sh" data-img="img/post-001.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#DPE #PropriétaireBailleur #RénovationÉnergétique #LoiClimat #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-001.jpg" download="mon-agence-post-001.jpg">Télécharger</a></div><button class="sh" data-img="img/post-001.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="001">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-002.jpg" alt="Visuel 2">
 <div class="meta"><span class="n">#002</span><span class="c">La Minute Immo</span></div>
 <pre>📏 La Minute Immo — Encadrement des loyers
@@ -48,7 +53,7 @@ Depuis le 1er janvier 2025, un logement classé G ne peut plus être proposé à
 ✅ Nous fixons pour vous un loyer juste et conforme.
 📞 01 77 37 06 30
 
-#EncadrementDesLoyers #LocationParis #GestionLocative #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-002.jpg" download="mon-agence-post-002.jpg">Télécharger</a></div><button class="sh" data-img="img/post-002.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#EncadrementDesLoyers #LocationParis #GestionLocative #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-002.jpg" download="mon-agence-post-002.jpg">Télécharger</a></div><button class="sh" data-img="img/post-002.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="002">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-003.jpg" alt="Visuel 3">
 <div class="meta"><span class="n">#003</span><span class="c">La Minute Immo</span></div>
 <pre>📐 La Minute Immo — Loi Carrez
@@ -62,7 +67,7 @@ Vous vendez un appartement en copropriété ? La superficie « Carrez » doit fi
 
 👉 On vous accompagne pour éviter les mauvaises surprises.
 
-#LoiCarrez #VendreSonBien #ConseilImmo #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-003.jpg" download="mon-agence-post-003.jpg">Télécharger</a></div><button class="sh" data-img="img/post-003.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#LoiCarrez #VendreSonBien #ConseilImmo #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-003.jpg" download="mon-agence-post-003.jpg">Télécharger</a></div><button class="sh" data-img="img/post-003.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="003">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-004.jpg" alt="Visuel 4">
 <div class="meta"><span class="n">#004</span><span class="c">La Minute Immo</span></div>
 <pre>⏳ La Minute Immo — Le délai de rétractation
@@ -78,7 +83,7 @@ Après la signature d&#x27;un compromis ou d&#x27;une promesse de vente, l&#x27;
 💡 C&#x27;est pour cela que nous sélectionnons des acquéreurs qualifiés et motivés.
 📞 01 77 37 06 30
 
-#Compromis #AchatImmobilier #ConseilImmo #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-004.jpg" download="mon-agence-post-004.jpg">Télécharger</a></div><button class="sh" data-img="img/post-004.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Compromis #AchatImmobilier #ConseilImmo #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-004.jpg" download="mon-agence-post-004.jpg">Télécharger</a></div><button class="sh" data-img="img/post-004.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="004">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-005.jpg" alt="Visuel 5">
 <div class="meta"><span class="n">#005</span><span class="c">La Minute Immo</span></div>
 <pre>🧾 La Minute Immo — Les « frais de notaire »
@@ -92,7 +97,7 @@ Dans l&#x27;ancien, comptez environ 7 à 8 % du prix d&#x27;achat. Bonne nouvell
 
 👉 Intégrez-les dès le départ dans votre budget d&#x27;achat.
 
-#FraisDeNotaire #PrimoAccédant #AcheterAParis #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-005.jpg" download="mon-agence-post-005.jpg">Télécharger</a></div><button class="sh" data-img="img/post-005.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#FraisDeNotaire #PrimoAccédant #AcheterAParis #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-005.jpg" download="mon-agence-post-005.jpg">Télécharger</a></div><button class="sh" data-img="img/post-005.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="005">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-006.jpg" alt="Visuel 6">
 <div class="meta"><span class="n">#006</span><span class="c">La Minute Immo</span></div>
 <pre>🔑 La Minute Immo — Le dépôt de garantie
@@ -106,7 +111,7 @@ Vide : 1 mois de loyer hors charges. Meublé : 2 mois maximum. À la sortie, le 
 
 🤝 Notre service gestion s&#x27;occupe de tout, de l&#x27;entrée à la sortie.
 
-#Location #DépôtDeGarantie #GestionLocative #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-006.jpg" download="mon-agence-post-006.jpg">Télécharger</a></div><button class="sh" data-img="img/post-006.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Location #DépôtDeGarantie #GestionLocative #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-006.jpg" download="mon-agence-post-006.jpg">Télécharger</a></div><button class="sh" data-img="img/post-006.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="006">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-007.jpg" alt="Visuel 7">
 <div class="meta"><span class="n">#007</span><span class="c">La Minute Immo</span></div>
 <pre>📬 La Minute Immo — Le préavis
@@ -120,7 +125,7 @@ Vide : 1 mois de loyer hors charges. Meublé : 2 mois maximum. À la sortie, le 
 
 👉 Propriétaires : on enchaîne visites et dossiers pour limiter la vacance locative.
 
-#Préavis #Locataire #ZoneTendue #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-007.jpg" download="mon-agence-post-007.jpg">Télécharger</a></div><button class="sh" data-img="img/post-007.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Préavis #Locataire #ZoneTendue #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-007.jpg" download="mon-agence-post-007.jpg">Télécharger</a></div><button class="sh" data-img="img/post-007.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="007">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-008.jpg" alt="Visuel 8">
 <div class="meta"><span class="n">#008</span><span class="c">La Minute Immo</span></div>
 <pre>📋 La Minute Immo — Le dossier de diagnostics
@@ -134,7 +139,7 @@ Avant de vendre, plusieurs diagnostics sont obligatoires selon l&#x27;âge et la
 
 🎁 Avec notre Pack Vente, le diagnostic technique est offert pour tout mandat exclusif (en cas de vente réalisée par nos soins).
 
-#Diagnostics #VendreSonBien #PackVente #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-008.jpg" download="mon-agence-post-008.jpg">Télécharger</a></div><button class="sh" data-img="img/post-008.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Diagnostics #VendreSonBien #PackVente #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-008.jpg" download="mon-agence-post-008.jpg">Télécharger</a></div><button class="sh" data-img="img/post-008.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="008">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-009.jpg" alt="Visuel 9">
 <div class="meta"><span class="n">#009</span><span class="c">La Minute Immo</span></div>
 <pre>🎯 La Minute Immo — L&#x27;estimation
@@ -148,7 +153,7 @@ Un bien surestimé reste en vitrine et finit par se négocier plus bas. Une esti
 
 👉 Estimation gratuite : 01 77 37 06 30
 
-#EstimationGratuite #PrixImmobilier #VendreAParis #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-009.jpg" download="mon-agence-post-009.jpg">Télécharger</a></div><button class="sh" data-img="img/post-009.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#EstimationGratuite #PrixImmobilier #VendreAParis #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-009.jpg" download="mon-agence-post-009.jpg">Télécharger</a></div><button class="sh" data-img="img/post-009.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="009">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-010.jpg" alt="Visuel 10">
 <div class="meta"><span class="n">#010</span><span class="c">La Minute Immo</span></div>
 <pre>🛋️ La Minute Immo — Le home staging
@@ -162,7 +167,7 @@ Avant les photos et les visites, quelques gestes simples changent tout : moins d
 
 📸 Notre reportage photo professionnel fait ensuite le reste !
 
-#HomeStaging #VendreVite #ConseilDéco #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-010.jpg" download="mon-agence-post-010.jpg">Télécharger</a></div><button class="sh" data-img="img/post-010.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#HomeStaging #VendreVite #ConseilDéco #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-010.jpg" download="mon-agence-post-010.jpg">Télécharger</a></div><button class="sh" data-img="img/post-010.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="010">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-011.jpg" alt="Visuel 11">
 <div class="meta"><span class="n">#011</span><span class="c">La Minute Immo</span></div>
 <pre>🏠 La Minute Immo — Vide ou meublé ?
@@ -176,7 +181,7 @@ Durée du bail, dépôt de garantie, fiscalité, équipements… les deux formul
 
 👉 Parlons-en : 01 77 37 06 30
 
-#LocationMeublée #Investissement #GestionLocative #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-011.jpg" download="mon-agence-post-011.jpg">Télécharger</a></div><button class="sh" data-img="img/post-011.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#LocationMeublée #Investissement #GestionLocative #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-011.jpg" download="mon-agence-post-011.jpg">Télécharger</a></div><button class="sh" data-img="img/post-011.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="011">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-012.jpg" alt="Visuel 12">
 <div class="meta"><span class="n">#012</span><span class="c">La Minute Immo</span></div>
 <pre>🛡️ La Minute Immo — L&#x27;assurance loyers impayés
@@ -190,7 +195,7 @@ La GLI protège le propriétaire en cas d&#x27;impayés et de litiges. Attention
 
 ✅ L&#x27;assurance GLI fait partie de notre Pack Gestion.
 
-#GLI #LoyersImpayés #PackGestion #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-012.jpg" download="mon-agence-post-012.jpg">Télécharger</a></div><button class="sh" data-img="img/post-012.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#GLI #LoyersImpayés #PackGestion #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-012.jpg" download="mon-agence-post-012.jpg">Télécharger</a></div><button class="sh" data-img="img/post-012.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="012">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-013.jpg" alt="Visuel 13">
 <div class="meta"><span class="n">#013</span><span class="c">La Minute Immo</span></div>
 <pre>📈 La Minute Immo — La révision du loyer
@@ -204,7 +209,7 @@ Si le bail le prévoit, le loyer peut être révisé une fois par an selon l&#x2
 
 💡 Avec notre gestion locative, aucune révision n&#x27;est oubliée.
 
-#IRL #RévisionDuLoyer #PropriétaireBailleur #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-013.jpg" download="mon-agence-post-013.jpg">Télécharger</a></div><button class="sh" data-img="img/post-013.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#IRL #RévisionDuLoyer #PropriétaireBailleur #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-013.jpg" download="mon-agence-post-013.jpg">Télécharger</a></div><button class="sh" data-img="img/post-013.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="013">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-014.jpg" alt="Visuel 14">
 <div class="meta"><span class="n">#014</span><span class="c">La Minute Immo</span></div>
 <pre>🤝 La Minute Immo — Le mandat exclusif
@@ -218,7 +223,7 @@ Un bien proposé partout à des prix différents perd en crédibilité. L&#x27;e
 
 🎁 Diagnostic technique offert pour tout mandat exclusif (en cas de vente réalisée par nos soins).
 
-#MandatExclusif #VendreSonBien #PackVente #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-014.jpg" download="mon-agence-post-014.jpg">Télécharger</a></div><button class="sh" data-img="img/post-014.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#MandatExclusif #VendreSonBien #PackVente #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-014.jpg" download="mon-agence-post-014.jpg">Télécharger</a></div><button class="sh" data-img="img/post-014.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="014">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-015.jpg" alt="Visuel 15">
 <div class="meta"><span class="n">#015</span><span class="c">La Minute Immo</span></div>
 <pre>📸 La Minute Immo — La photo d&#x27;annonce
@@ -232,7 +237,7 @@ Sur les portails, votre annonce se joue en une seconde. Une belle photo principa
 
 👉 Reportage photo, vidéo et visite virtuelle inclus dans notre Pack Vente.
 
-#PhotoImmobilière #Marketing #VendreVite #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-015.jpg" download="mon-agence-post-015.jpg">Télécharger</a></div><button class="sh" data-img="img/post-015.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#PhotoImmobilière #Marketing #VendreVite #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-015.jpg" download="mon-agence-post-015.jpg">Télécharger</a></div><button class="sh" data-img="img/post-015.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="015">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-016.jpg" alt="Visuel 16">
 <div class="meta"><span class="n">#016</span><span class="c">La Minute Immo</span></div>
 <pre>💶 La Minute Immo — Les charges récupérables
@@ -246,7 +251,7 @@ Toutes les charges de copropriété ne sont pas refacturables au locataire : la 
 
 ✅ La régularisation des charges est incluse dans notre Pack Gestion.
 
-#Charges #Copropriété #GestionLocative #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-016.jpg" download="mon-agence-post-016.jpg">Télécharger</a></div><button class="sh" data-img="img/post-016.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Charges #Copropriété #GestionLocative #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-016.jpg" download="mon-agence-post-016.jpg">Télécharger</a></div><button class="sh" data-img="img/post-016.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="016">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-017.jpg" alt="Visuel 17">
 <div class="meta"><span class="n">#017</span><span class="c">La Minute Immo</span></div>
 <pre>🏢 La Minute Immo — Acheter en copropriété
@@ -260,7 +265,7 @@ Avant de vous engager, lisez les PV des dernières assemblées générales : rav
 
 👉 Nos conseillers vous aident à décrypter le dossier.
 
-#Copropriété #AchatImmobilier #ConseilImmo #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-017.jpg" download="mon-agence-post-017.jpg">Télécharger</a></div><button class="sh" data-img="img/post-017.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Copropriété #AchatImmobilier #ConseilImmo #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-017.jpg" download="mon-agence-post-017.jpg">Télécharger</a></div><button class="sh" data-img="img/post-017.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="017">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-018.jpg" alt="Visuel 18">
 <div class="meta"><span class="n">#018</span><span class="c">La Minute Immo</span></div>
 <pre>🏦 La Minute Immo — La condition suspensive de prêt
@@ -274,7 +279,7 @@ Si vous achetez avec un crédit, le compromis inclut une condition suspensive : 
 
 💡 Faites valider votre plan de financement avant les visites !
 
-#CréditImmobilier #Compromis #AcheterAParis #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-018.jpg" download="mon-agence-post-018.jpg">Télécharger</a></div><button class="sh" data-img="img/post-018.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#CréditImmobilier #Compromis #AcheterAParis #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-018.jpg" download="mon-agence-post-018.jpg">Télécharger</a></div><button class="sh" data-img="img/post-018.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="018">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-019.jpg" alt="Visuel 19">
 <div class="meta"><span class="n">#019</span><span class="c">La Minute Immo</span></div>
 <pre>🛏️ La Minute Immo — La location meublée
@@ -288,7 +293,7 @@ Un logement meublé doit comporter une liste minimale d&#x27;équipements fixée
 
 👉 On vérifie tout avec vous avant la mise en location.
 
-#LocationMeublée #Bail #ConseilImmo #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-019.jpg" download="mon-agence-post-019.jpg">Télécharger</a></div><button class="sh" data-img="img/post-019.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#LocationMeublée #Bail #ConseilImmo #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-019.jpg" download="mon-agence-post-019.jpg">Télécharger</a></div><button class="sh" data-img="img/post-019.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="019">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-020.jpg" alt="Visuel 20">
 <div class="meta"><span class="n">#020</span><span class="c">La Minute Immo</span></div>
 <pre>💰 La Minute Immo — La plus-value immobilière
@@ -302,7 +307,7 @@ Bonne nouvelle : la vente de votre résidence principale est exonérée d&#x27;i
 
 👉 Votre notaire confirmera votre situation.
 
-#PlusValue #Fiscalité #VendreSonBien #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-020.jpg" download="mon-agence-post-020.jpg">Télécharger</a></div><button class="sh" data-img="img/post-020.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#PlusValue #Fiscalité #VendreSonBien #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-020.jpg" download="mon-agence-post-020.jpg">Télécharger</a></div><button class="sh" data-img="img/post-020.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="020">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-021.jpg" alt="Visuel 21">
 <div class="meta"><span class="n">#021</span><span class="c">La Minute Immo</span></div>
 <pre>🕶️ La Minute Immo — La visite virtuelle
@@ -316,7 +321,7 @@ Les acquéreurs parcourent votre bien depuis leur canapé et ne se déplacent qu
 
 ✅ Visite virtuelle et plan 3D inclus dans notre Pack Vente.
 
-#VisiteVirtuelle #Innovation #PackVente #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-021.jpg" download="mon-agence-post-021.jpg">Télécharger</a></div><button class="sh" data-img="img/post-021.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#VisiteVirtuelle #Innovation #PackVente #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-021.jpg" download="mon-agence-post-021.jpg">Télécharger</a></div><button class="sh" data-img="img/post-021.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="021">Marquer comme publié</button></article>
 <article data-cat="La Minute Immo"><img loading="lazy" src="img/post-022.jpg" alt="Visuel 22">
 <div class="meta"><span class="n">#022</span><span class="c">La Minute Immo</span></div>
 <pre>🧮 La Minute Immo — La taxe foncière l&#x27;année de la vente
@@ -330,7 +335,7 @@ C&#x27;est le propriétaire au 1er janvier qui la reçoit, mais l&#x27;usage est
 
 👉 Une question ? 01 77 37 06 30
 
-#TaxeFoncière #VenteImmobilière #ConseilImmo #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-022.jpg" download="mon-agence-post-022.jpg">Télécharger</a></div><button class="sh" data-img="img/post-022.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#TaxeFoncière #VenteImmobilière #ConseilImmo #LaMinuteImmo #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-022.jpg" download="mon-agence-post-022.jpg">Télécharger</a></div><button class="sh" data-img="img/post-022.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="022">Marquer comme publié</button></article>
 <article data-cat="Le bien à louer"><img loading="lazy" src="img/post-023.jpg" alt="Visuel 23">
 <div class="meta"><span class="n">#023</span><span class="c">Le bien à louer</span></div>
 <pre>🌟 À louer !
@@ -364,7 +369,7 @@ Loyer : 1490 € par mois charges comprises incluant :
 DPE : D 
 GES : B
 
-#location #alouer #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-023.jpg" download="mon-agence-post-023.jpg">Télécharger</a></div><button class="sh" data-img="img/post-023.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#location #alouer #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-023.jpg" download="mon-agence-post-023.jpg">Télécharger</a></div><button class="sh" data-img="img/post-023.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="023">Marquer comme publié</button></article>
 <article data-cat="Le bien à louer"><img loading="lazy" src="img/post-024.jpg" alt="Visuel 24">
 <div class="meta"><span class="n">#024</span><span class="c">Le bien à louer</span></div>
 <pre>🌟 À louer !
@@ -398,7 +403,7 @@ Loyer : 1700 € par mois charges comprises incluant :
 DPE : NS 
 GES : NS
 
-#location #alouer #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-024.jpg" download="mon-agence-post-024.jpg">Télécharger</a></div><button class="sh" data-img="img/post-024.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#location #alouer #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-024.jpg" download="mon-agence-post-024.jpg">Télécharger</a></div><button class="sh" data-img="img/post-024.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="024">Marquer comme publié</button></article>
 <article data-cat="Le bien à louer"><img loading="lazy" src="img/post-025.jpg" alt="Visuel 25">
 <div class="meta"><span class="n">#025</span><span class="c">Le bien à louer</span></div>
 <pre>🌟 À louer !
@@ -436,7 +441,7 @@ Dont 278 € TTC pour état des lieux
 DPE : D 
 GES : D
 
-#location #alouer #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-025.jpg" download="mon-agence-post-025.jpg">Télécharger</a></div><button class="sh" data-img="img/post-025.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#location #alouer #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-025.jpg" download="mon-agence-post-025.jpg">Télécharger</a></div><button class="sh" data-img="img/post-025.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="025">Marquer comme publié</button></article>
 <article data-cat="Le bien à louer"><img loading="lazy" src="img/post-026.jpg" alt="Visuel 26">
 <div class="meta"><span class="n">#026</span><span class="c">Le bien à louer</span></div>
 <pre>🌟 À louer !
@@ -474,7 +479,7 @@ Dont 219 € TTC pour état des lieux
 DPE : A 
 GES : C
 
-#location #alouer #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-026.jpg" download="mon-agence-post-026.jpg">Télécharger</a></div><button class="sh" data-img="img/post-026.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#location #alouer #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-026.jpg" download="mon-agence-post-026.jpg">Télécharger</a></div><button class="sh" data-img="img/post-026.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="026">Marquer comme publié</button></article>
 <article data-cat="Le bien à louer"><img loading="lazy" src="img/post-027.jpg" alt="Visuel 27">
 <div class="meta"><span class="n">#027</span><span class="c">Le bien à louer</span></div>
 <pre>🌟 À louer !
@@ -512,7 +517,7 @@ Dont 396 € TTC pour état des lieux
 DPE : E 
 GES : E
 
-#location #alouer #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-027.jpg" download="mon-agence-post-027.jpg">Télécharger</a></div><button class="sh" data-img="img/post-027.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#location #alouer #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-027.jpg" download="mon-agence-post-027.jpg">Télécharger</a></div><button class="sh" data-img="img/post-027.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="027">Marquer comme publié</button></article>
 <article data-cat="Le bien à louer"><img loading="lazy" src="img/post-028.jpg" alt="Visuel 28">
 <div class="meta"><span class="n">#028</span><span class="c">Le bien à louer</span></div>
 <pre>🌟 À louer !
@@ -550,7 +555,7 @@ Dont 87 € TTC pour état des lieux
 DPE : D 
 GES : B
 
-#location #alouer #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-028.jpg" download="mon-agence-post-028.jpg">Télécharger</a></div><button class="sh" data-img="img/post-028.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#location #alouer #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-028.jpg" download="mon-agence-post-028.jpg">Télécharger</a></div><button class="sh" data-img="img/post-028.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="028">Marquer comme publié</button></article>
 <article data-cat="Le bien à louer"><img loading="lazy" src="img/post-029.jpg" alt="Visuel 29">
 <div class="meta"><span class="n">#029</span><span class="c">Le bien à louer</span></div>
 <pre>🌟 À louer !
@@ -588,7 +593,7 @@ Dont 79 € TTC pour état des lieux
 DPE : D 
 GES : D
 
-#location #alouer #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-029.jpg" download="mon-agence-post-029.jpg">Télécharger</a></div><button class="sh" data-img="img/post-029.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#location #alouer #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-029.jpg" download="mon-agence-post-029.jpg">Télécharger</a></div><button class="sh" data-img="img/post-029.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="029">Marquer comme publié</button></article>
 <article data-cat="Le bien à louer"><img loading="lazy" src="img/post-030.jpg" alt="Visuel 30">
 <div class="meta"><span class="n">#030</span><span class="c">Le bien à louer</span></div>
 <pre>🌟 À louer !
@@ -624,7 +629,7 @@ Honoraires à la charge du locataire : 1526 € TTC
 DPE : E 
 GES : C
 
-#location #alouer #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-030.jpg" download="mon-agence-post-030.jpg">Télécharger</a></div><button class="sh" data-img="img/post-030.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#location #alouer #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-030.jpg" download="mon-agence-post-030.jpg">Télécharger</a></div><button class="sh" data-img="img/post-030.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="030">Marquer comme publié</button></article>
 <article data-cat="Le bien à louer"><img loading="lazy" src="img/post-031.jpg" alt="Visuel 31">
 <div class="meta"><span class="n">#031</span><span class="c">Le bien à louer</span></div>
 <pre>🌟 À louer !
@@ -658,7 +663,7 @@ Loyer : 890 € par mois charges comprises incluant :
 DPE : F 
 GES : C
 
-#location #alouer #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-031.jpg" download="mon-agence-post-031.jpg">Télécharger</a></div><button class="sh" data-img="img/post-031.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#location #alouer #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-031.jpg" download="mon-agence-post-031.jpg">Télécharger</a></div><button class="sh" data-img="img/post-031.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="031">Marquer comme publié</button></article>
 <article data-cat="Loué"><img loading="lazy" src="img/post-032.jpg" alt="Visuel 32">
 <div class="meta"><span class="n">#032</span><span class="c">Loué</span></div>
 <pre>✅ LOUÉ ! Nouveau bien loué !
@@ -676,7 +681,7 @@ Vous êtes propriétaire et souhaitez louer sereinement ?
 Vous êtes propriétaire et souhaitez louer sereinement ?
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#Loué #GestionLocative #PropriétaireBailleur #LocationParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-032.jpg" download="mon-agence-post-032.jpg">Télécharger</a></div><button class="sh" data-img="img/post-032.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Loué #GestionLocative #PropriétaireBailleur #LocationParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-032.jpg" download="mon-agence-post-032.jpg">Télécharger</a></div><button class="sh" data-img="img/post-032.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="032">Marquer comme publié</button></article>
 <article data-cat="Loué"><img loading="lazy" src="img/post-033.jpg" alt="Visuel 33">
 <div class="meta"><span class="n">#033</span><span class="c">Loué</span></div>
 <pre>✅ LOUÉ ! Un locataire de plus heureux
@@ -694,7 +699,7 @@ Vous êtes propriétaire et souhaitez louer sereinement ?
 Vous êtes propriétaire et souhaitez louer sereinement ?
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#Loué #GestionLocative #PropriétaireBailleur #LocationParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-033.jpg" download="mon-agence-post-033.jpg">Télécharger</a></div><button class="sh" data-img="img/post-033.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Loué #GestionLocative #PropriétaireBailleur #LocationParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-033.jpg" download="mon-agence-post-033.jpg">Télécharger</a></div><button class="sh" data-img="img/post-033.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="033">Marquer comme publié</button></article>
 <article data-cat="Loué"><img loading="lazy" src="img/post-034.jpg" alt="Visuel 34">
 <div class="meta"><span class="n">#034</span><span class="c">Loué</span></div>
 <pre>✅ LOUÉ ! Encore un bien loué
@@ -712,7 +717,7 @@ Vous êtes propriétaire et souhaitez louer sereinement ?
 Vous êtes propriétaire et souhaitez louer sereinement ?
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#Loué #GestionLocative #PropriétaireBailleur #LocationParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-034.jpg" download="mon-agence-post-034.jpg">Télécharger</a></div><button class="sh" data-img="img/post-034.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Loué #GestionLocative #PropriétaireBailleur #LocationParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-034.jpg" download="mon-agence-post-034.jpg">Télécharger</a></div><button class="sh" data-img="img/post-034.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="034">Marquer comme publié</button></article>
 <article data-cat="Loué"><img loading="lazy" src="img/post-035.jpg" alt="Visuel 35">
 <div class="meta"><span class="n">#035</span><span class="c">Loué</span></div>
 <pre>✅ LOUÉ ! Loué dès la première visite
@@ -730,7 +735,7 @@ Vous êtes propriétaire et souhaitez louer sereinement ?
 Vous êtes propriétaire et souhaitez louer sereinement ?
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#Loué #GestionLocative #PropriétaireBailleur #LocationParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-035.jpg" download="mon-agence-post-035.jpg">Télécharger</a></div><button class="sh" data-img="img/post-035.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Loué #GestionLocative #PropriétaireBailleur #LocationParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-035.jpg" download="mon-agence-post-035.jpg">Télécharger</a></div><button class="sh" data-img="img/post-035.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="035">Marquer comme publié</button></article>
 <article data-cat="Loué"><img loading="lazy" src="img/post-036.jpg" alt="Visuel 36">
 <div class="meta"><span class="n">#036</span><span class="c">Loué</span></div>
 <pre>✅ LOUÉ ! Loué &amp; géré par nos soins
@@ -748,7 +753,7 @@ Vous êtes propriétaire et souhaitez louer sereinement ?
 Vous êtes propriétaire et souhaitez louer sereinement ?
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#Loué #GestionLocative #PropriétaireBailleur #LocationParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-036.jpg" download="mon-agence-post-036.jpg">Télécharger</a></div><button class="sh" data-img="img/post-036.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Loué #GestionLocative #PropriétaireBailleur #LocationParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-036.jpg" download="mon-agence-post-036.jpg">Télécharger</a></div><button class="sh" data-img="img/post-036.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="036">Marquer comme publié</button></article>
 <article data-cat="Loué"><img loading="lazy" src="img/post-037.jpg" alt="Visuel 37">
 <div class="meta"><span class="n">#037</span><span class="c">Loué</span></div>
 <pre>✅ LOUÉ ! Mission accomplie
@@ -766,7 +771,7 @@ Vous êtes propriétaire et souhaitez louer sereinement ?
 Vous êtes propriétaire et souhaitez louer sereinement ?
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#Loué #GestionLocative #PropriétaireBailleur #LocationParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-037.jpg" download="mon-agence-post-037.jpg">Télécharger</a></div><button class="sh" data-img="img/post-037.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Loué #GestionLocative #PropriétaireBailleur #LocationParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-037.jpg" download="mon-agence-post-037.jpg">Télécharger</a></div><button class="sh" data-img="img/post-037.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="037">Marquer comme publié</button></article>
 <article data-cat="Loué"><img loading="lazy" src="img/post-038.jpg" alt="Visuel 38">
 <div class="meta"><span class="n">#038</span><span class="c">Loué</span></div>
 <pre>✅ LOUÉ ! Loué avant la fin du préavis
@@ -784,7 +789,7 @@ Vous êtes propriétaire et souhaitez louer sereinement ?
 Vous êtes propriétaire et souhaitez louer sereinement ?
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#Loué #GestionLocative #PropriétaireBailleur #LocationParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-038.jpg" download="mon-agence-post-038.jpg">Télécharger</a></div><button class="sh" data-img="img/post-038.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Loué #GestionLocative #PropriétaireBailleur #LocationParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-038.jpg" download="mon-agence-post-038.jpg">Télécharger</a></div><button class="sh" data-img="img/post-038.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="038">Marquer comme publié</button></article>
 <article data-cat="Loué"><img loading="lazy" src="img/post-039.jpg" alt="Visuel 39">
 <div class="meta"><span class="n">#039</span><span class="c">Loué</span></div>
 <pre>✅ LOUÉ ! Clés remises !
@@ -802,7 +807,7 @@ Vous êtes propriétaire et souhaitez louer sereinement ?
 Vous êtes propriétaire et souhaitez louer sereinement ?
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#Loué #GestionLocative #PropriétaireBailleur #LocationParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-039.jpg" download="mon-agence-post-039.jpg">Télécharger</a></div><button class="sh" data-img="img/post-039.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Loué #GestionLocative #PropriétaireBailleur #LocationParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-039.jpg" download="mon-agence-post-039.jpg">Télécharger</a></div><button class="sh" data-img="img/post-039.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="039">Marquer comme publié</button></article>
 <article data-cat="Loué"><img loading="lazy" src="img/post-040.jpg" alt="Visuel 40">
 <div class="meta"><span class="n">#040</span><span class="c">Loué</span></div>
 <pre>✅ LOUÉ ! Encore un succès
@@ -820,7 +825,7 @@ Vous êtes propriétaire et souhaitez louer sereinement ?
 Vous êtes propriétaire et souhaitez louer sereinement ?
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#Loué #GestionLocative #PropriétaireBailleur #LocationParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-040.jpg" download="mon-agence-post-040.jpg">Télécharger</a></div><button class="sh" data-img="img/post-040.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Loué #GestionLocative #PropriétaireBailleur #LocationParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-040.jpg" download="mon-agence-post-040.jpg">Télécharger</a></div><button class="sh" data-img="img/post-040.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="040">Marquer comme publié</button></article>
 <article data-cat="Le bien à vendre"><img loading="lazy" src="img/post-041.jpg" alt="Visuel 41">
 <div class="meta"><span class="n">#041</span><span class="c">Le bien à vendre</span></div>
 <pre>🌟 À vendre !
@@ -858,7 +863,7 @@ Bien en copropriété,Bien en copropriété : 234 lots
 DPE : C 
 GES : B
 
-#vente #avendre #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-041.jpg" download="mon-agence-post-041.jpg">Télécharger</a></div><button class="sh" data-img="img/post-041.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#vente #avendre #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-041.jpg" download="mon-agence-post-041.jpg">Télécharger</a></div><button class="sh" data-img="img/post-041.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="041">Marquer comme publié</button></article>
 <article data-cat="Le bien à vendre"><img loading="lazy" src="img/post-042.jpg" alt="Visuel 42">
 <div class="meta"><span class="n">#042</span><span class="c">Le bien à vendre</span></div>
 <pre>🌟 À vendre !
@@ -892,7 +897,7 @@ Bien en copropriété,Bien en copropriété : %s lots
 DPE : D 
 GES : B
 
-#vente #avendre #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-042.jpg" download="mon-agence-post-042.jpg">Télécharger</a></div><button class="sh" data-img="img/post-042.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#vente #avendre #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-042.jpg" download="mon-agence-post-042.jpg">Télécharger</a></div><button class="sh" data-img="img/post-042.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="042">Marquer comme publié</button></article>
 <article data-cat="Le bien à vendre"><img loading="lazy" src="img/post-043.jpg" alt="Visuel 43">
 <div class="meta"><span class="n">#043</span><span class="c">Le bien à vendre</span></div>
 <pre>🌟 À vendre !
@@ -924,7 +929,7 @@ Prix : 273 000 € (Les honoraires seront intégralement à la charge du vendeur
 DPE : D 
 GES : A
 
-#vente #avendre #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-043.jpg" download="mon-agence-post-043.jpg">Télécharger</a></div><button class="sh" data-img="img/post-043.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#vente #avendre #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-043.jpg" download="mon-agence-post-043.jpg">Télécharger</a></div><button class="sh" data-img="img/post-043.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="043">Marquer comme publié</button></article>
 <article data-cat="Le bien à vendre"><img loading="lazy" src="img/post-044.jpg" alt="Visuel 44">
 <div class="meta"><span class="n">#044</span><span class="c">Le bien à vendre</span></div>
 <pre>🌟 À vendre !
@@ -954,7 +959,7 @@ Informations obligatoires :
 DPE : C 
 GES : D
 
-#vente #avendre #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-044.jpg" download="mon-agence-post-044.jpg">Télécharger</a></div><button class="sh" data-img="img/post-044.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#vente #avendre #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-044.jpg" download="mon-agence-post-044.jpg">Télécharger</a></div><button class="sh" data-img="img/post-044.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="044">Marquer comme publié</button></article>
 <article data-cat="Le bien à vendre"><img loading="lazy" src="img/post-045.jpg" alt="Visuel 45">
 <div class="meta"><span class="n">#045</span><span class="c">Le bien à vendre</span></div>
 <pre>🌟 À vendre !
@@ -992,7 +997,7 @@ Bien en copropriété,Bien en copropriété : 1178 lots
 DPE : E 
 GES : E
 
-#vente #avendre #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-045.jpg" download="mon-agence-post-045.jpg">Télécharger</a></div><button class="sh" data-img="img/post-045.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#vente #avendre #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-045.jpg" download="mon-agence-post-045.jpg">Télécharger</a></div><button class="sh" data-img="img/post-045.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="045">Marquer comme publié</button></article>
 <article data-cat="Le bien à vendre"><img loading="lazy" src="img/post-046.jpg" alt="Visuel 46">
 <div class="meta"><span class="n">#046</span><span class="c">Le bien à vendre</span></div>
 <pre>🌟 À vendre !
@@ -1022,7 +1027,7 @@ Informations obligatoires :
 DPE : E 
 GES : D
 
-#vente #avendre #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-046.jpg" download="mon-agence-post-046.jpg">Télécharger</a></div><button class="sh" data-img="img/post-046.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#vente #avendre #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-046.jpg" download="mon-agence-post-046.jpg">Télécharger</a></div><button class="sh" data-img="img/post-046.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="046">Marquer comme publié</button></article>
 <article data-cat="Le bien à vendre"><img loading="lazy" src="img/post-047.jpg" alt="Visuel 47">
 <div class="meta"><span class="n">#047</span><span class="c">Le bien à vendre</span></div>
 <pre>🌟 À vendre !
@@ -1056,7 +1061,7 @@ Bien en copropriété,Bien en copropriété : 17 lots
 DPE : E 
 GES : E
 
-#vente #avendre #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-047.jpg" download="mon-agence-post-047.jpg">Télécharger</a></div><button class="sh" data-img="img/post-047.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#vente #avendre #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-047.jpg" download="mon-agence-post-047.jpg">Télécharger</a></div><button class="sh" data-img="img/post-047.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="047">Marquer comme publié</button></article>
 <article data-cat="Le bien à vendre"><img loading="lazy" src="img/post-048.jpg" alt="Visuel 48">
 <div class="meta"><span class="n">#048</span><span class="c">Le bien à vendre</span></div>
 <pre>🌟 À vendre !
@@ -1086,7 +1091,7 @@ Informations obligatoires :
 DPE : C 
 GES : B
 
-#vente #avendre #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-048.jpg" download="mon-agence-post-048.jpg">Télécharger</a></div><button class="sh" data-img="img/post-048.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#vente #avendre #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-048.jpg" download="mon-agence-post-048.jpg">Télécharger</a></div><button class="sh" data-img="img/post-048.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="048">Marquer comme publié</button></article>
 <article data-cat="Le bien à vendre"><img loading="lazy" src="img/post-049.jpg" alt="Visuel 49">
 <div class="meta"><span class="n">#049</span><span class="c">Le bien à vendre</span></div>
 <pre>🌟 À vendre !
@@ -1116,7 +1121,7 @@ Informations obligatoires :
 DPE : E 
 GES : E
 
-#vente #avendre #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-049.jpg" download="mon-agence-post-049.jpg">Télécharger</a></div><button class="sh" data-img="img/post-049.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#vente #avendre #appartement #MonAgence #monagencefr #ImmobilierParis #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-049.jpg" download="mon-agence-post-049.jpg">Télécharger</a></div><button class="sh" data-img="img/post-049.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="049">Marquer comme publié</button></article>
 <article data-cat="Vendu"><img loading="lazy" src="img/post-050.jpg" alt="Visuel 50">
 <div class="meta"><span class="n">#050</span><span class="c">Vendu</span></div>
 <pre>🎉 VENDU ! Nouvelle vente signée !
@@ -1134,7 +1139,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#Vendu #VenteImmobilière #EstimationGratuite #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-050.jpg" download="mon-agence-post-050.jpg">Télécharger</a></div><button class="sh" data-img="img/post-050.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Vendu #VenteImmobilière #EstimationGratuite #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-050.jpg" download="mon-agence-post-050.jpg">Télécharger</a></div><button class="sh" data-img="img/post-050.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="050">Marquer comme publié</button></article>
 <article data-cat="Vendu"><img loading="lazy" src="img/post-051.jpg" alt="Visuel 51">
 <div class="meta"><span class="n">#051</span><span class="c">Vendu</span></div>
 <pre>🎉 VENDU ! Vendu au prix !
@@ -1152,7 +1157,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#Vendu #VenteImmobilière #EstimationGratuite #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-051.jpg" download="mon-agence-post-051.jpg">Télécharger</a></div><button class="sh" data-img="img/post-051.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Vendu #VenteImmobilière #EstimationGratuite #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-051.jpg" download="mon-agence-post-051.jpg">Télécharger</a></div><button class="sh" data-img="img/post-051.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="051">Marquer comme publié</button></article>
 <article data-cat="Vendu"><img loading="lazy" src="img/post-052.jpg" alt="Visuel 52">
 <div class="meta"><span class="n">#052</span><span class="c">Vendu</span></div>
 <pre>🎉 VENDU ! Encore une belle vente
@@ -1170,7 +1175,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#Vendu #VenteImmobilière #EstimationGratuite #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-052.jpg" download="mon-agence-post-052.jpg">Télécharger</a></div><button class="sh" data-img="img/post-052.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Vendu #VenteImmobilière #EstimationGratuite #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-052.jpg" download="mon-agence-post-052.jpg">Télécharger</a></div><button class="sh" data-img="img/post-052.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="052">Marquer comme publié</button></article>
 <article data-cat="Vendu"><img loading="lazy" src="img/post-053.jpg" alt="Visuel 53">
 <div class="meta"><span class="n">#053</span><span class="c">Vendu</span></div>
 <pre>🎉 VENDU ! Vendu à un acquéreur de notre fichier
@@ -1188,7 +1193,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#Vendu #VenteImmobilière #EstimationGratuite #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-053.jpg" download="mon-agence-post-053.jpg">Télécharger</a></div><button class="sh" data-img="img/post-053.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Vendu #VenteImmobilière #EstimationGratuite #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-053.jpg" download="mon-agence-post-053.jpg">Télécharger</a></div><button class="sh" data-img="img/post-053.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="053">Marquer comme publié</button></article>
 <article data-cat="Vendu"><img loading="lazy" src="img/post-054.jpg" alt="Visuel 54">
 <div class="meta"><span class="n">#054</span><span class="c">Vendu</span></div>
 <pre>🎉 VENDU ! Signé chez le notaire !
@@ -1206,7 +1211,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#Vendu #VenteImmobilière #EstimationGratuite #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-054.jpg" download="mon-agence-post-054.jpg">Télécharger</a></div><button class="sh" data-img="img/post-054.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Vendu #VenteImmobilière #EstimationGratuite #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-054.jpg" download="mon-agence-post-054.jpg">Télécharger</a></div><button class="sh" data-img="img/post-054.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="054">Marquer comme publié</button></article>
 <article data-cat="Vendu"><img loading="lazy" src="img/post-055.jpg" alt="Visuel 55">
 <div class="meta"><span class="n">#055</span><span class="c">Vendu</span></div>
 <pre>🎉 VENDU ! Vendu en exclusivité
@@ -1224,7 +1229,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#Vendu #VenteImmobilière #EstimationGratuite #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-055.jpg" download="mon-agence-post-055.jpg">Télécharger</a></div><button class="sh" data-img="img/post-055.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Vendu #VenteImmobilière #EstimationGratuite #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-055.jpg" download="mon-agence-post-055.jpg">Télécharger</a></div><button class="sh" data-img="img/post-055.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="055">Marquer comme publié</button></article>
 <article data-cat="Vendu"><img loading="lazy" src="img/post-056.jpg" alt="Visuel 56">
 <div class="meta"><span class="n">#056</span><span class="c">Vendu</span></div>
 <pre>🎉 VENDU ! Clés en main !
@@ -1242,7 +1247,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#Vendu #VenteImmobilière #EstimationGratuite #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-056.jpg" download="mon-agence-post-056.jpg">Télécharger</a></div><button class="sh" data-img="img/post-056.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Vendu #VenteImmobilière #EstimationGratuite #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-056.jpg" download="mon-agence-post-056.jpg">Télécharger</a></div><button class="sh" data-img="img/post-056.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="056">Marquer comme publié</button></article>
 <article data-cat="Vendu"><img loading="lazy" src="img/post-057.jpg" alt="Visuel 57">
 <div class="meta"><span class="n">#057</span><span class="c">Vendu</span></div>
 <pre>🎉 VENDU ! Mission vente accomplie
@@ -1260,7 +1265,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#Vendu #VenteImmobilière #EstimationGratuite #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-057.jpg" download="mon-agence-post-057.jpg">Télécharger</a></div><button class="sh" data-img="img/post-057.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Vendu #VenteImmobilière #EstimationGratuite #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-057.jpg" download="mon-agence-post-057.jpg">Télécharger</a></div><button class="sh" data-img="img/post-057.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="057">Marquer comme publié</button></article>
 <article data-cat="Vendu"><img loading="lazy" src="img/post-058.jpg" alt="Visuel 58">
 <div class="meta"><span class="n">#058</span><span class="c">Vendu</span></div>
 <pre>🎉 VENDU ! Vendu !
@@ -1278,7 +1283,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#Vendu #VenteImmobilière #EstimationGratuite #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-058.jpg" download="mon-agence-post-058.jpg">Télécharger</a></div><button class="sh" data-img="img/post-058.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Vendu #VenteImmobilière #EstimationGratuite #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-058.jpg" download="mon-agence-post-058.jpg">Télécharger</a></div><button class="sh" data-img="img/post-058.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="058">Marquer comme publié</button></article>
 <article data-cat="La recherche immo"><img loading="lazy" src="img/post-059.jpg" alt="Visuel 59">
 <div class="meta"><span class="n">#059</span><span class="c">La recherche immo</span></div>
 <pre>🏠 LA RECHERCHE IMMO — Nos acquéreurs recherchent :
@@ -1298,7 +1303,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 💬 Vous êtes propriétaire d&#x27;un bien qui correspond ? Contactez-nous en toute discrétion : estimation offerte et acquéreurs déjà qualifiés.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-059.jpg" download="mon-agence-post-059.jpg">Télécharger</a></div><button class="sh" data-img="img/post-059.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-059.jpg" download="mon-agence-post-059.jpg">Télécharger</a></div><button class="sh" data-img="img/post-059.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="059">Marquer comme publié</button></article>
 <article data-cat="La recherche immo"><img loading="lazy" src="img/post-060.jpg" alt="Visuel 60">
 <div class="meta"><span class="n">#060</span><span class="c">La recherche immo</span></div>
 <pre>🏠 LA RECHERCHE IMMO — Nos acquéreurs recherchent :
@@ -1318,7 +1323,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 💬 Vous êtes propriétaire d&#x27;un bien qui correspond ? Contactez-nous en toute discrétion : estimation offerte et acquéreurs déjà qualifiés.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-060.jpg" download="mon-agence-post-060.jpg">Télécharger</a></div><button class="sh" data-img="img/post-060.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-060.jpg" download="mon-agence-post-060.jpg">Télécharger</a></div><button class="sh" data-img="img/post-060.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="060">Marquer comme publié</button></article>
 <article data-cat="La recherche immo"><img loading="lazy" src="img/post-061.jpg" alt="Visuel 61">
 <div class="meta"><span class="n">#061</span><span class="c">La recherche immo</span></div>
 <pre>🏠 LA RECHERCHE IMMO — Nos acquéreurs recherchent :
@@ -1338,7 +1343,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 💬 Vous êtes propriétaire d&#x27;un bien qui correspond ? Contactez-nous en toute discrétion : estimation offerte et acquéreurs déjà qualifiés.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-061.jpg" download="mon-agence-post-061.jpg">Télécharger</a></div><button class="sh" data-img="img/post-061.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-061.jpg" download="mon-agence-post-061.jpg">Télécharger</a></div><button class="sh" data-img="img/post-061.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="061">Marquer comme publié</button></article>
 <article data-cat="La recherche immo"><img loading="lazy" src="img/post-062.jpg" alt="Visuel 62">
 <div class="meta"><span class="n">#062</span><span class="c">La recherche immo</span></div>
 <pre>🏠 LA RECHERCHE IMMO — Nos acquéreurs recherchent :
@@ -1358,7 +1363,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 💬 Vous êtes propriétaire d&#x27;un bien qui correspond ? Contactez-nous en toute discrétion : estimation offerte et acquéreurs déjà qualifiés.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-062.jpg" download="mon-agence-post-062.jpg">Télécharger</a></div><button class="sh" data-img="img/post-062.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-062.jpg" download="mon-agence-post-062.jpg">Télécharger</a></div><button class="sh" data-img="img/post-062.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="062">Marquer comme publié</button></article>
 <article data-cat="La recherche immo"><img loading="lazy" src="img/post-063.jpg" alt="Visuel 63">
 <div class="meta"><span class="n">#063</span><span class="c">La recherche immo</span></div>
 <pre>🏠 LA RECHERCHE IMMO — Nos acquéreurs recherchent :
@@ -1378,7 +1383,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 💬 Vous êtes propriétaire d&#x27;un bien qui correspond ? Contactez-nous en toute discrétion : estimation offerte et acquéreurs déjà qualifiés.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-063.jpg" download="mon-agence-post-063.jpg">Télécharger</a></div><button class="sh" data-img="img/post-063.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-063.jpg" download="mon-agence-post-063.jpg">Télécharger</a></div><button class="sh" data-img="img/post-063.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="063">Marquer comme publié</button></article>
 <article data-cat="La recherche immo"><img loading="lazy" src="img/post-064.jpg" alt="Visuel 64">
 <div class="meta"><span class="n">#064</span><span class="c">La recherche immo</span></div>
 <pre>🏠 LA RECHERCHE IMMO — Nos acquéreurs recherchent :
@@ -1398,7 +1403,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 💬 Vous êtes propriétaire d&#x27;un bien qui correspond ? Contactez-nous en toute discrétion : estimation offerte et acquéreurs déjà qualifiés.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-064.jpg" download="mon-agence-post-064.jpg">Télécharger</a></div><button class="sh" data-img="img/post-064.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-064.jpg" download="mon-agence-post-064.jpg">Télécharger</a></div><button class="sh" data-img="img/post-064.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="064">Marquer comme publié</button></article>
 <article data-cat="La recherche immo"><img loading="lazy" src="img/post-065.jpg" alt="Visuel 65">
 <div class="meta"><span class="n">#065</span><span class="c">La recherche immo</span></div>
 <pre>🏠 LA RECHERCHE IMMO — Nos acquéreurs recherchent :
@@ -1418,7 +1423,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 💬 Vous êtes propriétaire d&#x27;un bien qui correspond ? Contactez-nous en toute discrétion : estimation offerte et acquéreurs déjà qualifiés.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-065.jpg" download="mon-agence-post-065.jpg">Télécharger</a></div><button class="sh" data-img="img/post-065.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-065.jpg" download="mon-agence-post-065.jpg">Télécharger</a></div><button class="sh" data-img="img/post-065.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="065">Marquer comme publié</button></article>
 <article data-cat="La recherche immo"><img loading="lazy" src="img/post-066.jpg" alt="Visuel 66">
 <div class="meta"><span class="n">#066</span><span class="c">La recherche immo</span></div>
 <pre>🏠 LA RECHERCHE IMMO — Nos acquéreurs recherchent :
@@ -1438,7 +1443,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 💬 Vous êtes propriétaire d&#x27;un bien qui correspond ? Contactez-nous en toute discrétion : estimation offerte et acquéreurs déjà qualifiés.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-066.jpg" download="mon-agence-post-066.jpg">Télécharger</a></div><button class="sh" data-img="img/post-066.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-066.jpg" download="mon-agence-post-066.jpg">Télécharger</a></div><button class="sh" data-img="img/post-066.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="066">Marquer comme publié</button></article>
 <article data-cat="La recherche immo"><img loading="lazy" src="img/post-067.jpg" alt="Visuel 67">
 <div class="meta"><span class="n">#067</span><span class="c">La recherche immo</span></div>
 <pre>🏠 LA RECHERCHE IMMO — Nos acquéreurs recherchent :
@@ -1458,7 +1463,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 💬 Vous êtes propriétaire d&#x27;un bien qui correspond ? Contactez-nous en toute discrétion : estimation offerte et acquéreurs déjà qualifiés.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-067.jpg" download="mon-agence-post-067.jpg">Télécharger</a></div><button class="sh" data-img="img/post-067.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-067.jpg" download="mon-agence-post-067.jpg">Télécharger</a></div><button class="sh" data-img="img/post-067.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="067">Marquer comme publié</button></article>
 <article data-cat="La recherche immo"><img loading="lazy" src="img/post-068.jpg" alt="Visuel 68">
 <div class="meta"><span class="n">#068</span><span class="c">La recherche immo</span></div>
 <pre>🏠 LA RECHERCHE IMMO — Nos acquéreurs recherchent :
@@ -1478,7 +1483,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 💬 Vous êtes propriétaire d&#x27;un bien qui correspond ? Contactez-nous en toute discrétion : estimation offerte et acquéreurs déjà qualifiés.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-068.jpg" download="mon-agence-post-068.jpg">Télécharger</a></div><button class="sh" data-img="img/post-068.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-068.jpg" download="mon-agence-post-068.jpg">Télécharger</a></div><button class="sh" data-img="img/post-068.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="068">Marquer comme publié</button></article>
 <article data-cat="La recherche immo"><img loading="lazy" src="img/post-069.jpg" alt="Visuel 69">
 <div class="meta"><span class="n">#069</span><span class="c">La recherche immo</span></div>
 <pre>🏠 LA RECHERCHE IMMO — Nos acquéreurs recherchent :
@@ -1498,7 +1503,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 💬 Vous êtes propriétaire d&#x27;un bien qui correspond ? Contactez-nous en toute discrétion : estimation offerte et acquéreurs déjà qualifiés.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-069.jpg" download="mon-agence-post-069.jpg">Télécharger</a></div><button class="sh" data-img="img/post-069.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-069.jpg" download="mon-agence-post-069.jpg">Télécharger</a></div><button class="sh" data-img="img/post-069.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="069">Marquer comme publié</button></article>
 <article data-cat="La recherche immo"><img loading="lazy" src="img/post-070.jpg" alt="Visuel 70">
 <div class="meta"><span class="n">#070</span><span class="c">La recherche immo</span></div>
 <pre>🏠 LA RECHERCHE IMMO — Nos acquéreurs recherchent :
@@ -1518,7 +1523,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 💬 Vous êtes propriétaire d&#x27;un bien qui correspond ? Contactez-nous en toute discrétion : estimation offerte et acquéreurs déjà qualifiés.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-070.jpg" download="mon-agence-post-070.jpg">Télécharger</a></div><button class="sh" data-img="img/post-070.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-070.jpg" download="mon-agence-post-070.jpg">Télécharger</a></div><button class="sh" data-img="img/post-070.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="070">Marquer comme publié</button></article>
 <article data-cat="La recherche immo"><img loading="lazy" src="img/post-071.jpg" alt="Visuel 71">
 <div class="meta"><span class="n">#071</span><span class="c">La recherche immo</span></div>
 <pre>🏠 LA RECHERCHE IMMO — Nos acquéreurs recherchent :
@@ -1538,7 +1543,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 💬 Vous êtes propriétaire d&#x27;un bien qui correspond ? Contactez-nous en toute discrétion : estimation offerte et acquéreurs déjà qualifiés.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-071.jpg" download="mon-agence-post-071.jpg">Télécharger</a></div><button class="sh" data-img="img/post-071.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-071.jpg" download="mon-agence-post-071.jpg">Télécharger</a></div><button class="sh" data-img="img/post-071.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="071">Marquer comme publié</button></article>
 <article data-cat="La recherche immo"><img loading="lazy" src="img/post-072.jpg" alt="Visuel 72">
 <div class="meta"><span class="n">#072</span><span class="c">La recherche immo</span></div>
 <pre>🏠 LA RECHERCHE IMMO — Nos acquéreurs recherchent :
@@ -1558,7 +1563,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 💬 Vous êtes propriétaire d&#x27;un bien qui correspond ? Contactez-nous en toute discrétion : estimation offerte et acquéreurs déjà qualifiés.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-072.jpg" download="mon-agence-post-072.jpg">Télécharger</a></div><button class="sh" data-img="img/post-072.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-072.jpg" download="mon-agence-post-072.jpg">Télécharger</a></div><button class="sh" data-img="img/post-072.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="072">Marquer comme publié</button></article>
 <article data-cat="La recherche immo"><img loading="lazy" src="img/post-073.jpg" alt="Visuel 73">
 <div class="meta"><span class="n">#073</span><span class="c">La recherche immo</span></div>
 <pre>🏠 LA RECHERCHE IMMO — Nos acquéreurs recherchent :
@@ -1578,7 +1583,7 @@ Vous pensez à vendre ? Estimation gratuite et Pack Vente complet.
 💬 Vous êtes propriétaire d&#x27;un bien qui correspond ? Contactez-nous en toute discrétion : estimation offerte et acquéreurs déjà qualifiés.
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-073.jpg" download="mon-agence-post-073.jpg">Télécharger</a></div><button class="sh" data-img="img/post-073.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#RechercheImmo #AcquéreursQualifiés #VendreAParis #AcheterAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-073.jpg" download="mon-agence-post-073.jpg">Télécharger</a></div><button class="sh" data-img="img/post-073.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="073">Marquer comme publié</button></article>
 <article data-cat="Nos services"><img loading="lazy" src="img/post-074.jpg" alt="Visuel 74">
 <div class="meta"><span class="n">#074</span><span class="c">Nos services</span></div>
 <pre>🏡 VIVEZ LA VENTE AUTREMENT
@@ -1594,7 +1599,7 @@ Notre Pack Vente : estimation gratuite, reportage photo, montage vidéo, visite 
 🎁 Diagnostic technique offert pour tout mandat exclusif, en cas de vente réalisée par nos soins.
 📞 01 77 37 06 30
 
-#PackVente #VendreSonBien #MandatExclusif #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-074.jpg" download="mon-agence-post-074.jpg">Télécharger</a></div><button class="sh" data-img="img/post-074.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#PackVente #VendreSonBien #MandatExclusif #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-074.jpg" download="mon-agence-post-074.jpg">Télécharger</a></div><button class="sh" data-img="img/post-074.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="074">Marquer comme publié</button></article>
 <article data-cat="Nos services"><img loading="lazy" src="img/post-075.jpg" alt="Visuel 75">
 <div class="meta"><span class="n">#075</span><span class="c">Nos services</span></div>
 <pre>🔑 VIVEZ LA GESTION AUTREMENT
@@ -1610,7 +1615,7 @@ Quittancement, gestion administrative, comptable et technique, assurance GLI, si
 🎁 Pour tout nouveau mandat de gestion locative : 3 mois de frais de gestion et votre état des lieux de sortie offerts.
 📞 01 77 37 06 30
 
-#PackGestion #GestionLocative #PropriétaireBailleur #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-075.jpg" download="mon-agence-post-075.jpg">Télécharger</a></div><button class="sh" data-img="img/post-075.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#PackGestion #GestionLocative #PropriétaireBailleur #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-075.jpg" download="mon-agence-post-075.jpg">Télécharger</a></div><button class="sh" data-img="img/post-075.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="075">Marquer comme publié</button></article>
 <article data-cat="Nos services"><img loading="lazy" src="img/post-076.jpg" alt="Visuel 76">
 <div class="meta"><span class="n">#076</span><span class="c">Nos services</span></div>
 <pre>🎯 Combien vaut votre bien aujourd&#x27;hui ?
@@ -1626,7 +1631,7 @@ Nos experts réalisent une estimation gratuite et sans engagement, basée sur le
 📞 01 77 37 06 30
 📩 contact@mon-agence.fr
 
-#EstimationGratuite #PrixImmobilier #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-076.jpg" download="mon-agence-post-076.jpg">Télécharger</a></div><button class="sh" data-img="img/post-076.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#EstimationGratuite #PrixImmobilier #VendreAParis #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-076.jpg" download="mon-agence-post-076.jpg">Télécharger</a></div><button class="sh" data-img="img/post-076.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="076">Marquer comme publié</button></article>
 <article data-cat="Nos services"><img loading="lazy" src="img/post-077.jpg" alt="Visuel 77">
 <div class="meta"><span class="n">#077</span><span class="c">Nos services</span></div>
 <pre>📊 Mon-Agence.fr, c&#x27;est +1 500 clients actifs prêts à passer à l&#x27;action et +50 nouvelles recherches chaque semaine.
@@ -1638,7 +1643,7 @@ Confiez-nous votre bien : 01 77 37 06 30</pre><p class="tags">#AcquéreursQualif
 👉 Votre bien a peut-être déjà son acquéreur.
 Confiez-nous votre bien : 01 77 37 06 30
 
-#AcquéreursQualifiés #VendreVite #Confiance #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-077.jpg" download="mon-agence-post-077.jpg">Télécharger</a></div><button class="sh" data-img="img/post-077.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#AcquéreursQualifiés #VendreVite #Confiance #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-077.jpg" download="mon-agence-post-077.jpg">Télécharger</a></div><button class="sh" data-img="img/post-077.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="077">Marquer comme publié</button></article>
 <article data-cat="Nos services"><img loading="lazy" src="img/post-078.jpg" alt="Visuel 78">
 <div class="meta"><span class="n">#078</span><span class="c">Nos services</span></div>
 <pre>🏠 VIVEZ LA LOCATION AUTREMENT
@@ -1652,7 +1657,7 @@ De l&#x27;estimation du loyer à la remise des clés : photos, diffusion, visite
 
 👉 Propriétaires, gagnez du temps : 01 77 37 06 30
 
-#MiseEnLocation #LocationParis #GestionLocative #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-078.jpg" download="mon-agence-post-078.jpg">Télécharger</a></div><button class="sh" data-img="img/post-078.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#MiseEnLocation #LocationParis #GestionLocative #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-078.jpg" download="mon-agence-post-078.jpg">Télécharger</a></div><button class="sh" data-img="img/post-078.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="078">Marquer comme publié</button></article>
 <article data-cat="Nos services"><img loading="lazy" src="img/post-079.jpg" alt="Visuel 79">
 <div class="meta"><span class="n">#079</span><span class="c">Nos services</span></div>
 <pre>🎁 OFFRE VENDEURS
@@ -1666,7 +1671,7 @@ Diagnostic technique offert pour tout mandat exclusif, en cas de vente réalisé
 
 👉 Profitez-en : 01 77 37 06 30
 
-#OffreSpéciale #MandatExclusif #PackVente #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-079.jpg" download="mon-agence-post-079.jpg">Télécharger</a></div><button class="sh" data-img="img/post-079.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#OffreSpéciale #MandatExclusif #PackVente #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-079.jpg" download="mon-agence-post-079.jpg">Télécharger</a></div><button class="sh" data-img="img/post-079.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="079">Marquer comme publié</button></article>
 <article data-cat="Nos services"><img loading="lazy" src="img/post-080.jpg" alt="Visuel 80">
 <div class="meta"><span class="n">#080</span><span class="c">Nos services</span></div>
 <pre>🎁 OFFRE PROPRIÉTAIRES BAILLEURS
@@ -1680,7 +1685,7 @@ Pour tout nouveau mandat de gestion locative : 3 mois de frais de gestion ET vot
 
 👉 01 77 37 06 30 · contact@mon-agence.fr
 
-#OffreSpéciale #GestionLocative #PackGestion #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-080.jpg" download="mon-agence-post-080.jpg">Télécharger</a></div><button class="sh" data-img="img/post-080.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#OffreSpéciale #GestionLocative #PackGestion #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-080.jpg" download="mon-agence-post-080.jpg">Télécharger</a></div><button class="sh" data-img="img/post-080.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="080">Marquer comme publié</button></article>
 <article data-cat="Nos services"><img loading="lazy" src="img/post-081.jpg" alt="Visuel 81">
 <div class="meta"><span class="n">#081</span><span class="c">Nos services</span></div>
 <pre>🔎 VIVEZ LA RECHERCHE AUTREMENT
@@ -1694,7 +1699,7 @@ Vous cherchez à acheter à Paris ? Confiez-nous votre recherche : nous vous pr�
 
 👉 01 77 37 06 30
 
-#RechercheImmo #AcheterAParis #ChasseurImmobilier #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-081.jpg" download="mon-agence-post-081.jpg">Télécharger</a></div><button class="sh" data-img="img/post-081.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#RechercheImmo #AcheterAParis #ChasseurImmobilier #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-081.jpg" download="mon-agence-post-081.jpg">Télécharger</a></div><button class="sh" data-img="img/post-081.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="081">Marquer comme publié</button></article>
 <article data-cat="Nos services"><img loading="lazy" src="img/post-082.jpg" alt="Visuel 82">
 <div class="meta"><span class="n">#082</span><span class="c">Nos services</span></div>
 <pre>🕶️ Avec notre Pack Vente, votre bien est visitable 24h/24 grâce à la visite virtuelle et au plan 3D.
@@ -1706,7 +1711,7 @@ Vous cherchez à acheter à Paris ? Confiez-nous votre recherche : nous vous pr�
 👉 Résultat : des visites plus qualifiées et une vente plus rapide.
 📞 01 77 37 06 30
 
-#VisiteVirtuelle #Plan3D #PackVente #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-082.jpg" download="mon-agence-post-082.jpg">Télécharger</a></div><button class="sh" data-img="img/post-082.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#VisiteVirtuelle #Plan3D #PackVente #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-082.jpg" download="mon-agence-post-082.jpg">Télécharger</a></div><button class="sh" data-img="img/post-082.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="082">Marquer comme publié</button></article>
 <article data-cat="Nos services"><img loading="lazy" src="img/post-083.jpg" alt="Visuel 83">
 <div class="meta"><span class="n">#083</span><span class="c">Nos services</span></div>
 <pre>📍 Mon-Agence.fr, votre agence immobilière au 6 rue Corot, 75016 Paris.
@@ -1722,7 +1727,7 @@ Vente · Location · Gestion · Recherche
 Passez nous voir ou appelez-nous au 01 77 37 06 30 ☕
 🌐 www.mon-agence.fr
 
-#AgenceDeQuartier #Paris16 #Auteuil #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-083.jpg" download="mon-agence-post-083.jpg">Télécharger</a></div><button class="sh" data-img="img/post-083.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#AgenceDeQuartier #Paris16 #Auteuil #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-083.jpg" download="mon-agence-post-083.jpg">Télécharger</a></div><button class="sh" data-img="img/post-083.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="083">Marquer comme publié</button></article>
 <article data-cat="L&#x27;agence"><img loading="lazy" src="img/post-084.jpg" alt="Visuel 84">
 <div class="meta"><span class="n">#084</span><span class="c">L&#x27;agence</span></div>
 <pre>👋 Rencontrez l&#x27;équipe Mon-Agence.fr !
@@ -1736,7 +1741,7 @@ Responsable commercial, gestionnaire, Inside Sales, président… et nos agents 
 
 📞 01 77 37 06 30
 
-#Équipe #AgenceDeQuartier #Coulisses #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-084.jpg" download="mon-agence-post-084.jpg">Télécharger</a></div><button class="sh" data-img="img/post-084.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Équipe #AgenceDeQuartier #Coulisses #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-084.jpg" download="mon-agence-post-084.jpg">Télécharger</a></div><button class="sh" data-img="img/post-084.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="084">Marquer comme publié</button></article>
 <article data-cat="L&#x27;agence"><img loading="lazy" src="img/post-085.jpg" alt="Visuel 85">
 <div class="meta"><span class="n">#085</span><span class="c">L&#x27;agence</span></div>
 <pre>🔧 Zoom sur notre service gestion !
@@ -1746,7 +1751,7 @@ Quittances, travaux, sinistres, régularisations… notre gestionnaire veille su
 
 Quittances, travaux, sinistres, régularisations… notre gestionnaire veille sur votre bien au quotidien.
 
-#GestionLocative #Équipe #Coulisses #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-085.jpg" download="mon-agence-post-085.jpg">Télécharger</a></div><button class="sh" data-img="img/post-085.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#GestionLocative #Équipe #Coulisses #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-085.jpg" download="mon-agence-post-085.jpg">Télécharger</a></div><button class="sh" data-img="img/post-085.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="085">Marquer comme publié</button></article>
 <article data-cat="L&#x27;agence"><img loading="lazy" src="img/post-086.jpg" alt="Visuel 86">
 <div class="meta"><span class="n">#086</span><span class="c">L&#x27;agence</span></div>
 <pre>📞 Zoom sur notre Inside Sales !
@@ -1756,7 +1761,7 @@ C&#x27;est elle/lui qui qualifie vos demandes et organise vos rendez-vous, pour 
 
 C&#x27;est elle/lui qui qualifie vos demandes et organise vos rendez-vous, pour que chaque échange soit utile.
 
-#Équipe #RelationClient #Coulisses #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-086.jpg" download="mon-agence-post-086.jpg">Télécharger</a></div><button class="sh" data-img="img/post-086.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Équipe #RelationClient #Coulisses #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-086.jpg" download="mon-agence-post-086.jpg">Télécharger</a></div><button class="sh" data-img="img/post-086.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="086">Marquer comme publié</button></article>
 <article data-cat="L&#x27;agence"><img loading="lazy" src="img/post-087.jpg" alt="Visuel 87">
 <div class="meta"><span class="n">#087</span><span class="c">L&#x27;agence</span></div>
 <pre>🌳 Le 16e, notre terrain de jeu !
@@ -1770,7 +1775,7 @@ De Passy à Auteuil, du Trocadéro à la Porte Dauphine, nous connaissons chaque
 
 📍 6 rue Corot, 75016 Paris
 
-#Paris16 #Passy #Auteuil #Trocadéro #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-087.jpg" download="mon-agence-post-087.jpg">Télécharger</a></div><button class="sh" data-img="img/post-087.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Paris16 #Passy #Auteuil #Trocadéro #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-087.jpg" download="mon-agence-post-087.jpg">Télécharger</a></div><button class="sh" data-img="img/post-087.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="087">Marquer comme publié</button></article>
 <article data-cat="L&#x27;agence"><img loading="lazy" src="img/post-088.jpg" alt="Visuel 88">
 <div class="meta"><span class="n">#088</span><span class="c">L&#x27;agence</span></div>
 <pre>⭐ Votre avis compte !
@@ -1786,7 +1791,7 @@ Merci à tous nos clients, vendeurs, bailleurs, acquéreurs et locataires, pour 
 👉 Vous avez travaillé avec nous ? Laissez-nous votre avis sur Google : Mon-agence.fr Paris 16e.
 📞 01 77 37 06 30
 
-#AvisClients #Confiance #Merci #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-088.jpg" download="mon-agence-post-088.jpg">Télécharger</a></div><button class="sh" data-img="img/post-088.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#AvisClients #Confiance #Merci #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-088.jpg" download="mon-agence-post-088.jpg">Télécharger</a></div><button class="sh" data-img="img/post-088.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="088">Marquer comme publié</button></article>
 <article data-cat="L&#x27;agence"><img loading="lazy" src="img/post-089.jpg" alt="Visuel 89">
 <div class="meta"><span class="n">#089</span><span class="c">L&#x27;agence</span></div>
 <pre>🎬 Dans les coulisses de Mon-Agence.fr
@@ -1800,7 +1805,7 @@ Visites le matin, estimations l&#x27;après-midi, signatures le soir… une jour
 
 👉 Suivez-nous pour découvrir la suite
 
-#Coulisses #DayInTheLife #AgentImmobilier #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-089.jpg" download="mon-agence-post-089.jpg">Télécharger</a></div><button class="sh" data-img="img/post-089.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Coulisses #DayInTheLife #AgentImmobilier #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-089.jpg" download="mon-agence-post-089.jpg">Télécharger</a></div><button class="sh" data-img="img/post-089.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="089">Marquer comme publié</button></article>
 <article data-cat="L&#x27;agence"><img loading="lazy" src="img/post-090.jpg" alt="Visuel 90">
 <div class="meta"><span class="n">#090</span><span class="c">L&#x27;agence</span></div>
 <pre>🚀 ON RECRUTE !
@@ -1814,7 +1819,7 @@ Vous êtes passionné(e) d&#x27;immobilier et de Paris ? Rejoignez notre équipe
 
 📩 Candidature : contact@mon-agence.fr
 
-#Recrutement #AgentCommercial #Emploi #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-090.jpg" download="mon-agence-post-090.jpg">Télécharger</a></div><button class="sh" data-img="img/post-090.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Recrutement #AgentCommercial #Emploi #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-090.jpg" download="mon-agence-post-090.jpg">Télécharger</a></div><button class="sh" data-img="img/post-090.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="090">Marquer comme publié</button></article>
 <article data-cat="L&#x27;agence"><img loading="lazy" src="img/post-091.jpg" alt="Visuel 91">
 <div class="meta"><span class="n">#091</span><span class="c">L&#x27;agence</span></div>
 <pre>📲 Retrouvez-nous sur tous nos réseaux !
@@ -1828,7 +1833,7 @@ Instagram, Facebook, LinkedIn, TikTok et YouTube : biens en avant-première, con
 
 👉 @monagencefr
 
-#Réseaux #SuivezNous #Instagram #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-091.jpg" download="mon-agence-post-091.jpg">Télécharger</a></div><button class="sh" data-img="img/post-091.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Réseaux #SuivezNous #Instagram #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-091.jpg" download="mon-agence-post-091.jpg">Télécharger</a></div><button class="sh" data-img="img/post-091.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="091">Marquer comme publié</button></article>
 <article data-cat="L&#x27;agence"><img loading="lazy" src="img/post-092.jpg" alt="Visuel 92">
 <div class="meta"><span class="n">#092</span><span class="c">L&#x27;agence</span></div>
 <pre>🏠 Vendre, louer, faire gérer ou trouver : quel que soit votre projet immobilier à Paris, nous vous accompagnons de A à Z.
@@ -1838,7 +1843,7 @@ Instagram, Facebook, LinkedIn, TikTok et YouTube : biens en avant-première, con
 
 📞 01 77 37 06 30 · 🌐 www.mon-agence.fr
 
-#ProjetImmobilier #Accompagnement #Paris #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-092.jpg" download="mon-agence-post-092.jpg">Télécharger</a></div><button class="sh" data-img="img/post-092.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#ProjetImmobilier #Accompagnement #Paris #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-092.jpg" download="mon-agence-post-092.jpg">Télécharger</a></div><button class="sh" data-img="img/post-092.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="092">Marquer comme publié</button></article>
 <article data-cat="L&#x27;agence"><img loading="lazy" src="img/post-093.jpg" alt="Visuel 93">
 <div class="meta"><span class="n">#093</span><span class="c">L&#x27;agence</span></div>
 <pre>🙏 MERCI !
@@ -1852,7 +1857,7 @@ Vous êtes de plus en plus nombreux à nous suivre. Merci pour votre confiance e
 
 👉 Partagez notre page à un proche qui a un projet immobilier 😉
 
-#Merci #Communauté #MonAgence #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-093.jpg" download="mon-agence-post-093.jpg">Télécharger</a></div><button class="sh" data-img="img/post-093.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Merci #Communauté #MonAgence #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-093.jpg" download="mon-agence-post-093.jpg">Télécharger</a></div><button class="sh" data-img="img/post-093.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="093">Marquer comme publié</button></article>
 <article data-cat="Temps forts"><img loading="lazy" src="img/post-094.jpg" alt="Visuel 94">
 <div class="meta"><span class="n">#094</span><span class="c">Temps forts</span></div>
 <pre>🎄 Toute l&#x27;équipe Mon-Agence.fr vous souhaite de très belles fêtes de fin d&#x27;année !
@@ -1864,7 +1869,7 @@ Vous êtes de plus en plus nombreux à nous suivre. Merci pour votre confiance e
 ✨ Merci pour votre confiance tout au long de l&#x27;année.
 🔔 L&#x27;agence reste joignable au 01 77 37 06 30.
 
-#JoyeusesFêtes #Noël #ParisEnFête #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-094.jpg" download="mon-agence-post-094.jpg">Télécharger</a></div><button class="sh" data-img="img/post-094.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#JoyeusesFêtes #Noël #ParisEnFête #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-094.jpg" download="mon-agence-post-094.jpg">Télécharger</a></div><button class="sh" data-img="img/post-094.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="094">Marquer comme publié</button></article>
 <article data-cat="Temps forts"><img loading="lazy" src="img/post-095.jpg" alt="Visuel 95">
 <div class="meta"><span class="n">#095</span><span class="c">Temps forts</span></div>
 <pre>🥂 BONNE ANNÉE 2027 !
@@ -1878,7 +1883,7 @@ Que cette nouvelle année soit celle de vos projets : vendre, acheter, louer, in
 
 📞 01 77 37 06 30
 
-#BonneAnnée #2027 #NouveauxProjets #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-095.jpg" download="mon-agence-post-095.jpg">Télécharger</a></div><button class="sh" data-img="img/post-095.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#BonneAnnée #2027 #NouveauxProjets #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-095.jpg" download="mon-agence-post-095.jpg">Télécharger</a></div><button class="sh" data-img="img/post-095.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="095">Marquer comme publié</button></article>
 <article data-cat="Temps forts"><img loading="lazy" src="img/post-096.jpg" alt="Visuel 96">
 <div class="meta"><span class="n">#096</span><span class="c">Temps forts</span></div>
 <pre>📚 C&#x27;est la rentrée !
@@ -1892,7 +1897,7 @@ Septembre est une période très active : familles, étudiants et jeunes actifs 
 
 👉 Propriétaires, c&#x27;est le moment de mettre en vente ou en location : 01 77 37 06 30
 
-#Rentrée #LocationParis #MarchéImmobilier #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-096.jpg" download="mon-agence-post-096.jpg">Télécharger</a></div><button class="sh" data-img="img/post-096.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Rentrée #LocationParis #MarchéImmobilier #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-096.jpg" download="mon-agence-post-096.jpg">Télécharger</a></div><button class="sh" data-img="img/post-096.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="096">Marquer comme publié</button></article>
 <article data-cat="Temps forts"><img loading="lazy" src="img/post-097.jpg" alt="Visuel 97">
 <div class="meta"><span class="n">#097</span><span class="c">Temps forts</span></div>
 <pre>🌸 Le printemps est là !
@@ -1906,7 +1911,7 @@ Lumière, terrasses, balcons fleuris… c&#x27;est la saison idéale pour mettre
 
 👉 Estimation gratuite : 01 77 37 06 30
 
-#Printemps #VendreSonBien #Paris #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-097.jpg" download="mon-agence-post-097.jpg">Télécharger</a></div><button class="sh" data-img="img/post-097.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Printemps #VendreSonBien #Paris #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-097.jpg" download="mon-agence-post-097.jpg">Télécharger</a></div><button class="sh" data-img="img/post-097.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="097">Marquer comme publié</button></article>
 <article data-cat="Temps forts"><img loading="lazy" src="img/post-098.jpg" alt="Visuel 98">
 <div class="meta"><span class="n">#098</span><span class="c">Temps forts</span></div>
 <pre>☀️ Bel été à tous !
@@ -1920,7 +1925,7 @@ L&#x27;agence reste ouverte cet été pour vos visites et vos projets.
 
 📞 01 77 37 06 30 · 📩 contact@mon-agence.fr
 
-#Été #Paris #AgenceOuverte #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-098.jpg" download="mon-agence-post-098.jpg">Télécharger</a></div><button class="sh" data-img="img/post-098.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#Été #Paris #AgenceOuverte #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-098.jpg" download="mon-agence-post-098.jpg">Télécharger</a></div><button class="sh" data-img="img/post-098.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="098">Marquer comme publié</button></article>
 <article data-cat="Temps forts"><img loading="lazy" src="img/post-099.jpg" alt="Visuel 99">
 <div class="meta"><span class="n">#099</span><span class="c">Temps forts</span></div>
 <pre>💐 Bonne fête à toutes les mamans !
@@ -1930,7 +1935,7 @@ Parce qu&#x27;un foyer, c&#x27;est avant tout les personnes qui le font vivre. �
 
 Parce qu&#x27;un foyer, c&#x27;est avant tout les personnes qui le font vivre. 💛
 
-#FêteDesMères #Famille #ChezSoi #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-099.jpg" download="mon-agence-post-099.jpg">Télécharger</a></div><button class="sh" data-img="img/post-099.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#FêteDesMères #Famille #ChezSoi #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-099.jpg" download="mon-agence-post-099.jpg">Télécharger</a></div><button class="sh" data-img="img/post-099.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="099">Marquer comme publié</button></article>
 <article data-cat="Temps forts"><img loading="lazy" src="img/post-100.jpg" alt="Visuel 100">
 <div class="meta"><span class="n">#100</span><span class="c">Temps forts</span></div>
 <pre>🖤 Black Friday ?
@@ -1944,7 +1949,7 @@ Chez Mon-Agence.fr, pas besoin d&#x27;attendre : l&#x27;estimation de votre bien
 
 📞 01 77 37 06 30
 
-#BlackFriday #EstimationGratuite #Humour #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-100.jpg" download="mon-agence-post-100.jpg">Télécharger</a></div><button class="sh" data-img="img/post-100.jpg" hidden>Partager vers Instagram / Previsite</button></article>
+#BlackFriday #EstimationGratuite #Humour #MonAgence #monagencefr #ImmobilierParis #Paris16 #AgenceImmobiliere">Copier le texte</button><a class="dl" href="img/post-100.jpg" download="mon-agence-post-100.jpg">Télécharger</a></div><button class="sh" data-img="img/post-100.jpg" hidden>Partager vers Instagram / Previsite</button><button type="button" class="pb" data-pb="100">Marquer comme publié</button></article>
 </main>
 <script>
 document.querySelectorAll('nav .f').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav .f').forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.f;document.querySelectorAll('article').forEach(a=>a.style.display=(f==='all'||a.dataset.cat===f)?'':'none')});
@@ -1962,5 +1967,11 @@ document.querySelectorAll('article .sh').forEach(b=>{b.dataset.img=d+b.dataset.i
 document.querySelectorAll('a[href$=".zip"]').forEach(a=>{a.href=V[v].zip});
 if(location.hash.slice(1)!==v)history.replaceState(null,'','#'+v)};
 document.querySelectorAll('#vers .v').forEach(b=>b.addEventListener('click',()=>set(b.dataset.v)));
-set(location.hash.slice(1)||'dark');
+set(location.hash.slice(1)||'claire');
+}</script><script>{
+const EMB=window.parent!==window;if(EMB)document.body.classList.add('embed');
+const K='ma-pub-publies';let P={};try{P=JSON.parse(localStorage.getItem(K)||'{}')}catch(_){}
+const today=()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')};
+const show=b=>{const d=P[b.dataset.pb];b.classList.toggle('on',!!d);b.textContent=d?'Publié le '+d.split('-').reverse().slice(0,2).join('/')+' ✓':'Marquer comme publié'};
+document.querySelectorAll('.pb').forEach(b=>{show(b);b.onclick=()=>{const n=b.dataset.pb;if(P[n]){delete P[n]}else{P[n]=today();const a=b.closest('article');if(EMB)window.parent.postMessage({type:'ma-pub',n,cat:a.dataset.cat,t:a.querySelector('.cp').dataset.t},'*')}try{localStorage.setItem(K,JSON.stringify(P))}catch(_){}show(b)}});
 }</script></body></html>
