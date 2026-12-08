@@ -2000,6 +2000,23 @@ async function pullReports(){const r=await gfetch((await sp('Rapports'))+'/child
  for(const it of items){const k=it.name.split('-')[0];if(seen.has(k))continue;seen.add(k);const c=await gfetch(`/sites/${await siteId()}/drive/items/${it.id}/content`);if(!c.ok)continue;const o=await c.json();
   const n={transaction:'Transaction',inside:'Inside Sales',gestion:'Gestion',vente:'Ventes',location:'Location',commercial:'Commercial',syndic:'Syndic'}[o.p]||o.p;let e=PIL.find(x=>x.p===n);if(!e){e={p:n};PIL.push(e)}e.s='Reçu';e.k=(o.txt||'').slice(0,120)+' · '+fmt(o.d)}}
 /* --- branchements sur le prototype --- */
+/* --- MA Club : liste des apporteurs d'affaires (liste SharePoint « Fichier clients », catégorie « Apporteurs d'affaires ») --- */
+const APP={rows:null,err:'',busy:false,q:''};
+async function loadApporteurs(){if(APP.busy)return;APP.busy=true;await new Promise(r=>setTimeout(r,0));
+ try{if(!LIVE||window.__TEST_ACCOUNT){APP.rows=[];APP.err='Disponible une fois connecté avec votre compte Microsoft 365.'}
+ else{const sid=await siteId();let url=`/sites/${sid}/lists/${encodeURIComponent('Fichier clients')}/items?expand=fields(select=Title,Prenom,Societe,EmailContact,TelContact,NotesContact)&$filter=fields/Categorie eq 'Apporteurs d''affaires'&$top=500`;const out=[];
+  while(url){const r=await gfetch(url,{headers:{Prefer:'HonorNonIndexedQueriesWarningMayFailRandomly'}});if(!r.ok)throw new Error('Liste « Fichier clients » inaccessible ('+r.status+')');const j=await r.json();(j.value||[]).forEach(i=>out.push(i.fields||{}));url=j['@odata.nextLink']||null}
+  out.sort((a,b)=>String(a.Title||'').localeCompare(String(b.Title||''),'fr'));APP.rows=out;APP.err=''}}
+ catch(e){APP.rows=[];APP.err=e.message||String(e)}
+ APP.busy=false;if(cur==='maclub')render()}
+function apporteursCard(){if(APP.rows===null){loadApporteurs();return `<section class="card" style="margin-top:16px"><h3>Apporteurs d’affaires</h3><p class="muted">Chargement de la liste depuis le Fichier clients…</p></section>`}
+ const q=APP.q.toLowerCase().trim();const L=APP.rows.filter(r=>!q||[r.Title,r.Prenom,r.Societe,r.EmailContact,r.TelContact].join(' ').toLowerCase().includes(q));
+ const lien='https://edelman75.sharepoint.com/sites/www.mon-agence.fr/Lists/Fichier%20clients/AllItems.aspx';
+ return `<section class="card" style="margin-top:16px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between"><h3 style="margin:0">Apporteurs d’affaires <span class="muted" style="font-weight:400">· ${APP.rows.length}</span></h3><div style="display:flex;gap:8px;align-items:center"><input data-appq placeholder="Rechercher un apporteur…" value="${esc(APP.q)}" style="min-width:230px;padding:10px 12px;border:1px solid #D3D3D5;font:inherit;background:#fff"><button type="button" class="btn sm" data-apprefresh>Actualiser</button><a class="btn sm" href="${lien}" target="_blank" rel="noopener" style="text-decoration:none">Ouvrir le Fichier clients</a></div></div>
+ ${APP.err?`<p class="muted">${esc(APP.err)}</p>`:L.length?`<div style="overflow:auto;margin-top:10px"><table class="tbl"><thead><tr><th>Nom</th><th>Prénom</th><th>Société</th><th>Email</th><th>Téléphone</th><th>Notes</th></tr></thead><tbody>${L.map(r=>`<tr><td><b>${esc(r.Title)}</b></td><td>${esc(r.Prenom)}</td><td>${esc(r.Societe)}</td><td>${r.EmailContact?`<a href="mailto:${esc(r.EmailContact)}">${esc(r.EmailContact)}</a>`:''}</td><td>${r.TelContact?`<a href="tel:${esc(String(r.TelContact).replace(/\s/g,''))}">${esc(r.TelContact)}</a>`:''}</td><td class="muted">${esc(String(r.NotesContact||'').slice(0,140))}</td></tr>`).join('')}</tbody></table></div>`:`<p class="muted">Aucun apporteur d’affaires${q?' pour cette recherche':''}.</p>`}</section>`}
+V.maclub=()=>collView('maclub')+apporteursCard();
+document.addEventListener('click',e=>{if(e.target.closest('[data-apprefresh]')){APP.rows=null;render()}});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset&&t.dataset.appq!==undefined){const p=t.selectionStart;APP.q=t.value;render();const n=document.querySelector('[data-appq]');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(_){}}}});
 if(LIVE){
   document.addEventListener('change',()=>setTimeout(scheduleSave,0),true);
  document.addEventListener('click',e=>{if(e.target.closest('button,[data-lonext],[data-sup],[data-kbs],[data-lopen],input[type=checkbox]'))setTimeout(scheduleSave,0)},true);
