@@ -1084,7 +1084,7 @@ const GE={frise:[['Paiement GLI',3],['Première relance des impayés',6],['Paiem
  dep:[{l:'M. [nom]',b:'Studio Paris 14e · G-118',dp:D(-12),cl:D(-11),rg:'Bail d’habitation · état des lieux conforme · 1 mois',lim:D(19),so:''},{l:'Mme [nom]',b:'2 pièces Paris 15e · G-131',dp:D(-27),cl:D(-26),rg:'Bail d’habitation · état des lieux conforme · 1 mois',lim:D(4),so:''},{l:'M. [nom]',b:'3 pièces Boulogne · G-140',dp:D(10),cl:'',rg:'À déterminer',lim:'',so:''},{l:'Mme [nom]',b:'Studio Paris 7e · G-102',dp:D(-50),cl:D(-49),rg:'Bail d’habitation · état des lieux non conforme · 2 mois',lim:D(12),so:D(-3)}],
  tech:[{a:'Fuite parties communes',e:'Devis demandé',i:'[immeuble] rue de Vaugirard',r:'Gestion',u:'Urgente',rel:D(-2),st:'En cours',inch:'https://inch.fr'},{a:'Interphone en panne',e:'Intervention planifiée',i:'[immeuble] Paris 14e',r:'Gestion',u:'Haute',rel:D(1),st:'En attente',inch:''},{a:'Ramonage annuel',e:'À commander',i:'[immeuble] Boulogne',r:'Gestion',u:'Normale',rel:D(8),st:'À traiter',inch:''},{a:'Remplacement ampoules hall',e:'Fait',i:'[immeuble] Paris 15e',r:'Gestion',u:'Basse',rel:D(-6),st:'Terminée',inch:''}],techQ:'',techF:'À traiter',techS:'Date de relance',techU:'Toutes',
  val:[{d:D(-30),m:4200},{d:D(-2),m:1800}],
- links:[['Gercop X14','https://www.gercop.fr'],['Inch','https://www.inch.fr'],['Extranet Insured','https://www.insured.fr'],['La Poste','https://www.laposte.fr'],['Banque','#']]};
+ links:[['Gercop X14','https://www.gercop.fr'],['Inch','https://www.inch.fr'],['Extranet Insured','https://extranet.insured.fr/Default.aspx?ReturnUrl=%2fAdministration%2fADBAccess%2fHome.aspx'],['La Poste','https://www.laposte.fr'],['Banque','#']]};
 const depSt=d=>d.so?['Soldé','g']:!d.cl?['Clés à recevoir','']:diff(d.lim)<0?['En retard','r']:diff(d.lim)===0?['À traiter aujourd’hui','y']:diff(d.lim)<=7?['Dans les 7 jours','y']:['En cours','b'];
 function GE_missions(){const day=T0.getDate(),M=[];GE.frise.filter(a=>!a.ok&&a.d<=day).slice(0,3).forEach(a=>M.push({id:'ge-f'+a.t,t:a.t,s:'Frise comptable · prévu le '+a.d,xp:15,go:'ge-compta',fn:()=>{a.ok=true}}));
  GE.dep.filter(d=>!d.so&&d.lim&&diff(d.lim)<=7).forEach(d=>M.push({id:'ge-d'+d.b,t:'Restituer le dépôt de '+d.l,s:d.b+' · limite '+fmt(d.lim),xp:25,go:'ge-dep',fn:()=>{d.so=D(0)}}));
@@ -1563,7 +1563,7 @@ const SER={
  inside:{get:()=>({IS,leads:LEADS.filter(l=>l.owner==='inside'),TASKS:TB.inside}),
   set:d=>{Object.assign(IS,d.IS||{});rmLeads(l=>l.owner==='inside');LEADS.push(...(d.leads||[]));fill(TB.inside,d.TASKS)},
   empty:()=>({IS:{mandats:0,fichier:0,lv:0,lb:0,lp:0,secret:IS.secret.map(s=>({t:s.t,ok:false})),cli:[],month:IS.month.map(m=>[m[0],m[1],0]),rap:[],sci:[],dpe:[],ter:[],acq:[],ag:[]},leads:[],TASKS:[]})},
- gestion:{get:()=>({GE,TASKS:TB.gestion}),set:d=>{Object.assign(GE,d.GE||{});fill(TB.gestion,d.TASKS)},
+ gestion:{get:()=>({GE,TASKS:TB.gestion}),set:d=>{Object.assign(GE,d.GE||{});if(Array.isArray(GE.links))GE.links.forEach(l=>{if(/insured/i.test(l[0]||'')&&/^https?:\/\/(www\.)?insured\.fr\/?$/i.test(l[1]||''))l[1]='https://extranet.insured.fr/Default.aspx?ReturnUrl=%2fAdministration%2fADBAccess%2fHome.aspx'});fill(TB.gestion,d.TASKS)},
   empty:()=>({GE:{frise:GE.frise.map(a=>({...a,ok:false})),dep:[],tech:[],val:[],links:GE.links},TASKS:[]})},
  vente:{get:()=>({VE,leads:LEADS.filter(l=>l.pole==='Vente'&&l.owner!=='inside'&&l.owner!=='transaction'),TASKS:TB.vente}),
   set:d=>{Object.assign(VE,d.VE||{});rmLeads(l=>l.pole==='Vente'&&l.owner!=='inside'&&l.owner!=='transaction');LEADS.push(...(d.leads||[]));fill(TB.vente,d.TASKS)},
