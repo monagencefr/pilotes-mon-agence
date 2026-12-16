@@ -2138,7 +2138,7 @@ async function savePilot(p){const L=await loc(p);const h={'Content-Type':'applic
  if(r.status===412){await loadPilot(p);render();toast('Un collègue vient de modifier ce pilote : affichage actualisé. Refaites votre dernière modification.');return}
  if(r.status===403){toast('Lecture seule : vous ne pouvez pas modifier ce pilote.');return}
  if(!r.ok){toast('Enregistrement impossible ('+r.status+'), nouvel essai dans 10 secondes');DIRTY.add(p);setTimeout(flush,10000);return}
- ETAG[p]=(await r.json()).eTag;shareWithDirector(p);setSync('Enregistré dans '+(ONEDRIVE[p]?'OneDrive':'SharePoint')+' · à l’instant')}
+ ETAG[p]=(await r.json()).eTag;shareWithDirector(p);setSync('Enregistré dans '+(ONEDRIVE[p]?'OneDrive':'SharePoint')+' · à l’instant');return true}
 /* --- partage automatique du dossier OneDrive Vente/Location avec le Président (une seule fois) --- */
 async function shareWithDirector(p){try{if(!ONEDRIVE[p]||!ACC||!CONF.owners||CONF.owners[p]!==ACC)return;const k='pilote-partage2-'+p;if(localStorage.getItem(k))return;
  const to=[...new Set([CONF.director||'paris16d@mon-agence.fr',...Object.keys(ACCOUNTS).filter(u=>ACCOUNTS[u].all)])].filter(u=>u!==ACC);
@@ -2149,13 +2149,16 @@ function scheduleSave(){if(!LIVE||!ACC)return;DIRTY.add(curP);if(curP==='transac
 async function flush(){if(saving)return;saving=true;try{for(const p of [...DIRTY]){DIRTY.delete(p);await savePilot(p)}}catch(e){toast(e.message)}saving=false}
 /* --- transmissions entre pilotes (dossier partagé) --- */
 async function sendTransmission(obj){const name=`${obj.type}-${Date.now()}.json`;await gfetch((await sp('Transmissions/'+name))+'/content',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(obj)})}
-async function pullTransmissions(p){const r=await gfetch((await sp('Transmissions'))+'/children');if(!r.ok)return 0;const items=(await r.json()).value||[];let n=0,pg=0,ph=0;
+async function pullTransmissions(p){const r=await gfetch((await sp('Transmissions'))+'/children');if(!r.ok)return 0;const items=(await r.json()).value||[];let n=0,pg=0,ph=0;const b2b=[];
  for(const it of items){const c=await gfetch(`/sites/${await siteId()}/drive/items/${it.id}/content`);if(!c.ok)continue;const o=await c.json();
   if(o.type==='lead'&&o.lead&&(p==='transaction'?['Vente','Location'].includes(o.lead.pole):o.lead.pole===PILOTS[p].label.replace('Pilote ',''))){LEADS.unshift({...o.lead,id:lid++,owner:p});await gfetch(`/sites/${await siteId()}/drive/items/${it.id}`,{method:'DELETE'});n++}
   else if(o.type==='recherche'&&o.fiche&&p==='inside'){IS.acq.unshift(o.fiche);await gfetch(`/sites/${await siteId()}/drive/items/${it.id}`,{method:'DELETE'});n++}
-  else if(o.type==='leads-b2b'&&Array.isArray(o.items)&&p==='port'){const key=x=>(String(x.name||'')+'|'+String(x.company||'')).toLowerCase().replace(/\s+/g,' ').trim();const have=new Set(COLL.leadsb2b.rows.map(key));let k=0;o.items.forEach(x=>{if(!x||!x.company||have.has(key(x)))return;COLL.leadsb2b.rows.unshift({status:'À contacter',added:D(0),...x});have.add(key(x));k++;pg++});if(o.req){const q=COLL.leadsreq.rows.find(q=>q.id===o.req);if(q){q.st='Terminée';q.cnt=k;ph++}}await gfetch(`/sites/${await siteId()}/drive/items/${it.id}`,{method:'DELETE'});n++}
+  else if(o.type==='leads-b2b'&&Array.isArray(o.items)&&p==='support'){const key=x=>(String(x.name||'')+'|'+String(x.company||'')).toLowerCase().replace(/\s+/g,' ').trim();const have=new Set(COLL.leadsb2b.rows.map(key));let k=0;o.items.forEach(x=>{if(!x||!x.company||have.has(key(x)))return;COLL.leadsb2b.rows.unshift({status:'À contacter',added:D(0),...x});have.add(key(x));k++;pg++});if(o.req){const q=COLL.leadsreq.rows.find(q=>q.id===o.req);if(q){q.st='Terminée';q.cnt=k;ph++}}b2b.push(it.id)}
   else if(o.type==='pige'&&Array.isArray(o.items)&&p==='inside'){isNorm();const have=new Set(IS.pige.map(x=>x.url).filter(Boolean));let k=0;o.items.slice().reverse().forEach(x=>{if(!x||!x.a||(x.url&&have.has(x.url)))return;IS.pige.unshift({st:'À contacter',...x,auto:1,ad:D(0)});if(x.url)have.add(x.url);pg++;k++});if(o.req){const q=IS.pgreq.find(q=>q.id===o.req);if(q){q.st='Terminée';q.cnt=k;ph++}}await gfetch(`/sites/${await siteId()}/drive/items/${it.id}`,{method:'DELETE'});n++}}
- if(n){DIRTY.add(p);flush();toast(p==='port'?pg+' nouveau(x) lead(s) ajouté(s) à vos Leads':pg||ph?pg+' nouvelle(s) annonce(s) ajoutée(s) à la Pige immobilière':p==='inside'?n+' recherche(s) client déléguée(s) par un agent':n+' nouveau(x) lead(s) transmis par l’Inside Sales');if((pg||ph)&&typeof render==='function')render()}return n}
+ /* leads B2B : le fichier reçu n'est supprimé qu'une fois les leads enregistrés ; sinon il est repris au passage suivant */
+ if(b2b.length){render();while(saving)await new Promise(r=>setTimeout(r,300));saving=true;let ok=false;try{ok=await savePilot(p)}finally{saving=false}
+  if(ok){for(const id of b2b)await gfetch(`/sites/${await siteId()}/drive/items/${id}`,{method:'DELETE'});toast(pg+' nouveau(x) lead(s) ajouté(s) à vos Leads')}return b2b.length}
+ if(n){DIRTY.add(p);flush();toast(pg||ph?pg+' nouvelle(s) annonce(s) ajoutée(s) à la Pige immobilière':p==='inside'?n+' recherche(s) client déléguée(s) par un agent':n+' nouveau(x) lead(s) transmis par l’Inside Sales');if((pg||ph)&&typeof render==='function')render()}return n}
 async function sendReport(p,txt){const d=D(0);await gfetch((await sp(`Rapports/${p}-${d}.json`))+'/content',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({p,d,txt})})}
 async function pullReports(){const r=await gfetch((await sp('Rapports'))+'/children');if(!r.ok)return;const items=((await r.json()).value||[]).sort((a,b)=>a.name<b.name?1:-1);const seen=new Set();
  for(const it of items){const k=it.name.split('-')[0];if(seen.has(k))continue;seen.add(k);const c=await gfetch(`/sites/${await siteId()}/drive/items/${it.id}/content`);if(!c.ok)continue;const o=await c.json();
@@ -2225,7 +2228,7 @@ if(LIVE){
  const _newLead=newLead;newLead=function(pole,cat,nom,bien,from,x={}){const lead={nom,bien:bien||'—',portail:from,cat,ref:'',recu:D(0),email:x.email||'',tel:x.tel||'',msg:x.msg||'Transmis par l’Inside Sales',st:'Nouveau',pole,agent:x.agent||'',prop:!!x.agent,hk:false,hist:[[D(0),'Transmis par l’Inside Sales']],maj:D(0)};sendTransmission({type:'lead',lead}).then(()=>toast('Fiche transmise à la '+pole)).catch(()=>toast('Transmission impossible pour le moment'))};
  document.addEventListener('click',e=>{const x=e.target.closest('[data-tx]');if(!x)return;const l=LEADS.find(l=>l.id===+x.dataset.tx);if(l)setTimeout(()=>sendTransmission({type:'lead',lead:{...l,owner:undefined,hist:[...l.hist]}}),0)},true);
  document.addEventListener('click',e=>{const x=e.target.closest('#txGo');if(!x)return;const k=curP,txt=$('#rp-'+k)?.value||'';sendReport(k,txt).catch(()=>toast('Rapport non transmis, réessayez'))},true);
- setInterval(async()=>{if(!ACC||saving||DIRTY.size||document.querySelector('.ov.on')||document.activeElement?.matches('input,select,textarea'))return;try{const r=await gfetch(await loc(curP));if(r.ok){const m=await r.json();if(m.eTag!==ETAG[curP]){await loadPilot(curP);render();setSync('Actualisé · un collègue a fait une modification')}}if(curP==='transaction'||curP==='inside'||curP==='port')await pullTransmissions(curP);if(curP==='support')await pullReports()}catch(_){}},60000);
+ setInterval(async()=>{if(!ACC||saving||DIRTY.size||document.querySelector('.ov.on')||document.activeElement?.matches('input,select,textarea'))return;try{const r=await gfetch(await loc(curP));if(r.ok){const m=await r.json();if(m.eTag!==ETAG[curP]){await loadPilot(curP);render();setSync('Actualisé · un collègue a fait une modification')}}if(curP==='transaction'||curP==='inside'||(curP==='support'&&!LOADFAIL.has('support')))await pullTransmissions(curP);if(curP==='support')await pullReports()}catch(_){}},60000);
 }
 
 /* ===== FICHIER CLIENTS : contacts réunis depuis toutes les boîtes mail ===== */
@@ -2274,7 +2277,7 @@ async function liveLogin(upn){const a=ACCOUNTS[upn];if(!a){$('#login').classList
  if(a.all&&!['transaction','vente','location'].some(x=>LOADFAIL.has(x))&&mergeTransaction())DIRTY.add('transaction');
  if(a.p==='transaction'&&!a.all&&Object.values(TR.roles).includes(upn)){try{await loadPilot('support')}catch(_){}}
  if(DIRTY.size)setTimeout(flush,2000);
- try{if(a.p==='transaction'||a.all)await pullTransmissions('transaction');if((a.p==='inside'||a.all)&&!LOADFAIL.has('inside'))await pullTransmissions('inside');if(a.p==='port')await pullTransmissions('port');if(a.all)await pullReports()}catch(_){}
+ try{if(a.p==='transaction'||a.all)await pullTransmissions('transaction');if((a.p==='inside'||a.all)&&!LOADFAIL.has('inside'))await pullTransmissions('inside');if(a.all&&!LOADFAIL.has('support'))await pullTransmissions('support');if(a.all)await pullReports()}catch(_){}
  login(upn);$('#loginMsg').textContent='';setSync('Synchronisé avec Microsoft 365');setTimeout(fcSync,1500)}
 async function boot(){if(!LIVE){route();return}
  $('#accounts').style.display='none';
